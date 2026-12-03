@@ -74,7 +74,55 @@ open(path,'wb').write(d)
 
 `LoadConstString` = opcode **144**，编码 `[Reg8, UInt16]`，string_id 位于 `offset+2`（小端）。
 
-## 补丁 3：弹窗化（未实施）
+## 补丁 3：上下文上限 128k -> 1M
+
+全 app 只有**一处**上下文上限常量，硬编码在 chat 存储模块：
+
+```
+Function #1124 @ 0x000c9515，偏移 +0xc8
+0x000c95dd: 8c 00 00 f4 01 00   LoadConstInt R0, Imm32 128000
+```
+
+`LoadConstInt` = opcode **140**，编码 `[Reg8, Imm32]`，6 字节。
+把 Imm32 改成 `1000000`（`40 24 0f 00`）即等长替换：
+
+| 值 | 字节（小端） | 界面显示 |
+| :--- | :--- | :--- |
+| 128000（原） | `00 f4 01 00` | `888 / 128k tokens` |
+| 1000000（新） | `40 24 0f 00` | `888 / 1M tokens` |
+
+已验证：安装后对话页显示 **`888 / 1M tokens`**。
+
+### 为什么不能"按模型自动拉满"
+
+供应商配置里 `models` 只是字符串数组，**没有任何模型元数据**：
+
+```json
+"models": ["grok-4.5", "nemotron-3.5-super-vl", "..."]
+```
+
+`models.contextWindow`（'上下文 {count}'）、`models.cap.vision` 等 i18n 键
+在字节码里 **0 处引用**，是预留死文案，不存在按模型区分上下文的代码路径。
+所以只能设一个全局上限。1M 覆盖现有全部可用模型绰绰有余。
+
+## 补丁 4：附件 / MCP / 视觉（未实施）
+
+这三项在字节码层面做不了，硬证据：
+
+| 能力 | 证据 |
+| :--- | :--- |
+| 对话附件 | `chat.attachments`、`chat.attach*` 0 处引用；无 `ImagePicker` / `DocumentPicker` / `expo-document-picker` 调用 |
+| MCP | `tools.*` 全部 i18n 0 处引用；**不存在 `ToolsScreen` 组件**，`/tools` 路由为空 |
+| 视觉 | `models.cap.vision`、`chat.visionWarn*` 0 处引用；全 bundle 无 `image_url` / `base64` 多模态消息构造 |
+| 按模型上下文 | `models.contextWindow` 0 处引用；模型无元数据 |
+
+这些不是"开关没打开"，是**代码根本不存在**。
+从零加一个页面/一个 picker/一条多模态请求链路，需要插入大量新指令——
+Hermes v99 无重汇编器，只能等长编辑，无法新增指令序列。
+
+需要从 React 源码重新构建才能实现。
+
+## 补丁 5：弹窗化（未实施）
 
 `/providers` 由 expo-router 文件路由从 `./providers.tsx` 自动生成，字节码中不存在可补丁的路由 options：
 
