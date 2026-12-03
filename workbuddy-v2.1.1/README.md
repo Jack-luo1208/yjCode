@@ -45,6 +45,16 @@ workbuddy-v2.1.1/
     └── hermes-disasm.hasm     # hermes-dec 汇编（26MB，精确指令级）
 ```
 
+## Releases（成品包下载）
+
+| 资产 | 说明 | SHA256 |
+| --- | --- | --- |
+| `WorkBuddy-v2.1.1.apk` | 设备原包（89.4MB，未修改，可直接安装） | `8e23cf20f423b8e847332f9051eabb8d62173a73022da7f033d06786ab420793` |
+| `WorkBuddy-v2.1.1-parsed-source.zip` | 本目录解析源码打包（12.9MB） | `c1ac91f375ea96af8db6579a8ffe9dcfd12d57be1476bfb2b79428d3a2372435` |
+
+下载入口：仓库右侧 **Releases** 面板，或 `gh release download v2.1.1`。
+校验：`sha256sum -c SHA256SUMS.txt`（随 Release 附带）。
+
 ## 复现指南（可从 APK 一键重建）
 
 ```bash
