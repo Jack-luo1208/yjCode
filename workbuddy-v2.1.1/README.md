@@ -55,7 +55,7 @@ workbuddy-v2.1.1/
 | --- | --- | --- |
 | `WorkBuddy-v2.1.1.apk` | 设备原包（89.4MB，未修改，可直接安装） | `8e23cf20f423b8e847332f9051eabb8d62173a73022da7f033d06786ab420793` |
 | `WorkBuddy-v2.1.1-parsed-source.zip` | 本目录解析源码打包（12.9MB） | `c1ac91f375ea96af8db6579a8ffe9dcfd12d57be1476bfb2b79428d3a2372435` |
-| `workbuddy-v2.1.1-custom.apk` | 定制版：移除预设供应商模板 | `23a647cab9d795c8905d7e2b74988d393efe14855324bfe0574af571a873e77b` |
+| `workbuddy-v2.1.1-custom.apk` | 定制版：移除预设供应商模板 | `fbc6f494f3e4ae393b3d687aa4ee5e01d276026b8dfc6df0c338db1998a8a256` |
 
 下载入口：仓库右侧 **Releases** 面板，或 `gh release download v2.1.1`。
 
@@ -63,7 +63,7 @@ workbuddy-v2.1.1/
 
 `patch/` 目录包含 Hermes 字节码级补丁，详见 [patch/README.md](patch/README.md)。
 
-已实现：**移除「添加供应商」页的 5 个预设模板（OpenAI / DeepSeek / Moonshot / OpenRouter / Ollama），只保留「自定义」**。
+已实现（真机验证通过）：**移除「添加供应商」页的 5 个预设模板（OpenAI / DeepSeek / Moonshot / OpenRouter / Ollama），只保留「自定义」，并清除表单的 DeepSeek 预填默认值**。
 
 核心原理：把 5 个预设的 `DefineOwnInDenseArray` 索引字节（`0..4`）全部改为 `5`，使其写入同一槽位并被 custom 覆盖；槽位 `0..4` 保持稀疏空洞，`Array.prototype.map` 按规范跳过，模板网格只渲染自定义项。
 
