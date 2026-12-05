@@ -1,0 +1,74 @@
+# WorkBuddy Android 的独立代理，不修改 APK。
+# 本机客户端 Base URL: http://127.0.0.1:8787/v1，API Key 使用 GATEWAY_API_KEY。
+# 原 App 没有附件按钮。通过 POST /upload 上传附件，然后用 <模型名>@<会话ID> 对话。
+# POST /upload 接受 multipart 字段 file 和 sid；GET/DELETE /files 使用 ?sid=<会话ID>。
+# 不写 @<会话ID> 时不会自动注入上传的附件。
+
+server:
+  host: "127.0.0.1"
+  port: 8787
+  # 手机访问时可填电脑的具体局域网 IP。非本机监听必须使用设备信任的 TLS 证书。
+  # ssl_certfile: "cert.pem"
+  # ssl_keyfile: "key.pem"
+
+upstream:
+  # 填已授权的 OpenAI 兼容 Base URL，或使用 UPSTREAM_BASE_URL。
+  base_url: ""
+  # 用 UPSTREAM_API_KEY 设置上游密钥。不要与 GATEWAY_API_KEY 共用。
+  timeout_seconds: 120
+  # 上游只接受 max_completion_tokens 时，修改此字段。
+  output_limit_field: max_tokens
+  # chat：标准 /chat/completions。responses：上游只提供 /responses 时，
+  # 由网关双向翻译（请求转 input，响应与流式事件转回 chat 格式）。
+  api_style: chat
+  # 部分站点按客户端标识放行，只接受自家名单内的 UA。留空则用默认 UA。
+  user_agent: ""
+
+context:
+  max_attachment_chars: 12000
+
+# 对话失败自动重试。只在上游还没吐出任何内容时重试，不会重复追加半截回答。
+# 可重试：连接失败、超时、HTTP 408/425/429/5xx。参数错误和鉴权失败不重试。
+retry:
+  attempts: 3          # 含首次共 3 次
+  delay_seconds: 10    # 每次间隔 10 秒
+
+# 模型实测。GET /v1/models 只返回实测可用的模型，失败的模型自动从列表移除。
+# 探测方式是每个模型发一条 max_tokens=1 的最小请求，结果缓存 ttl_seconds。
+# 这会消耗少量额度；不接受探测开销时改成 enabled: false。
+probe:
+  enabled: true
+  timeout_seconds: 10
+  ttl_seconds: 600     # 10 分钟内不重复探测
+  max_concurrency: 4
+
+# 自动读取上游 /models。供应商没返回能力元数据时，按真实模型 ID 在此补齐。
+# 未知窗口时不强设上限；上游未声明视觉且无本地配置时，不发图片。
+# 预算按输入估算，并为输出预留空间；超预算只截附件文本，不丢对话历史。
+# 原 App 显示的 1M 不是模型上限。
+models: {}
+# models:
+#   your-model-id:
+#     vision: true
+#     context_window: 128000
+#     output_reserve: 4096
+#     image_token_estimate: 2048
+
+attachments:
+  upload_dir: uploads
+  text_exts: [txt, md, json, csv, log, xml, yml, yaml, py, js, ts, java, kt, smali]
+  image_exts: [png, jpg, jpeg, webp, gif, bmp]
+
+mcp:
+  timeout_seconds: 10
+  # 仅添加自己信任的本机服务。GET /mcp/tools 连接并刷新工具列表，不执行模型指令。
+  servers: []
+  # servers:
+  #   - name: local-http
+  #     transport: streamable_http
+  #     url: "http://127.0.0.1:8000/mcp"
+  #     token_env: LOCAL_MCP_TOKEN  # 服务未要求鉴权时不填
+  #   - name: local-stdio
+  #     transport: stdio
+  #     command: "C:/path/to/your-mcp-server.exe"
+  #     args: []

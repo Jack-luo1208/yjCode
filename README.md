@@ -71,6 +71,47 @@ workbuddy-v2.1.1/
 - 文件长度不变、指令长度不变、渲染代码未触碰
 - 必须同步重算 bundle 尾部 20 字节 SHA1，否则 Hermes 加载断言失败
 
+## 本地代理（不改 APK）
+
+`proxy/` 提供 OpenAI 兼容网关。原 App 不新增附件按钮：先通过网关上传，再用同一会话 ID 对话。
+
+1. Windows 安装依赖：`python -m pip install fastapi aiohttp uvicorn PyYAML python-multipart httpx "mcp>=1.28,<2"`。
+2. 设置环境变量 `GATEWAY_API_KEY`（独立随机密钥，至少 16 个 ASCII 字符）、`UPSTREAM_BASE_URL`（上游 API 基础地址）和 `UPSTREAM_API_KEY`（上游需要鉴权时）。按需编辑 [`proxy/config.yaml`](proxy/config.yaml)；不要把密钥写入仓库。
+3. 从仓库根执行 `python .\proxy\gateway.py`。本机客户端填 `http://127.0.0.1:8787/v1`，API Key 填网关密钥。手机访问时配置电脑的具体局域网 IP 和手机信任的 TLS 证书，再将 App 的 Base URL 填为对应的 HTTPS 地址，末尾加 `/v1`。
+4. 先上传文本或图片（5 MiB/文件，最多 8 个/会话），再在 App 选择或手动添加 `真实模型ID@demo` 并发消息。用不带 `@demo` 的模型 ID 发消息不会附带这些文件。已附加的内容会发送至配置的上游。
+
+```powershell
+curl.exe -H "Authorization: Bearer $env:GATEWAY_API_KEY" -F "sid=demo" -F "file=@notes.txt" http://127.0.0.1:8787/upload
+```
+
+网关从上游 `/models` 读取视觉和上下文元数据；供应商未声明时在 `config.yaml` 补填。仅向支持视觉的模型发送图片。按模型窗口估算预算，先缩减附件文本，不丢弃对话历史，也不强制设为 1M。
+
+### Responses 接口适配
+
+有些站点已停用 `/v1/chat/completions`，只保留 `/v1/responses`。原 App 只会打 chat 接口，直连必然失败。把 `upstream.api_style` 设为 `responses` 后，网关负责双向翻译：请求转成 `input`，非流式响应与流式事件再转回 chat 格式，App 无感知。
+
+部分站点还按客户端标识放行。这类站点把 `upstream.user_agent` 设成它名单内的客户端标识（例如 `WorkBuddy/2.1.1`）。只对自己有权使用的账号这样配置。该标识只用于对话接口，不发往 `/models`：有的站点在目录请求上遇到它会直接挂起。
+
+### 模型实测与对话重试
+
+`proxy/config.yaml` 的 `probe` 段控制模型实测：`GET /v1/models` 只返回实测可用的模型，失败的在 `ttl_seconds` 内自动从列表移除。`POST /v1/models/probe` 立即重测全部模型，返回 `removed` 列表。实测会给每个模型发一条 `max_tokens=1` 的最小请求，会消耗少量额度；不想承担就设 `probe.enabled: false`。
+
+`retry` 段控制对话重试：默认含首次共 3 次，间隔 10 秒。只重试连接失败、超时和 HTTP 408/425/429/5xx，且只在上游还没吐出任何内容时重试，不会把半截回答再追加一遍。400/401/403/404 属于配置问题，不重试。
+
+手机接入可免局域网暴露：
+
+```powershell
+adb reverse tcp:8787 tcp:8787
+```
+
+之后手机的供应商 Base URL 填 `http://127.0.0.1:8787/v1`，网关保持 `host: 127.0.0.1`。该地址已在 APK 的明文 HTTP 例外名单里。
+
+重试按钮属于对话页 UI，原 App 的界面逻辑在 Hermes 字节码里，没有可重汇编的构建链，无法添加。三次都失败后由 App 显示自己的错误提示，再点一次发送即可。重试在网关侧消化掉大部分瞬时故障，所以这个按钮通常不必用到。
+
+MCP 支持 stdio 和回环地址的 Streamable HTTP。配置服务后，带网关密钥请求 `GET /mcp/tools` 可检查连接、列出工具。网关不执行模型返回的工具调用。
+
+离线回归：`python -B .\proxy\selftest.py`。附件默认保存在 `proxy/uploads/attachments.sqlite3`，不要提交到仓库。
+
 ## 复现指南（可从 APK 一键重建）
 
 ```bash

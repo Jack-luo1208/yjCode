@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yjCode 现有功能测试用例</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --ink: #14161a;
+    --ink-2: #4a5060;
+    --ink-3: #7b8494;
+    --line: #e3e6ec;
+    --line-2: #eef0f4;
+    --brand: #2f5bd7;
+    --p0: #c0392b;
+    --p1: #b7791f;
+    --p2: #4a6b8a;
+    --ok: #1f7a4d;
+    --warn: #a35a00;
+    --radius: 10px;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px 28px 72px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 14px/1.62 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  header { margin-bottom: 28px; }
+  .eyebrow {
+    font: 600 11px/1 var(--mono);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 27px; line-height: 1.25; margin: 0 0 10px; letter-spacing: -.01em; }
+  .lede { color: var(--ink-2); max-width: 76ch; margin: 0; }
+  .meta {
+    display: flex; flex-wrap: wrap; gap: 8px 22px;
+    margin-top: 16px; padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px; color: var(--ink-3);
+  }
+  .meta b { color: var(--ink-2); font-weight: 600; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 24px 0 26px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 15px 16px; }
+  .stat .n { font: 600 24px/1.1 var(--mono); letter-spacing: -.02em; }
+  .stat .k { font-size: 12px; color: var(--ink-3); margin-top: 5px; }
+
+  .bar {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    padding: 12px 0; margin-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .bar label { font-size: 12px; color: var(--ink-3); }
+  select, input[type="search"] {
+    font: inherit; font-size: 13px; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 8px; padding: 6px 9px; min-width: 120px;
+  }
+  input[type="search"] { min-width: 220px; }
+  select:focus, input:focus { outline: 2px solid color-mix(in srgb, var(--brand) 35%, transparent); outline-offset: 1px; }
+  .count { margin-left: auto; font: 12px var(--mono); color: var(--ink-3); }
+
+  section { margin-top: 30px; }
+  h2 {
+    font-size: 15px; margin: 0 0 10px;
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  h2 .tag { font: 11px var(--mono); color: var(--ink-3); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    text-align: left; font: 600 11px var(--mono); letter-spacing: .05em;
+    text-transform: uppercase; color: var(--ink-3);
+    padding: 9px 12px; background: #fafbfc;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  tbody td { padding: 11px 12px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: #fbfcfe; }
+  td.id { font: 600 12px var(--mono); color: var(--ink-2); white-space: nowrap; }
+  td.title { font-weight: 600; min-width: 190px; }
+  td.title small { display: block; font-weight: 400; color: var(--ink-3); margin-top: 2px; }
+  td.num { font: 12px var(--mono); color: var(--ink-3); white-space: nowrap; }
+  .p { display: inline-block; font: 600 10.5px var(--mono); padding: 1px 6px; border-radius: 20px; border: 1px solid; }
+  .p0 { color: var(--p0); border-color: color-mix(in srgb, var(--p0) 35%, transparent); background: color-mix(in srgb, var(--p0) 7%, transparent); }
+  .p1 { color: var(--p1); border-color: color-mix(in srgb, var(--p1) 35%, transparent); background: color-mix(in srgb, var(--p1) 8%, transparent); }
+  .p2 { color: var(--p2); border-color: color-mix(in srgb, var(--p2) 30%, transparent); background: color-mix(in srgb, var(--p2) 6%, transparent); }
+  .a { font: 600 10.5px var(--mono); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+  .a-auto { color: var(--ok); background: color-mix(in srgb, var(--ok) 9%, transparent); }
+  .a-manual { color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, transparent); }
+  .a-gap { color: var(--ink-3); background: #f1f3f6; }
+  code { font: 12px var(--mono); background: #f2f4f7; padding: 1px 5px; border-radius: 4px; }
+  .empty { padding: 26px 14px; text-align: center; color: var(--ink-3); font-size: 13px; }
+  .note {
+    margin-top: 34px; background: var(--surface); border: 1px solid var(--line);
+    border-left: 3px solid var(--p1); border-radius: var(--radius); padding: 18px 20px;
+  }
+  .note h3 { margin: 0 0 8px; font-size: 14px; }
+  .note ul { margin: 8px 0 0; padding-left: 20px; color: var(--ink-2); }
+  .note li { margin: 5px 0; }
+  footer { margin-top: 34px; font-size: 12px; color: var(--ink-3); }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .bar { display: none; }
+    .card { break-inside: avoid; }
+    section { break-inside: avoid-page; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">yjCode · 回归测试</div>
+    <h1>现有功能测试用例</h1>
+    <p class="lede">覆盖仓库当前已实现的三块内容：本地代理网关（附件、模型实测、对话重试、视觉与上下文预算、MCP）、APK 附件按钮补丁，以及测试包的构建与签名。用例按实现行为逐条对应，标注了自动化状态，便于判断哪些已有回归保护、哪些仍需手工验证。</p>
+    <div class="meta">
+      <span><b>版本</b> v2.1.1 定制基线 + proxy 本地网关</span>
+      <span><b>环境</b> Windows 11 · Python 3.15 · Android 17（PPG-AN00）</span>
+      <span><b>自动化</b> <code>python -B proxy/selftest.py</code>（35 项，全绿）</span>
+      <span><b>更新</b> 2026-12-05</span>
+    </div>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="bar">
+    <label for="mod">模块</label>
+    <select id="mod"><option value="">全部</option></select>
+    <label for="pri">优先级</label>
+    <select id="pri">
+      <option value="">全部</option>
+      <option value="P0">P0 阻断</option>
+      <option value="P1">P1 主要</option>
+      <option value="P2">P2 次要</option>
+    </select>
+    <label for="auto">状态</label>
+    <select id="auto">
+      <option value="">全部</option>
+      <option value="auto">已自动化</option>
+      <option value="manual">需手工</option>
+    </select>
+    <input id="q" type="search" placeholder="搜索用例编号、标题、预期…">
+    <span class="count" id="count"></span>
+  </div>
+
+  <div id="out"></div>
+
+  <div class="note">
+    <h3>本轮回退修复</h3>
+    <ul>
+      <li><b>流式中途断流不再卡死。</b>上游连接在回复过程中断开时，网关补发 <code>data: [DONE]</code> 结束帧，App 会退出生成态，而不是一直显示「正在生成」。此时答案可能不完整，但不重复输出（对应 D18）。</li>
+      <li><b>补齐 20 条未覆盖用例。</b>限额边界（第 9 个文件、会话与全库字节上限）、参数校验、超时与连接失败耗尽重试、MCP 不可达降级、健康检查全部纳入自动回归（A10、B3、B5、B7、B12、B16–B18、C3、D3–D9、D14、D15、D18、F3）。</li>
+      <li><b>MCP 不可达确认降级。</b>服务连不上时 <code>GET /mcp/tools</code> 仍返回 200，该服务标记为 unavailable 并附错误类型，不会拖垮整个接口（F3）。</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <h3>仍无法修复或无法自动化的项</h3>
+    <ul>
+      <li><b>真机直连真实供应商仍未闭环。</b>手机添加真实供应商后表现为「无法连接供应商」，供应商模型列表测试同样失败。该路径绕开网关，网关侧重试与实测无法覆盖；需先在手机上确认该域名可达。</li>
+      <li><b>重试按钮不存在。</b>对话页界面逻辑在 Hermes 字节码内，没有可重汇编的构建链，无法添加按钮。三次失败后只能重新点击发送。</li>
+      <li><b>模型实测消耗额度。</b>每个模型一条 <code>max_tokens=1</code> 请求，大目录下首次列表会变慢。需人工记录额度与耗时（C12）。</li>
+      <li><b>附件按钮不上传。</b>当前只调用系统选择器并提示，未读取内容、未随消息发送，上传链路只能通过网关接口验证。</li>
+      <li><b>MCP 只做发现。</b>网关不执行模型返回的工具调用，用例只验证连接与列表。</li>
+      <li><b>G/H 两组为手工验证。</b>APK 按钮与签名打包需真机与构建产物，已在此前的真机与打包环节逐条确认，未纳入自动回归。</li>
+    </ul>
+  </div>
+
+  <footer>生成于 2026-12-05 · 用例编号为稳定标识，可直接用于缺陷单与自动化用例命名。</footer>
+</div>
+
+<script>
+const MODULES = {
+  auth:   { name: "网关启动与鉴权", tag: "A" },
+  upload: { name: "附件上传与配额", tag: "B" },
+  models: { name: "模型目录与实测", tag: "C" },
+  chat:   { name: "对话与重试",     tag: "D" },
+  vision: { name: "视觉与上下文预算", tag: "E" },
+  mcp:    { name: "MCP 连接",       tag: "F" },
+  apk:    { name: "APK 附件按钮",   tag: "G" },
+  build:  { name: "构建与签名",     tag: "H" }
+};
+
+const CASES = [
+  // A 启动与鉴权
+  ["A1","auth","未配置网关密钥时拒绝启动","删除 GATEWAY_API_KEY 后启动 gateway.py","直接运行启动命令","进程以 ValueError 退出，提示需设置至少 16 字符的 ASCII 密钥","P0","manual"],
+  ["A2","auth","密钥过短时拒绝启动","GATEWAY_API_KEY 设为 15 字符","启动网关","启动失败，报同一错误，不进入监听","P1","manual"],
+  ["A3","auth","非 ASCII 密钥被拒绝","GATEWAY_API_KEY 含中文或空格","启动网关","启动失败，不生成可用服务","P1","manual"],
+  ["A4","auth","无凭证访问受保护接口","网关正常启动","不带 Authorization 请求 GET /v1/models","返回 401，且不向上游发起任何请求","P0","auto"],
+  ["A5","auth","错误凭证被拒绝","同上","Bearer 填错误密钥","返回 401，未泄漏上游信息","P0","manual"],
+  ["A6","auth","正确凭证放行","同上","Bearer 填网关密钥","返回 200，响应体为模型列表结构","P0","manual"],
+  ["A7","auth","默认只监听本机","使用仓库 config.yaml 默认值","启动后查看监听地址","仅绑定 127.0.0.1:8787","P0","auto"],
+  ["A8","auth","非本机监听缺少 TLS 时拒绝","未配置 ssl_certfile/ssl_keyfile","以 0.0.0.0 或局域网 IP 启动","启动被拒绝，避免明文暴露到局域网","P0","auto"],
+  ["A9","auth","配置证书后允许非本机监听","提供 cert.pem 与 key.pem","以局域网 IP 启动","启动成功，证书路径按配置目录解析","P1","auto"],
+  ["A10","auth","健康检查反映上游配置","上游地址留空 / 已填两种状态","GET /health","ok 为 true，upstream_configured 随配置变化","P2","auto"],
+
+  // B 附件
+  ["B1","upload","上传 UTF-8 文本成功","网关启动，sid 合法","POST /upload 传一个 txt 与 sid","返回 201，含文件名、大小、时间，不含文件内容","P0","auto"],
+  ["B2","upload","同一会话上传多个文件","sid 已存在","连续上传不超过 8 个文件","全部 201，GET /files 按时间返回全部条目","P1","auto"],
+  ["B3","upload","超过单会话文件数上限","同一 sid 已有 8 个文件","上传第 9 个","返回 413，提示会话配额超限","P1","auto"],
+  ["B4","upload","单文件超过 5 MiB","准备 5 MiB + 1 字节文件","上传","返回 413，文件不落库","P0","auto"],
+  ["B5","upload","空文件被拒绝","准备 0 字节文件","上传","返回 400，提示附件为空","P2","auto"],
+  ["B6","upload","文件名含路径分隔符被拒绝","文件名含 / 或反斜杠","上传","返回 400，不写入磁盘","P0","auto"],
+  ["B7","upload","文件名超长或含不可打印字符","文件名 161 字符 / 含控制字符","上传","返回 400","P2","auto"],
+  ["B8","upload","会话 ID 格式非法","sid 含大写、斜杠或超出长度","上传","返回 400，不创建记录","P1","auto"],
+  ["B9","upload","不支持的扩展名被拒绝","上传 pdf / exe","上传","返回 415，仅保存支持的文本与图片类型","P1","auto"],
+  ["B10","upload","图片扩展名与内容不符","把非图片字节命名为 png","上传","返回 415，按魔数校验，不信任扩展名","P0","auto"],
+  ["B11","upload","文本附件含 NUL 字节被拒绝","txt 内含 0x00","上传","返回 415，按二进制处理并拒绝","P1","auto"],
+  ["B12","upload","单会话累计超 20 MiB 被拒绝","同一 sid 已接近上限","再传大文件","返回 413","P2","auto"],
+  ["B13","upload","附件列表不返回文件内容","已上传文件","GET /files?sid=...","仅返回元数据，无 mime 与 data 原始字节","P0","auto"],
+  ["B14","upload","清空指定会话不影响其他会话","两个 sid 各有文件","DELETE /files?sid=A","A 列表为空，B 仍有文件","P0","auto"],
+  ["B15","upload","会话之间互相隔离","两个 sid 各上传同名文件","分别对话注入","各自内容不串到另一会话","P0","auto"],
+  ["B16","upload","缺少 sid 或 file 字段","构造不完整表单","POST /upload","返回 400，提示需会话 ID 与单个附件","P1","auto"],
+  ["B17","upload","非 multipart 请求被拒绝","Content-Type 为 application/json","POST /upload","返回 415","P2","auto"],
+  ["B18","upload","全库超 128 MiB 被拒绝","多会话累计接近上限","继续上传","返回 413，保护磁盘占用","P2","auto"],
+
+  // C 模型目录与实测
+  ["C1","models","模型列表合并上游目录与本地覆盖","上游 /models 正常返回","GET /v1/models","返回上游模型与 config.yaml 中 models 的并集","P0","auto"],
+  ["C2","models","上游不支持 /models 时保留本地配置","上游 /models 返回 404","GET /v1/models","仍返回本地 models 配置，不报错","P1","auto"],
+  ["C3","models","缺少 id 的目录条目被忽略","上游返回含空 id 的条目","GET /v1/models","该条目不出现在结果中","P2","auto"],
+  ["C4","models","能力元数据按多种字段名解析","上游分别用 context_window、context_length、max_model_len、input_modalities","GET /v1/models","窗口与视觉能力解析正确","P1","auto"],
+  ["C5","models","本地配置覆盖上游声明","models 中为某模型写 vision 与 context_window","GET /v1/models","返回本地值，优先于上游","P0","auto"],
+  ["C6","models","实测剔除不可用模型","probe.enabled 为 true，部分模型返回非 200","GET /v1/models","仅返回实测有响应的模型","P0","auto"],
+  ["C7","models","实测结果在 TTL 内复用","连续两次请求列表","第二次 GET /v1/models","不产生新的探测请求，响应更快","P1","auto"],
+  ["C8","models","强制重测并报告被剔除项","部分模型不可用","POST /v1/models/probe","返回 removed 列表与剩余模型","P1","auto"],
+  ["C9","models","关闭实测时拒绝强制重测","probe.enabled 为 false","POST /v1/models/probe","返回 409","P2","auto"],
+  ["C10","models","探测超时或非 200 记为不可用","构造超时或 404 的模型","触发探测","该模型不出现在列表","P1","auto"],
+  ["C11","models","未探测或已过期的模型保留","清空探测缓存","GET /v1/models","未探测模型仍列出，不误删","P0","auto"],
+  ["C12","models","实测会消耗额度","观察上游用量","首次 GET /v1/models","每个模型一条 max_tokens=1 请求，用量小幅增加","P2","manual"],
+
+  // D 对话与重试
+  ["D1","chat","正常非流式对话","已配置上游","POST /v1/chat/completions","返回 200，choices 正常","P0","auto"],
+  ["D2","chat","流式响应逐块透传","上游返回 SSE","stream 为 true","响应体与上游分块一致，连接结束后释放上游","P0","auto"],
+  ["D3","chat","stream 非布尔被拒绝","构造 stream 为字符串","发请求","返回 400","P2","auto"],
+  ["D4","chat","model 缺失或为空被拒绝","请求体无 model","发请求","返回 400","P1","auto"],
+  ["D5","chat","messages 为空被拒绝","messages 为 []","发请求","返回 400","P1","auto"],
+  ["D6","chat","消息缺少 role 被拒绝","messages 中某项无 role","发请求","返回 400","P2","auto"],
+  ["D7","chat","不支持的内容类型被拒绝","content 为数字或未知 part 类型","发请求","返回 400，仅接受文本与 image_url","P2","auto"],
+  ["D8","chat","同时指定两种输出上限被拒绝","同时给 max_tokens 与 max_completion_tokens","发请求","返回 400","P2","auto"],
+  ["D9","chat","输出上限非正整数被拒绝","max_tokens 为 0、负数或字符串","发请求","返回 400","P2","auto"],
+  ["D10","chat","未指定上限时注入默认预留","不传任何上限字段","发请求","按 output_limit_field 注入模型预留值","P1","auto"],
+  ["D11","chat","瞬时失败后重试成功","前 2 次返回 502，第 3 次 200","发对话请求","最终 200，共 3 次上游请求，间隔 10 秒两次","P0","auto"],
+  ["D12","chat","三次失败后返回错误且不泄漏上游内容","连续返回 502","发对话请求","返回 502，错误体不含上游原始报文","P0","auto"],
+  ["D13","chat","配置类错误不重试","返回 401","发对话请求","立即返回 401，仅 1 次上游请求","P0","auto"],
+  ["D14","chat","上游超时耗尽重试","连续超时","发对话请求","3 次后返回 504","P1","auto"],
+  ["D15","chat","连接失败耗尽重试","上游端口不可达","发对话请求","3 次后返回 502","P1","auto"],
+  ["D16","chat","请求流式但上游返回 JSON","上游返回 application/json","stream 为 true","返回 502，提示上游未返回 SSE","P1","auto"],
+  ["D17","chat","上游 5xx 对外归一为 502","上游返回 500 或 503","发对话请求","对客户端返回 502，隐藏上游状态细节","P1","auto"],
+  ["D18","chat","重试不会重复追加半截回答","第一次已开始输出后中断","发流式请求","不重发，避免同一条回复出现两段","P0","auto"],
+
+  // E 视觉与上下文
+  ["E1","vision","视觉模型收到图片附件","模型声明支持图片，会话内有 png","带 @sid 发对话","最后一条 user 消息追加 image_url 的 data URL","P0","auto"],
+  ["E2","vision","纯文本模型拒绝图片附件","模型未声明视觉，会话内有图片","带 @sid 发对话","返回 400，提示模型未配置图片输入","P0","auto"],
+  ["E3","vision","纯文本模型拒绝内联图片","消息内自带 image_url","发对话","返回 400，且不产生上游请求","P0","auto"],
+  ["E4","vision","超出上下文预算被拒绝","模型窗口较小，输入明显超限","发对话","返回 413，不发送到上游","P1","auto"],
+  ["E5","vision","预算紧张时截断附件文本","附件文本较长、窗口接近上限","带 @sid 发对话","附件文本被截断，响应头 X-Attachment-Context-Limited 为 true","P0","auto"],
+  ["E6","vision","超预算不丢弃对话历史","带多轮历史与长附件","发对话","历史消息原样保留，仅压缩附件文本","P0","auto"],
+  ["E7","vision","含 @ 的真实模型名不被误拆","模型 ID 为 named@revision 且在目录中","直接用它发对话","按完整模型名处理，不当作会话 ID","P0","auto"],
+  ["E8","vision","model@sid 正确拆分为模型与会话","目录中无该完整 ID","用 模型@会话ID 发对话","拆分为模型与会话，注入该会话附件","P0","auto"],
+  ["E9","vision","图片附件在非视觉模型下不消耗请求","同上构造","发对话","返回 400，上游请求数为 0","P1","auto"],
+
+  // F MCP
+  ["F1","mcp","stdio 服务可连接并列出工具","配置一个 stdio MCP 服务","GET /mcp/tools","返回 servers 状态 connected 与工具名列表","P1","auto"],
+  ["F2","mcp","Streamable HTTP 服务可连接","配置回环地址的 HTTP 服务","GET /mcp/tools","返回 connected 与工具列表","P1","auto"],
+  ["F3","mcp","服务不可达时降级标记","配置不可用地址","GET /mcp/tools","该服务标记为失败，接口整体不 500","P1","auto"],
+  ["F4","mcp","未授权访问工具列表被拒绝","不带凭证","GET /mcp/tools","返回 401","P0","auto"],
+  ["F5","mcp","模型返回工具调用时网关原样透传","上游返回 tool_calls","发对话","响应原样返回，网关不执行该调用","P0","auto"],
+  ["F6","mcp","不向上游注入 tools 参数","已配置 MCP 服务","发对话","上游请求体不含 tools 字段","P1","auto"],
+
+  // G APK
+  ["G1","apk","对话页输入框左侧出现回形针","安装并存测试包","进入对话页","输入框左侧显示可点击的回形针按钮","P0","manual"],
+  ["G2","apk","点击回形针打开系统选择器","同上","点击按钮","弹出 Android 系统文件选择器（documentsui）","P0","manual"],
+  ["G3","apk","选中文件后提示未上传","选择器内选中测试文件","选中并返回","显示「已选择文件，尚未上传」","P0","manual"],
+  ["G4","apk","返回对话后按钮仍可用","完成一次选择","回到对话页","回形针仍显示且可再次点击","P1","manual"],
+  ["G5","apk","按钮文案随界面语言切换","切换到英文界面","观察无障碍描述","显示 Add attachment；中文为「添加附件」","P2","manual"],
+  ["G6","apk","非对话页不显示按钮","进入工作台、供应商等页面","观察界面","不出现回形针，避免遮挡","P1","manual"],
+  ["G7","apk","不读取文件内容也不上传","选择任意文件","抓包观察","无网络请求，未读取文件字节","P0","manual"],
+  ["G8","apk","启动无字节码校验错误","安装后冷启动","打开应用","无 VerifyError，正常进入工作台","P0","manual"],
+
+  // H 构建与签名
+  ["H1","build","测试包签名有效","产出 APK","apksigner verify","v2/v3 签名验证通过","P0","manual"],
+  ["H2","build","APK 对齐符合要求","产出 APK","zipalign -c -P 16 4","16 KiB 对齐校验通过","P1","manual"],
+  ["H3","build","除 DEX 外包内条目未变","与基线 APK 对比","逐条目哈希比对","仅 classes.dex 与 classes2.dex 变化，其余完全一致","P0","manual"],
+  ["H4","build","Manifest、资源与 Hermes 未改","同上","比对 AndroidManifest、resources.arsc、assets/index.android.bundle","三者与基线逐字节一致","P0","manual"],
+  ["H5","build","并存包不覆盖原应用","测试机已装正式版","安装独立包名测试包","两个应用同时存在，正式版数据不变","P0","manual"],
+  ["H6","build","原应用安装包未被修改","测试完成后","比对正式版本 base.apk 哈希","与测试前一致","P0","manual"]
+];
+
+const statAuto = CASES.filter(c => c[7] === "auto").length;
+const statManual = CASES.filter(c => c[7] === "manual").length;
+const statGap = CASES.filter(c => c[7] === "gap").length;
+const statP0 = CASES.filter(c => c[6] === "P0").length;
+
+document.getElementById("stats").innerHTML = [
+  [CASES.length, "用例总数"],
+  [statP0, "P0 阻断级"],
+  [statAuto, "已有自动化"],
+  [statManual, "需手工执行"],
+  [statGap, "暂未覆盖"]
+].map(([n, k]) => `<div class="stat"><div class="n">${n}</div><div class="k">${k}</div></div>`).join("");
+
+const modSel = document.getElementById("mod");
+for (const [key, m] of Object.entries(MODULES)) {
+  const o = document.createElement("option");
+  o.value = key; o.textContent = `${m.tag}. ${m.name}`;
+  modSel.appendChild(o);
+}
+
+const LABEL = { auto: ["已自动化", "a-auto"], manual: ["需手工", "a-manual"] };
+
+function render() {
+  const mod = modSel.value;
+  const pri = document.getElementById("pri").value;
+  const st = document.getElementById("auto").value;
+  const q = document.getElementById("q").value.trim().toLowerCase();
+
+  const rows = CASES.filter(c =>
+    (!mod || c[1] === mod) &&
+    (!pri || c[6] === pri) &&
+    (!st || c[7] === st) &&
+    (!q || (c[0] + " " + c[2] + " " + c[3] + " " + c[4] + " " + c[5]).toLowerCase().includes(q))
+  );
+
+  const groups = mod ? [mod] : Object.keys(MODULES);
+  const out = [];
+  for (const key of groups) {
+    const items = rows.filter(c => c[1] === key);
+    if (!items.length) continue;
+    out.push(`<section><h2>${MODULES[key].tag}. ${MODULES[key].name}<span class="tag">${items.length} 项</span></h2>
+      <div class="card"><table><thead><tr>
+        <th style="width:56px">编号</th><th>用例</th><th style="width:190px">前置条件</th>
+        <th style="width:200px">步骤</th><th>预期结果</th><th style="width:52px">优先级</th><th style="width:82px">状态</th>
+      </tr></thead><tbody>
+      ${items.map(c => `<tr>
+        <td class="id">${c[0]}</td>
+        <td class="title">${c[2]}</td>
+        <td>${c[3]}</td>
+        <td>${c[4]}</td>
+        <td>${c[5]}</td>
+        <td><span class="p ${c[6].toLowerCase()}">${c[6]}</span></td>
+        <td><span class="a ${LABEL[c[7]][1]}">${LABEL[c[7]][0]}</span></td>
+      </tr>`).join("")}
+      </tbody></table></div></section>`);
+  }
+
+  document.getElementById("out").innerHTML = out.join("") ||
+    `<div class="card empty">没有匹配的用例，放宽筛选条件试试。</div>`;
+  document.getElementById("count").textContent = `${rows.length} / ${CASES.length} 项`;
+}
+
+for (const el of [modSel, document.getElementById("pri"), document.getElementById("auto"), document.getElementById("q")]) {
+  el.addEventListener("input", render);
+  el.addEventListener("change", render);
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Local work notes and test artifacts
+.workbuddy/
+proxy/.selftest-*/
+proxy/uploads/
+proxy/live-uploads/
+*.pyc
+__pycache__/
