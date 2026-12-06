@@ -6,3 +6,12 @@ proxy/live-uploads/
 *.pyc
 __pycache__/
 proxy/models-curated.json
+# Investigation scratch (Hermes bytecode analysis)
+/js-tmp/
+/bundle.bin
+/dis.hasm
+/*.py.tmp
+/hbc*.py
+/scan.py
+/s[0-9].py
+/window*.py
