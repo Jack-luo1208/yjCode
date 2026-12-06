@@ -116,7 +116,7 @@ class OfflineUpstream:
                  "usage": {"input_tokens": 5, "output_tokens": 1, "total_tokens": 6}})
             self.response = reply
             return reply
-        if json.get("stream") is False and messages[0].get("content") == "ping":
+        if json.get("stream") is False and messages[0].get("content") in ("ping", "1+1"):
             status = 404 if json["model"] in self.unhealthy else 200
             reply = Reply({"choices": [{"message": {"role": "assistant", "content": "p"}, "index": 0}]}
                           if status == 200 else {"error": "no channel"}, status=status)

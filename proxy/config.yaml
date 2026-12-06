@@ -38,9 +38,12 @@ retry:
 # 这会消耗少量额度；不接受探测开销时改成 enabled: false。
 probe:
   enabled: true
-  timeout_seconds: 10
+  timeout_seconds: 20
   ttl_seconds: 600     # 10 分钟内不重复探测
   max_concurrency: 4
+  # 探测提示与预算。个别上游会把单 token 或无内容请求判错，用一次简短问答更稳。
+  prompt: "1+1"
+  max_output_tokens: 64
 
 # 自动读取上游 /models。供应商没返回能力元数据时，按真实模型 ID 在此补齐。
 # 未知窗口时不强设上限；上游未声明视觉且无本地配置时，不发图片。

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yjCode 当前版本冒烟测试报告</title>
+<style>
+  :root{
+    --bg:#f6f7f9;--surface:#fff;--ink:#14161a;--ink-2:#4a5060;--ink-3:#7b8494;--line:#e3e6ec;--line-2:#eef0f4;
+    --brand:#2f5bd7;--ok:#1f7a4d;--warn:#a35a00;--bad:#c0392b;--radius:10px;
+    --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:40px 28px 72px;background:var(--bg);color:var(--ink);
+       font:14px/1.62 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1120px;margin:0 auto}
+  .eyebrow{font:600 11px/1 var(--mono);letter-spacing:.14em;color:var(--brand);margin-bottom:10px}
+  h1{font-size:26px;line-height:1.25;margin:0 0 10px}
+  .lede{color:var(--ink-2);max-width:74ch}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3)}
+  .meta b{color:var(--ink-2);font-weight:600}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:24px 0}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px}
+  .card .n{font:600 24px/1.1 var(--mono)}
+  .card .k{font-size:12px;color:var(--ink-3);margin-top:5px}
+  h2{font-size:15px;margin:32px 0 10px;display:flex;align-items:baseline;gap:10px}
+  h2 .tag{font:11px var(--mono);color:var(--ink-3)}
+  table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  thead th{text-align:left;font:600 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);
+           padding:9px 12px;background:#fafbfc;border-bottom:1px solid var(--line);white-space:nowrap}
+  tbody td{padding:11px 12px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  td.id{font:600 12px var(--mono);color:var(--ink-2);white-space:nowrap}
+  .st{display:inline-block;font:600 10.5px var(--mono);padding:1px 6px;border-radius:20px;border:1px solid}
+  .pass{color:var(--ok);border-color:rgba(31,122,77,.35);background:rgba(31,122,77,.08)}
+  .block{color:var(--warn);border-color:rgba(163,90,0,.35);background:rgba(163,90,0,.08)}
+  .fail{color:var(--bad);border-color:rgba(192,57,43,.35);background:rgba(192,57,43,.08)}
+  .note{margin-top:34px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--brand);
+        border-radius:var(--radius);padding:18px 20px}
+  .note h3{margin:0 0 8px;font-size:14px}
+  .note ol{margin:8px 0 0;padding-left:20px;color:var(--ink-2)}
+  .note li{margin:6px 0}
+  code{font:12px var(--mono);background:#f2f4f7;padding:1px 5px;border-radius:4px}
+  pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:var(--radius);overflow:auto;
+      font:12px/1.55 var(--mono);margin:12px 0 0}
+  footer{margin-top:30px;font-size:12px;color:var(--ink-3)}
+  @media print{body{background:#fff;padding:0}.note,table{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">yjCode · 冒烟测试</div>
+    <h1>当前版本冒烟测试报告</h1>
+    <p class="lede">对当前工作树做了九项冒烟，覆盖离线回归、图标构建、APK 重命名打包、附件补丁打包、网关进程、真实上游链路与真机安装。其中发现并修复一个真链路阻断：模型探测提示词被上游拒绝，修复后模型列表与对话均恢复。</p>
+    <div class="meta">
+      <span><b>版本</b> `ai.yjcode.app` · versionName 2.1.1</span>
+      <span><b>仓库</b> main @ 2903998 + 未提交探测修复</span>
+      <span><b>设备</b> PPG-AN00（AVAY025429000719）</span>
+      <span><b>上游</b> xingchiapi.com（Responses API）</span>
+    </div>
+  </header>
+
+  <div class="cards">
+    <div class="card"><div class="n">9</div><div class="k">冒烟项</div></div>
+    <div class="card"><div class="n">8</div><div class="k">通过</div></div>
+    <div class="card"><div class="n">1</div><div class="k">发现并已修复</div></div>
+    <div class="card"><div class="n">0</div><div class="k">阻塞</div></div>
+  </div>
+
+  <section>
+    <h2>冒烟结果<span class="tag">S1–S9</span></h2>
+    <table>
+      <thead><tr><th style="width:56px">编号</th><th>用例</th><th style="width:190px">步骤要点</th><th>预期</th><th style="width:230px">实测</th><th style="width:70px">结果</th></tr></thead>
+      <tbody>
+        <tr><td class="id">S1</td><td>离线回归全量</td><td>运行 selftest</td><td>36 项全通过</td><td><code>Ran 36 tests ... OK</code></td><td><span class="st pass">PASS</span></td></tr>
+        <tr><td class="id">S2</td><td>图标生成</td><td>跑 make_icon.py，读回全部 webp</td><td>5 密度 × square/round 共 10 个，格式为 WebP，尺寸 48/72/96/144/192</td><td>10 个文件全部符合尺寸</td><td><span class="st pass">PASS</span></td></tr>
+        <tr><td class="id">S3</td><td>yjCode 包构建与标识</td><td>跑 build_yjcode_apk.py，再读 badging</td><td>包名 <code>ai.yjcode.app</code>、标签 <code>yjCode</code>、图标指向 xxxhdpi</td><td>全部符合；SHA256 <code>b948bec3…</code></td><td><span class="st pass">PASS</span></td></tr>
+        <tr><td class="id">S4</td><td>yjCode 包签名与差异面</td><td>apksigner verify + 与非签名条目逐字节比对</td><td>v2/v3 通过；仅清单与 10 个图标变化，其余一致</td><td>校验通过；<code>changed 11</code>，<code>other identical True</code></td><td><span class="st pass">PASS</span></td></tr>
+        <tr><td class="id">S5</td><td>附件补丁包构建</td><td>用 v2.1.1 定制基线跑 build_attachment_apk.py</td><td>仅 classes.dex/classes2.dex 变化，其余 1255 项不变</td><td><code>Verified 1255 unchanged payload entries</code></td><td><span class="st pass">PASS</span></td></tr>
+        <tr><td class="id">S6</td><td>网关进程冒烟</td><td>独立端口启动进程，请求 health / 无凭证 / 带凭证</td><td>health 正常；无凭证 401；带凭证 200</td><td>health ok；无凭证 401；models 200</td><td><span class="st pass">PASS</span></td></tr>
+        <tr><td class="id">S7</td><td>真链路模型探测</td><td>网关连真实上游，取 /v1/models</td><td>返回可用模型</td><td>返回 <code>gpt-6.1-sol</code></td><td><span class="st pass">PASS</span></td></tr>
+        <tr><td class="id">S8</td><td>真链路对话</td><td>经网关发 1+1</td><td>返回 2</td><td><code>chat: 2</code></td><td><span class="st pass">PASS</span></td></tr>
+        <tr><td class="id">S9</td><td>真机端到端</td><td> yjCode 内添加 gatelive→gpt-6.1-sol，发 1+1</td><td>返回 2，无报错</td><td>供应商重配成功（HTTP 200，1 个模型）；对话返回 <code>2</code>，上下文 822/1M</td><td><span class="st pass">PASS</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="note">
+    <h3>S7 暴露的问题与修复</h3>
+    <ol>
+      <li>现象：第一次探测把 <code>gpt-6.1-sol</code> 判为不可用，<code>/v1/models</code> 返回空，但同样的模型能正常对话。</li>
+      <li>直连复现：该上游对 <code>input:"ping"</code>、<code>max_output_tokens:1</code>（甚至 64）返回 <code>upstream_error</code>，对 <code>"1+1"</code> 正常。说明探测请求本身太单薄。</li>
+      <li>修复：探测改为默认 <code>prompt: "1+1"</code>、<code>max_output_tokens: 64</code>，并开放 <code>probe.prompt</code> / <code>probe.max_output_tokens</code> 配置。见 <code>proxy/gateway.py</code>、<code>proxy/config.yaml</code>。</li>
+      <li>验证：回归仍 36 项通过；重启网关后 <code>models: gpt-6.1-sol</code>、<code>chat: 2</code>。</li>
+    </ol>
+  </div>
+
+  <div class="note">
+    <h3>冒烟过程中处理的环境阻塞</h3>
+    <ol>
+      <li>Windscribe 反复抢焦点，三次打断界面自动化。已恢复为启用状态并经复测确认：VPN 开启下真机 1+1 仍返回 2，说明抢焦点是弹窗问题而非链路问题。</li>
+      <li>新包名等于新应用，本地无任何供应商。测试包里重新添加了 <code>gatelive</code>（Base URL <code>http://127.0.0.1:8787/v1</code>，模型 <code>gpt-6.1-sol</code>），原 <code>prime</code> 供应商随旧包名留在原应用里，未受影响。</li>
+    </ol>
+  </div>
+
+  <section>
+    <h2>复现命令<span class="tag">可重跑</span></h2>
+    <pre># 1. 离线回归
+"C:/Users/cctry/AppData/Local/Python/pythoncore-3.15-64/python.exe" -B proxy/selftest.py -q
+
+# 2. 图标
+"C:/Users/cctry/AppData/Local/Python/pythoncore-3.15-64/python.exe" -B patch/make_icon.py "F:/.../yjcode-icon"
+
+# 3. yjCode 重命名打包（换新输出名）
+"C:/Users/cctry/AppData/Local/Python/pythoncore-3.15-64/python.exe" -B patch/build_yjcode_apk.py \
+  --base "F:/.../WorkBuddy-v2.1.1-attachment-device-test-v2.apk" \
+  --icons "F:/.../yjcode-icon" --sdk "F:/Android/Sdk" --output "F:/.../yjCode-smoke.apk"
+
+# 4. 附件补丁打包
+"C:/Users/cctry/AppData/Local/Python/pythoncore-3.15-64/python.exe" -B patch/build_attachment_apk.py \
+  --base "F:/proiect/workbuddy-patch/workbuddy-v2.1.1-custom.apk" \
+  --sdk "F:/Android/Sdk" --apktool "C:/Users/cctry/wbtools/apktool.jar" --output "F:/.../attachment-smoke.apk"
+
+# 5. 真链路（密钥走环境变量）
+$env:GATEWAY_API_KEY="<你自己的网关密钥>"
+$env:UPSTREAM_API_KEY="<你的上游密钥>"
+python -B proxy/gateway.py --config "F:/.../gateway-live.yaml"
+Invoke-RestMethod -Uri 'http://127.0.0.1:8787/v1/models' -Headers @{Authorization="Bearer $env:GATEWAY_API_KEY"}</pre>
+  </section>
+
+  <footer>生成于 2026-12-06 · 冒烟重点是能用，不覆盖全部用例；全量用例见 <code>docs/TEST-CASES.html</code>。</footer>
+</div>
+</body>
+</html>

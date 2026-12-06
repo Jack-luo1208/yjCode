@@ -443,8 +443,12 @@ class Gateway:
         self.probe_timeout = float(probe.get("timeout_seconds", 10))
         self.probe_ttl = float(probe.get("ttl_seconds", 600))
         self.probe_concurrency = int(probe.get("max_concurrency", 4))
+        self.probe_prompt = str(probe.get("prompt", "1+1"))
+        self.probe_budget = int(probe.get("max_output_tokens", 64))
         if self.probe_timeout <= 0 or self.probe_ttl < 0 or not 1 <= self.probe_concurrency <= 16:
             raise ValueError("probe.timeout_seconds, ttl_seconds and max_concurrency are out of range")
+        if not self.probe_prompt or not 1 <= self.probe_budget <= 4096:
+            raise ValueError("probe.prompt and probe.max_output_tokens are out of range")
         self.health: dict[str, tuple[bool, float]] = {}
         self.health_lock = asyncio.Lock()
         attachments = config.get("attachments", {})
@@ -506,11 +510,11 @@ class Gateway:
         """One minimal completion. Only a usable answer counts as healthy."""
         if self.api_style == "responses":
             path = "/responses"
-            body = {"model": name, "input": "ping", "max_output_tokens": 1, "stream": False}
+            body = {"model": name, "input": self.probe_prompt, "max_output_tokens": self.probe_budget, "stream": False}
         else:
             path = "/chat/completions"
-            body = {"model": name, "messages": [{"role": "user", "content": "ping"}],
-                    "max_tokens": 1, "stream": False}
+            body = {"model": name, "messages": [{"role": "user", "content": self.probe_prompt}],
+                    "max_tokens": self.probe_budget, "stream": False}
         try:
             response = await self.session.post(f"{self.upstream_url}{path}", json=body,
                                                headers=self.upstream_headers(), allow_redirects=False,
