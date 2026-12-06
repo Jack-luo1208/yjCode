@@ -73,6 +73,11 @@
       <span><b>伴生组件</b> proxy/ 本地网关</span>
       <span><b>方法</b> 字节码反编译 + 清单解析 + 真机复现</span>
     </div>
+    <div class="meta">
+      <span><b>修复状态</b> 5 项已修并真机验证（D4 / D5 / D6 / F1 / F2）</span>
+      <span><b>产物</b> yjCode-v2.1.1-hardened.apk</span>
+      <span><b>回归</b> 43 项离线用例全通过</span>
+    </div>
   </header>
 
   <div class="cards">
@@ -137,8 +142,10 @@
         <h3>竖屏锁定，无平板与折叠适配</h3></div>
       <p>主 Activity 固定 <code>screenOrientation=portrait</code>。对一个标称「工作台」、面向多模型管理的产品，
         横屏与平板场景被直接排除，双栏布局、并排对比这类交互无从谈起。</p>
-      <div class="ev"><b>证据</b> 清单 <code>android:screenOrientation=0x1</code>（portrait）；
-        <code>launchMode=0x2</code>（singleTask）。</div>
+      <div class="ev"><b>证据</b> 原清单 <code>android:screenOrientation=0x1</code>（portrait）；
+        <code>launchMode=0x2</code>（singleTask）。
+        <b>已修</b> 改为 <code>FULL_SENSOR</code>，系统侧确认 <code>requestedOrientation=SCREEN_ORIENTATION_FULL_SENSOR</code>。
+        注：本机荣耀 ROM 无法用 adb 强制物理旋转，只验证到声明层。</div>
     </div>
 
     <div class="item">
@@ -148,7 +155,11 @@
         前三者是通用约定，最后一个显然是某台开发机的地址，被固化进了发布产物。换网络即失效，
         而且向所有使用者暴露了一个内部拓扑细节。</p>
       <div class="ev"><b>证据</b> <code>res/xml/network_security_config.xml</code>：base-config 禁明文，
-        domain-config 对上述四项放开。</div>
+        domain-config 对上述四项放开。<b>已修</b> 删除该 <code>&lt;domain&gt;</code> 元素，现仅保留
+        <code>127.0.0.1 / localhost / 10.0.2.2</code>。
+        <b>踩坑记录</b> 首次尝试把字符串引用改指向 <code>127.0.0.1</code>，造成重复域名，
+        系统在启动时抛 <code>XmlConfigSource$ParserException: already been specified</code> 直接崩包——
+        必须删元素，不能改引用。</div>
     </div>
 
     <div class="item">
@@ -158,7 +169,8 @@
         <code>SecureStore</code>，API Key 不会进备份。但供应商配置、模型清单、对话记录都在可备份范围内，
         会随系统备份离开设备。对团队自用可接受，对外分发需要重新评估。</p>
       <div class="ev"><b>证据</b> 清单 <code>debuggable=0xffffffff</code>、<code>allowBackup=0xffffffff</code>；
-        <code>secure_store_backup_rules.xml</code> 的 <code>exclude path="SecureStore"</code>。</div>
+        <code>secure_store_backup_rules.xml</code> 的 <code>exclude path="SecureStore"</code>。
+        <b>已修</b> 两者均置 false，加固包启动、拉取模型、对话 1+1 均正常。</div>
     </div>
   </section>
 
@@ -283,7 +295,7 @@
       <thead><tr><th style="width:54px">编号</th><th>问题</th><th style="width:76px">级别</th>
         <th style="width:130px">通道</th><th style="width:96px">状态</th></tr></thead>
       <tbody>
-        <tr><td class="num">D1</td><td>无源码，界面不可迭代</td><td>P0</td><td>取源码</td><td>阻断中</td></tr>
+        <tr><td class="num">D1</td><td>无源码，界面不可迭代</td><td>P0</td><td>取源码</td><td><b style="color:#b3261e">阻断中</b></td></tr>
         <tr><td class="num">F1</td><td>配置覆盖模型被探测误杀</td><td>P1</td><td>网关</td><td>已修</td></tr>
         <tr><td class="num">F3</td><td>连接失败提示误诊</td><td>P1</td><td>需源码</td><td>待定</td></tr>
         <tr><td class="num">F4</td><td>测试与拉取混为一个动作</td><td>P1</td><td>需源码</td><td>待定</td></tr>
@@ -297,18 +309,29 @@
         <tr><td class="num">U4</td><td>失败提示收敛</td><td>P2</td><td>需源码</td><td>待定</td></tr>
         <tr><td class="num">U5</td><td>进度与取消</td><td>P2</td><td>需源码</td><td>待定</td></tr>
         <tr><td class="num">U6</td><td>编辑入口不一致</td><td>P2</td><td>需源码</td><td>待定</td></tr>
-        <tr><td class="num">D4</td><td>竖屏锁定</td><td>P2</td><td>打包配置</td><td>可改</td></tr>
-        <tr><td class="num">D5</td><td>写死局域网 IP</td><td>P2</td><td>打包配置</td><td>可改</td></tr>
-        <tr><td class="num">D6</td><td>debuggable / allowBackup</td><td>P2</td><td>打包配置</td><td>可改</td></tr>
+        <tr><td class="num">D4</td><td>竖屏锁定</td><td>P2</td><td>打包配置</td><td><b style="color:#1f7a4d">已修</b></td></tr>
+        <tr><td class="num">D5</td><td>写死局域网 IP</td><td>P2</td><td>打包配置</td><td><b style="color:#1f7a4d">已修</b></td></tr>
+        <tr><td class="num">D6</td><td>debuggable / allowBackup</td><td>P2</td><td>打包配置</td><td><b style="color:#1f7a4d">已修</b></td></tr>
       </tbody>
     </table>
     <div class="note">
       <h4>读法</h4>
       <ol>
-        <li><b>「打包配置」四三项现在就能改</b>——清单与资源层，不需要源码。改完重新签名即可验证。</li>
+        <li><b>「打包配置」三项已全部修完</b>——清单与资源层，不需要源码。产物 <code>yjCode-v2.1.1-hardened.apk</code>，真机验证：启动不崩、拉取模型成功、对话 1+1 返回 2。</li>
         <li><b>「网关」两项已闭环</b>，43 条离线回归覆盖，真机验证过。</li>
         <li><b>其余全部卡在 D1</b>。这不是「难」，是「不可能」：没有源码就没有构建链，改一个按钮的文案都要冒整包崩溃的风险。</li>
       </ol>
+    </div>
+    <div class="note">
+      <h4>本轮修复清单</h4>
+      <ol>
+        <li><b>D4 竖屏锁定</b> → <code>FULL_SENSOR</code>。清单整数属性补丁，系统已确认生效。</li>
+        <li><b>D5 写死局域网 IP</b> → 删除该 <code>&lt;domain&gt;</code> 元素。曾因改成重复域名导致启动崩溃，已改为删除元素并复验。</li>
+        <li><b>D6 debuggable / allowBackup</b> → 均置 false。</li>
+        <li><b>F1 配置覆盖被探测误杀</b> → 覆盖项不参与探测。</li>
+        <li><b>F2 目录抓取重试顺序</b> → 先带客户端标识、失败再退。</li>
+      </ol>
+      <p style="margin:8px 0 0;color:var(--ink2);font-size:13px">脚本：<code>patch/harden_apk.py</code>（新增，含逐项断言）、<code>patch/build_yjcode_apk.py</code>。</p>
     </div>
   </section>
 
