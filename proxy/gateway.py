@@ -22,7 +22,7 @@ from urllib.parse import urlsplit
 import aiohttp
 import yaml
 from fastapi import Depends, FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from starlette.background import BackgroundTask
 from starlette.datastructures import UploadFile
@@ -48,6 +48,127 @@ SID = re.compile(r"[a-z0-9][a-z0-9_-]{0,63}")
 bearer = HTTPBearer(auto_error=False)
 # Upstream answers worth retrying: the request never produced usable content.
 RETRYABLE_STATUS = frozenset({408, 425, 429, 500, 502, 503, 504})
+
+ADMIN_PAGE = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gateway model curation</title>
+<style>
+ :root{--bg:#f6f7f9;--card:#fff;--ink:#14161a;--sub:#7b8494;--line:#e3e6ec;
+       --accent:#2f5bd7;--ok:#1f7a4d;--warn:#a35a00;--radius:10px}
+ *{box-sizing:border-box}
+ body{margin:0;padding:32px 20px 64px;background:var(--bg);color:var(--ink);
+      font:14px/1.6 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+ .wrap{max-width:760px;margin:0 auto}
+ h1{font-size:20px;margin:0 0 4px}
+ p.lede{color:var(--sub);margin:0 0 20px}
+ .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+ input[type=text],input[type=password]{flex:1;min-width:220px;padding:9px 11px;border:1px solid var(--line);
+      border-radius:var(--radius);background:var(--card);font:inherit}
+ button{padding:9px 14px;border:0;border-radius:var(--radius);background:var(--accent);color:#fff;
+      font:inherit;cursor:pointer}
+ button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+ button:disabled{opacity:.5;cursor:default}
+ .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+ .groups{display:grid;gap:12px}
+ .group h3{margin:0 0 8px;font-size:13px;color:var(--sub);font-weight:600;
+          text-transform:uppercase;letter-spacing:.04em}
+ label.row{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #f0f2f5}
+ label.row:first-of-type{border-top:0}
+ code{background:#f2f4f7;padding:1px 5px;border-radius:4px;font-size:12px}
+ .note{color:var(--sub);font-size:12.5px}
+ .warn{color:var(--warn)}
+ .ok{color:var(--ok)}
+ footer{margin-top:24px;color:var(--sub);font-size:12px}
+</style></head><body><div class="wrap">
+<h1>Model curation</h1>
+<p class="lede">Pick which upstream models this gateway offers. The Android app reads
+<code>/v1/models</code>, so whatever you check here is what its multi-select list shows.</p>
+
+<div class="bar">
+  <input id="key" type="password" placeholder="Gateway API key (stored only in this tab)">
+  <button id="load" class="ghost">拉取模型</button>
+  <button id="reload" class="ghost">重新拉取</button>
+</div>
+
+<div class="card">
+  <div class="groups" id="groups"></div>
+  <div class="bar" style="margin:16px 0 0">
+    <button id="save">应用所选</button>
+    <button id="all" class="ghost">不限（提供全部）</button>
+    <span class="note" id="status"></span>
+  </div>
+</div>
+
+<p class="note">Local/cloud comparison: models added upstream since your last save appear under
+<span id="newlabel">New from cloud</span>; selections that no longer exist upstream are flagged so you can drop them.
+Chat requests for a model outside the selected set are refused with 404.</p>
+<footer>Served by the local gateway. The key never leaves this tab.</footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+let view = null;
+function auth() { return {Authorization: 'Bearer ' + $('key').value}; }
+function say(text, cls) { $('status').textContent = text; $('status').className = cls || 'note'; }
+
+async function pull(force) {
+  say(force ? 'Refreshing…' : 'Loading…');
+  $('load').disabled = $('reload').disabled = true;
+  try {
+    const response = await fetch(force ? '/admin/models/pull' : '/admin/models',
+                                 {method: force ? 'POST' : 'GET', headers: auth()});
+    if (!response.ok) { say('HTTP ' + response.status + (response.status === 401 ? ' — check the key' : ''), 'warn'); return null; }
+    view = await response.json();
+    say((view.selected.length) + ' selected of ' + view.cloud.length + ' upstream models', 'ok');
+    return view;
+  } catch (error) { say(String(error), 'warn'); return null; }
+  finally { $('load').disabled = $('reload').disabled = false; }
+}
+
+function render(view) {
+  const selected = new Set(view.selected), stale = new Set(view.stale);
+  const groups = [['Selected', view.selected], ['New from cloud', view.unselected],
+                  ['Gone from cloud', view.stale]];
+  $('groups').replaceChildren(...groups.map(([title, names]) => {
+    const box = document.createElement('div'); box.className = 'group';
+    const head = document.createElement('h3'); head.textContent = title + ' · ' + names.length;
+    box.append(head);
+    names.sort().forEach(name => {
+      const row = document.createElement('label'); row.className = 'row';
+      const box2 = document.createElement('input');
+      box2.type = 'checkbox'; box2.value = name;
+      box2.checked = selected.has(name);
+      row.append(box2, Object.assign(document.createElement('span'), {textContent: name}));
+      if (stale.has(name)) row.append(Object.assign(document.createElement('em'),
+        {className: 'warn', textContent: 'no longer upstream'}));
+      box.append(row);
+    });
+    return box;
+  }));
+}
+
+function checked() { return [...document.querySelectorAll('#groups input:checked')].map(input => input.value); }
+
+$('load').onclick = async () => { if (await pull(false)) render(view); };
+$('reload').onclick = async () => { if (await pull(true)) render(view); };
+$('save').onclick = async () => {
+  const picked = checked();
+  say('Saving…');
+  const response = await fetch('/admin/models/apply',
+    {method: 'POST', headers: {...auth(), 'Content-Type': 'application/json'},
+     body: JSON.stringify({selected: picked})});
+  say(response.ok ? 'Applied: ' + picked.length + ' model(s)' : 'HTTP ' + response.status,
+      response.ok ? 'ok' : 'warn');
+};
+$('all').onclick = async () => {
+  const response = await fetch('/admin/models/apply',
+    {method: 'POST', headers: {...auth(), 'Content-Type': 'application/json'},
+     body: JSON.stringify({all: true})});
+  say(response.ok ? 'Curation cleared: all upstream models are offered' : 'HTTP ' + response.status,
+      response.ok ? 'ok' : 'warn');
+  if (response.ok) await pull(false).then(next => next && render(next));
+};
+</script></body></html>"""
 
 
 async def pause(seconds: float) -> None:
@@ -454,11 +575,61 @@ class Gateway:
         attachments = config.get("attachments", {})
         self.store = SessionStore(directory / attachments.get("upload_dir", "uploads"), attachments)
         self.mcp = MCPManager(config.get("mcp", {}), directory)
+        # Which upstream models this gateway offers. None means "everything", which is
+        # what the app saw before curation existed.
+        self.curation_file = directory / "models-curated.json"
+        self.curated: set[str] | None = self._load_curation()
         self.session: aiohttp.ClientSession
 
     @property
     def models(self) -> dict[str, Model]:
         return self.catalog | self.model_overrides
+
+    def _load_curation(self) -> set[str] | None:
+        """Read the curated model set, or None when nothing is curated yet."""
+        try:
+            with self.curation_file.open(encoding="utf-8") as file:
+                data = json.load(file)
+        except (OSError, ValueError, RecursionError):
+            return None
+        if not isinstance(data, dict):
+            return None
+        selected = data.get("models")
+        if not isinstance(selected, list):
+            return None
+        names = {name for name in selected if isinstance(name, str) and name.strip()}
+        return names or None
+
+    def _save_curation(self, selected: set[str]) -> None:
+        """Persist a non-empty curated set; the caller validates the input."""
+        names = {name.strip() for name in selected if name.strip()}
+        self.curated = names
+        payload = {"updated_at": int(time.time()), "models": sorted(names)}
+        with self.curation_file.open("w", encoding="utf-8") as file:
+            json.dump(payload, file, ensure_ascii=True, indent=2)
+            file.write("\n")
+
+    def clear_curation(self) -> None:
+        self.curated = None
+        with self.curation_file.open("w", encoding="utf-8") as file:
+            json.dump({"updated_at": int(time.time()), "models": None}, file, ensure_ascii=True, indent=2)
+            file.write("\n")
+
+    def offered_models(self) -> dict[str, Model]:
+        """Catalog and overrides the gateway offers, honouring the curated set."""
+        models = self.models
+        if self.curated is None:
+            return models
+        return {name: model for name, model in models.items() if name in self.curated}
+
+    def curation_view(self) -> dict:
+        """Cloud models, current selection, and the diff the admin UI needs to act on."""
+        cloud = sorted(self.models)
+        selected = cloud if self.curated is None else sorted(self.curated)
+        return {"cloud": cloud, "curated": None if self.curated is None else sorted(self.curated),
+                "selected": selected,
+                "stale": [name for name in selected if name not in self.models],
+                "unselected": [name for name in cloud if name not in selected]}
 
     def upstream_headers(self, *, with_user_agent: bool = True) -> dict[str, str]:
         key = os.getenv("UPSTREAM_API_KEY") or self.upstream.get("api_key")
@@ -469,11 +640,12 @@ class Gateway:
             headers["User-Agent"] = self.user_agent
         return headers
 
-    async def refresh_catalog(self) -> None:
-        if not self.upstream_url or time.monotonic() < self.catalog_expires:
+    async def refresh_catalog(self, *, force: bool = False) -> None:
+        """Fetch the upstream catalog, at most once per TTL unless force is set."""
+        if not self.upstream_url or (time.monotonic() < self.catalog_expires and not force):
             return
         async with self.catalog_lock:
-            if time.monotonic() < self.catalog_expires:
+            if time.monotonic() < self.catalog_expires and not force:
                 return
             ttl = 30
             try:
@@ -557,9 +729,9 @@ class Gateway:
         return {name: self.health[name][0] for name in todo}
 
     async def available_models(self, *, force: bool = False) -> dict[str, Model]:
-        """Models /v1/models advertises: probed-usable only, unknown kept."""
+        """Models /v1/models advertises: within the curated set, probed-usable only."""
         await self.refresh_catalog()
-        models = self.models
+        models = self.offered_models()
         if self.probe_enabled and models:
             await self.probe_models(list(models), force=force)
         return {name: model for name, model in models.items() if self.model_healthy(name) is not False}
@@ -578,6 +750,8 @@ class Gateway:
                 raise HTTPException(400, "model is missing before the attachment session")
         capability = models.get(model)
         body["model"] = model
+        if self.curated is not None and model not in self.curated:
+            raise HTTPException(404, f"Model {model} is not in the curated set")
         if body.get("stream") is not None and type(body["stream"]) is not bool:
             raise HTTPException(400, "stream must be a boolean")
         messages = body.get("messages")
@@ -763,6 +937,44 @@ def create_app(config_path: str | Path | None = None) -> FastAPI:
     @app.get("/mcp/tools")
     async def mcp_tools(gateway: Gateway = Depends(authorised)):
         return await gateway.mcp.list_tools()
+
+    @app.get("/admin/models")
+    async def admin_models(gateway: Gateway = Depends(authorised)):
+        """Cloud models, the curated set, and the diff. Same shape the page renders."""
+        await gateway.refresh_catalog()
+        return gateway.curation_view()
+
+    @app.post("/admin/models/pull")
+    async def admin_pull(gateway: Gateway = Depends(authorised)):
+        """Re-read the upstream catalog and report the diff without changing anything."""
+        await gateway.refresh_catalog(force=True)
+        return gateway.curation_view()
+
+    @app.post("/admin/models/apply")
+    async def admin_apply(selection: dict, gateway: Gateway = Depends(authorised)):
+        """Store the selection so /v1/models and chat honour it."""
+        if not isinstance(selection, dict):
+            raise HTTPException(400, "Send a JSON object with a selected array")
+        if selection.get("all"):
+            gateway.clear_curation()
+            return gateway.curation_view()
+        picked = selection.get("selected")
+        if not isinstance(picked, list) or not all(isinstance(name, str) for name in picked):
+            raise HTTPException(400, "selected must be an array of model IDs")
+        names = {name.strip() for name in picked if name.strip()}
+        if not names:
+            raise HTTPException(400, "Select at least one model, or pass {\"all\": true} to clear curation")
+        # Already-curated IDs stay writable so a model the cloud dropped can be pruned.
+        unknown = sorted(names - set(gateway.models) - (gateway.curated or set()))
+        if unknown:
+            raise HTTPException(400, f"Unknown models: {', '.join(unknown)}")
+        gateway._save_curation(names)
+        return gateway.curation_view()
+
+    @app.get("/admin", response_class=HTMLResponse)
+    async def admin_page():
+        """Shell only: it holds no data, and asks for the gateway key in the page."""
+        return ADMIN_PAGE
 
     @app.post("/upload", status_code=201)
     async def upload(request: Request, gateway: Gateway = Depends(authorised)):

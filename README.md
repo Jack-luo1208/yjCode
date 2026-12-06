@@ -106,6 +106,32 @@ curl.exe -H "Authorization: Bearer $env:GATEWAY_API_KEY" -F "sid=demo" -F "file=
 
 网关从上游 `/models` 读取视觉和上下文元数据；供应商未声明时在 `config.yaml` 补填。仅向支持视觉的模型发送图片。按模型窗口估算预算，先缩减附件文本，不丢弃对话历史，也不强制设为 1M。
 
+### 模型策展（拉取 / 重新拉取 / 多选 / 本地云端对比）
+
+原 App 的「供应商」页只会把 `GET /v1/models` 的结果铺成复选框。既然列表本来就经网关，拉取与勾选就能在网关侧完成——App 侧无需改动：
+
+```
+GET  /admin               # 管理页（只含外壳，密钥在页面里输入，不落盘）
+GET  /admin/models        # cloud / curated / selected / stale / unselected
+POST /admin/models/pull   # 重新拉取：强制刷新上游目录，不改动选择
+POST /admin/models/apply  # {"selected":[...]} 存储选择；{"all":true} 恢复全部
+```
+
+`GET /v1/models` 只返回所选模型，对话请求所选之外的模型一律 404。三处 diff 的语义：
+
+| 字段 | 含义 |
+| --- | --- |
+| `cloud` | 上游当前全部模型 |
+| `selected` | 网关实际提供的集合（未策展时等于 `cloud`） |
+| `stale` | 已勾选但上游已下线——可勾掉，`apply` 允许写入这类 ID |
+| `unselected` | 上游新增、你还没勾的模型 |
+
+选择存在 `proxy/models-curated.json`（已加入 `.gitignore`），重启后仍生效。密钥一律走 `Authorization: Bearer`，`/admin` 之外的接口未带密钥均 401。
+
+```powershell
+curl.exe -H "Authorization: Bearer $env:GATEWAY_API_KEY" http://127.0.0.1:8787/admin/models
+```
+
 ### Responses 接口适配
 
 有些站点已停用 `/v1/chat/completions`，只保留 `/v1/responses`。原 App 只会打 chat 接口，直连必然失败。把 `upstream.api_style` 设为 `responses` 后，网关负责双向翻译：请求转成 `input`，非流式响应与流式事件再转回 chat 格式，App 无感知。
@@ -130,7 +156,7 @@ adb reverse tcp:8787 tcp:8787
 
 MCP 支持 stdio 和回环地址的 Streamable HTTP。配置服务后，带网关密钥请求 `GET /mcp/tools` 可检查连接、列出工具。网关不执行模型返回的工具调用。
 
-离线回归：`python -B .\proxy\selftest.py`。附件默认保存在 `proxy/uploads/attachments.sqlite3`，不要提交到仓库。
+离线回归：`python -B .\proxy\selftest.py`（41 项）。附件默认保存在 `proxy/uploads/attachments.sqlite3`，模型策展状态在 `proxy/models-curated.json`，都不要提交到仓库。
 
 ## 说明
 

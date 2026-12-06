@@ -336,6 +336,75 @@ class GatewayTests(unittest.TestCase):
     def test_forced_probe_is_refused_when_disabled(self):
         self.assertEqual(self.client.post("/v1/models/probe", headers=AUTH).status_code, 409)
 
+    def admin_view(self):
+        response = self.client.get("/admin/models", headers=AUTH)
+        self.assertEqual(response.status_code, 200, response.text)
+        return response.json()
+
+    def apply(self, **body):
+        return self.client.post("/admin/models/apply", headers=AUTH, json=body)
+
+    def offered(self):
+        response = self.client.get("/v1/models", headers=AUTH)
+        self.assertEqual(response.status_code, 200, response.text)
+        return sorted(item["id"] for item in response.json()["data"])
+
+    def test_curation_off_by_default_offers_everything(self):
+        view = self.admin_view()
+        self.assertIsNone(view["curated"])
+        self.assertEqual(view["selected"], view["cloud"])
+        self.assertEqual(view["stale"], [])
+        self.assertEqual(view["unselected"], [])
+        self.assertEqual(self.offered(), self.admin_view()["cloud"])
+
+    def test_admin_page_and_endpoints_need_the_key(self):
+        self.assertEqual(self.client.get("/admin").status_code, 200)
+        self.assertEqual(self.client.get("/admin/models").status_code, 401)
+        self.assertEqual(self.client.post("/admin/models/pull", headers=AUTH).status_code, 200)
+        self.assertEqual(self.client.post("/admin/models/apply", headers=AUTH, json={"selected": []}).status_code, 400)
+        before = len(self.upstream.gets)
+        self.client.post("/admin/models/pull", headers=AUTH)
+        self.client.post("/admin/models/pull", headers=AUTH)
+        self.assertEqual(len(self.upstream.gets), before + 2)
+
+    def test_applied_selection_limits_models_and_chat(self):
+        chosen = sorted(name for name in self.admin_view()["cloud"] if name != "small")
+        response = self.apply(selected=chosen)
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["selected"], chosen)
+        self.assertEqual(self.admin_view()["unselected"], ["small"])
+        self.assertNotIn("small", self.offered())
+        self.assertEqual(self.chat("small").status_code, 404)
+        self.assertEqual(self.chat(chosen[0]).status_code, 200)
+
+    def test_selection_survives_restart_and_rejects_unknown_models(self):
+        self.admin_view()
+        self.apply(selected=["small"])
+        with TestClient(self.app) as client:
+            again = client.get("/admin/models", headers=AUTH).json()
+        self.assertEqual(again["curated"], ["small"])
+        self.assertNotIn("small", again["unselected"])
+        response = self.apply(selected=["small", "not-a-model"])
+        self.assertEqual(response.status_code, 400, response.text)
+        self.assertEqual(self.apply(selected=[]).status_code, 400)
+
+    def test_stale_selection_and_all_mode(self):
+        cloud = self.admin_view()["cloud"]
+        self.assertEqual(self.apply(selected=cloud).status_code, 200)
+        # The cloud drops a model we had selected; the view must flag it as stale.
+        self.upstream.catalog = {"data": [entry for entry in CATALOG["data"] if entry["id"] != "small"]}
+        pulled = self.client.post("/admin/models/pull", headers=AUTH).json()
+        self.assertEqual(pulled["stale"], ["small"])
+        self.assertNotIn("small", self.offered())
+        # Pruning a stale ID is accepted even though it is no longer upstream.
+        pruned = self.apply(selected=[name for name in pulled["selected"] if name != "small"])
+        self.assertEqual(pruned.status_code, 200, pruned.text)
+        self.assertEqual(self.admin_view()["stale"], [])
+        response = self.apply(all=True)
+        self.assertEqual(response.json()["curated"], None)
+        self.assertEqual(self.admin_view()["selected"], self.admin_view()["cloud"])
+        self.assertEqual(self.offered(), self.admin_view()["cloud"])
+
     def test_health_reports_upstream_state(self):
         response = self.client.get("/health", headers=AUTH)
         self.assertEqual(response.status_code, 200, response.text)

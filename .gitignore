@@ -5,3 +5,4 @@ proxy/uploads/
 proxy/live-uploads/
 *.pyc
 __pycache__/
+proxy/models-curated.json
