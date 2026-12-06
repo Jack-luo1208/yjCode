@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkBuddy / yjCode 2.1.1 — 设计 · 功能 · 体验缺陷报告</title>
+<style>
+  :root{
+    --bg:#f6f7f9;--surface:#fff;--ink:#14161a;--ink2:#4a5060;--ink3:#7d8696;
+    --line:#e4e7ed;--line2:#eff1f5;--brand:#2f5bd7;
+    --p0:#b3261e;--p1:#a35a00;--p2:#3b6ea5;--ok:#1f7a4d;
+    --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:44px 26px 80px;background:var(--bg);color:var(--ink);
+       font:14px/1.68 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1080px;margin:0 auto}
+  .eyebrow{font:600 11px/1 var(--mono);letter-spacing:.16em;color:var(--brand);margin-bottom:12px}
+  h1{font-size:27px;line-height:1.24;margin:0 0 12px;letter-spacing:-.01em}
+  .lede{color:var(--ink2);max-width:78ch;font-size:14.5px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:18px;padding-top:15px;
+        border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  .meta b{color:var(--ink2);font-weight:600}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0 8px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:15px 16px}
+  .card .n{font:600 25px/1.1 var(--mono);letter-spacing:-.02em}
+  .card .k{font-size:12px;color:var(--ink3);margin-top:5px}
+  .card.p0 .n{color:var(--p0)}.card.p1 .n{color:var(--p1)}
+  h2{font-size:15.5px;margin:38px 0 6px;display:flex;align-items:baseline;gap:10px}
+  h2 .tag{font:11px var(--mono);color:var(--ink3);letter-spacing:.04em}
+  .hint{color:var(--ink3);font-size:12.5px;margin:0 0 12px}
+  .item{background:var(--surface);border:1px solid var(--line);border-radius:10px;
+        padding:16px 18px;margin-bottom:10px}
+  .item-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+  .id{font:600 12px var(--mono);color:var(--ink3);letter-spacing:.03em}
+  .sev{font:600 10.5px var(--mono);padding:1px 7px;border-radius:20px;border:1px solid}
+  .sev.p0{color:var(--p0);border-color:rgba(179,38,30,.32);background:rgba(179,38,30,.07)}
+  .sev.p1{color:var(--p1);border-color:rgba(163,90,0,.32);background:rgba(163,90,0,.07)}
+  .sev.p2{color:var(--p2);border-color:rgba(59,110,165,.3);background:rgba(59,110,165,.07)}
+  .item h3{font-size:14.5px;margin:0;font-weight:600;flex:1 1 320px}
+  .item p{margin:6px 0 0;color:var(--ink2)}
+  .ev{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink3)}
+  .ev b{color:var(--ink2);font-weight:600}
+  code{font:12px var(--mono);background:#f1f3f7;padding:1px 5px;border-radius:4px;color:#2b3444}
+  table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);
+        border-radius:10px;overflow:hidden;margin-top:8px}
+  thead th{text-align:left;font:600 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;
+           color:var(--ink3);padding:9px 12px;background:#fafbfc;border-bottom:1px solid var(--line);white-space:nowrap}
+  tbody td{padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:top;font-size:13px}
+  tbody tr:last-child td{border-bottom:0}
+  td.num{font:600 12px var(--mono);color:var(--ink2);white-space:nowrap}
+  .note{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--brand);
+        border-radius:10px;padding:16px 18px;margin-top:14px}
+  .note h4{margin:0 0 7px;font-size:13.5px}
+  .note ol,.note ul{margin:6px 0 0;padding-left:19px;color:var(--ink2);font-size:13px}
+  .note li{margin:4px 0}
+  footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3)}
+  @media print{body{background:#fff;padding:0}.item,.note,table{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">缺陷分析 · 内部</div>
+    <h1>WorkBuddy / yjCode 2.1.1<br>设计、功能与体验缺陷报告</h1>
+    <p class="lede">结论先行：这是一个<strong>能跑通核心链路、但产品意图只交付了一半</strong>的版本。
+      供应商与对话可用，而模型管理那一整套设计——拉取、批量保存、测速、能力标签、备用链——在代码里
+      <strong>一行都没有编译进去</strong>，只剩 42 条无人调用的文案。最根本的缺陷不在功能，在于
+      <strong>没有可编译的源码</strong>，导致任何界面迭代都无法进行。</p>
+    <div class="meta">
+      <span><b>分析对象</b> ai.yjcode.app 2.1.1（WorkBuddy 2.1.1 定制版）</span>
+      <span><b>伴生组件</b> proxy/ 本地网关</span>
+      <span><b>方法</b> 字节码反编译 + 清单解析 + 真机复现</span>
+    </div>
+  </header>
+
+  <div class="cards">
+    <div class="card p0"><div class="n">1</div><div class="k">P0 阻断</div></div>
+    <div class="card p1"><div class="n">7</div><div class="k">P1 重要</div></div>
+    <div class="card p2"><div class="n">9</div><div class="k">P2 改进</div></div>
+    <div class="card"><div class="n">42</div><div class="k">死文案（已排除动态拼接）</div></div>
+    <div class="card"><div class="n">4,396</div><div class="k">字节码函数 / 11,335 字符串</div></div>
+  </div>
+
+  <div class="note">
+    <h4>证据口径与边界</h4>
+    <ol>
+      <li>「死文案」的判定不是猜的：对<b>全部 11,335 条字符串</b>按引号精确匹配，再对每个疑似死键做<b>前缀拼接检测</b>（因为代码里存在 <code>t('providers.health.' + status)</code> 这种写法）。<b>45 条无字面引用的键中，3 条经前缀校验确认为活</b>，其余 42 条判定为死。</li>
+      <li>无法确认作者意图。报告只陈述「代码里有什么／没有什么」，不推测「原本想做什么」——除了文案本身暴露的计划。</li>
+      <li>没有源码，因此所有结论基于<b>发布产物</b>；某些缺陷可能是构建配置问题而非设计问题，已在描述中区分。</li>
+    </ol>
+  </div>
+
+  <section>
+    <h2>一、设计缺陷<span class="tag">架构与产品决策</span></h2>
+    <p class="hint">这一层的问题决定了后面两层为什么修不动。</p>
+
+    <div class="item">
+      <div class="item-head"><span class="id">D1</span><span class="sev p0">P0</span>
+        <h3>没有可编译的源码，界面无法迭代</h3></div>
+      <p>应用是 Expo/Hermes 产物，业务逻辑全部在 <code>index.android.bundle</code> 的字节码里。反编译得到的是
+        寄存器式状态机，不是 JS 源码；Hermes 不提供「汇编回字节码」的工具；宿主
+        <code>getJSBundleFile()</code> 返回 null，只从 APK assets 加载，也没有 Metro 热加载通道。
+        后果是：<b>任何界面级改动（加按钮、改交互、加弹窗）都做不了</b>，只能做等长字节编辑和字符串替换。</p>
+      <div class="ev"><b>证据</b> <code>node --check hermes-decompiled.js</code> 在第 237 行 <code>case 159:</code> 处语法失败；
+        <code>getJSBundleFile() = null</code>（jadx 还原 <code>defpackage/y92.java</code>）；全盘检索无 React Native 工程。</div>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><span class="id">D2</span><span class="sev p1">P1</span>
+        <h3>整包模型管理功能只发布了字符串</h3></div>
+      <p>文案字典里存在一套完整的模型管理语汇，代码里<b>零引用</b>。按功能簇可还原成五项未交付能力：
+        拉取与批量保存、测速与延迟、能力标签与上下文窗口、备用模型链、连接受阻占位。这不是「功能有 bug」，
+        是<b>产品设计已经完成、实现没进版本</b>。</p>
+      <div class="ev"><b>证据</b> 42 条确认死键，其中 40 条属 <code>models.*</code>：
+        <code>pull / pulling / selectedCount / saveBatch / saveOk / savedBadge / count</code>（拉取与保存）、
+        <code>test.untested / testing / passed / failed / cancelled / testAll / testOne / latency</code>（测速）、
+        <code>cap.tools / cap.vision / cap.longContext / cap.reasoning / contextWindow</code>（能力）、
+        <code>chainTitle / chainHint / chainEmpty / chainAdd / chainUp / chainDown / chainRemove / chainLimit</code>（备用链）、
+        <code>connectionTitle / connectionHint / serverUnavailableTitle / serverUnavailableHint</code>（占位）。
+        另有 <code>models.serverUnavailableHint</code> 自述：「本版本没有模型清单、批量保存或测速接口」。</div>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><span class="id">D3</span><span class="sev p1">P1</span>
+        <h3>模型清单是本地快照，没有单一数据源</h3></div>
+      <p>App 只在按下「测试并获取模型」时请求一次 <code>/v1/models</code>，结果落本地后就不再回源。
+        首页「N 个供应商 · N 个模型」读的是这份快照，因此会<b>长期失真</b>：网关侧模型集变了，App 无从得知。
+        这不是缓存策略的取舍，是缺少「清单属于谁」的定义。</p>
+      <div class="ev"><b>证据</b> 真机复现：网关已提供 2 个模型时，首页仍显示「1 个模型」；
+        网关访问日志在 App 启动与切页期间<b>无任何 <code>/v1/models</code> 请求</b>，仅点按钮时出现一次。</div>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><span class="id">D4</span><span class="sev p2">P2</span>
+        <h3>竖屏锁定，无平板与折叠适配</h3></div>
+      <p>主 Activity 固定 <code>screenOrientation=portrait</code>。对一个标称「工作台」、面向多模型管理的产品，
+        横屏与平板场景被直接排除，双栏布局、并排对比这类交互无从谈起。</p>
+      <div class="ev"><b>证据</b> 清单 <code>android:screenOrientation=0x1</code>（portrait）；
+        <code>launchMode=0x2</code>（singleTask）。</div>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><span class="id">D5</span><span class="sev p2">P2</span>
+        <h3>明文流量白名单里写死了一台具体的局域网 IP</h3></div>
+      <p>网络安全配置允许 <code>127.0.0.1</code>、<code>localhost</code>、<code>10.0.2.2</code>、<b><code>192.168.5.170</code></b>。
+        前三者是通用约定，最后一个显然是某台开发机的地址，被固化进了发布产物。换网络即失效，
+        而且向所有使用者暴露了一个内部拓扑细节。</p>
+      <div class="ev"><b>证据</b> <code>res/xml/network_security_config.xml</code>：base-config 禁明文，
+        domain-config 对上述四项放开。</div>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><span class="id">D6</span><span class="sev p2">P2</span>
+        <h3>发布配置保留了 debuggable 与整机备份</h3></div>
+      <p>产物 <code>debuggable=true</code>、<code>allowBackup=true</code>。密钥这块做得对——备份规则显式排除了
+        <code>SecureStore</code>，API Key 不会进备份。但供应商配置、模型清单、对话记录都在可备份范围内，
+        会随系统备份离开设备。对团队自用可接受，对外分发需要重新评估。</p>
+      <div class="ev"><b>证据</b> 清单 <code>debuggable=0xffffffff</code>、<code>allowBackup=0xffffffff</code>；
+        <code>secure_store_backup_rules.xml</code> 的 <code>exclude path="SecureStore"</code>。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>二、功能缺陷<span class="tag">可复现</span></h2>
+    <p class="hint">前三项在本次真机验证中被抓出，其中两项已修在网关侧。</p>
+
+    <div class="item">
+      <div class="item-head"><span class="id">F1</span><span class="sev p1">P1</span>
+        <h3>配置覆盖的模型被健康探测误杀</h3></div>
+      <p>在 <code>config.yaml</code> 的 <code>models:</code> 段声明、但上游并不存在的模型（用于本地映射或占位），
+        会被送入健康探测；探测必然失败，随后被从 <code>/v1/models</code> 过滤。表现是「网关明明配了两个模型，
+        App 只看到零个或一个」。根因是把「本地声明的模型」和「上游可探测的模型」当成同一个集合。</p>
+      <div class="ev"><b>状态</b> 已修：覆盖项不参与探测；新增 <code>test_probe_never_touches_config_overrides</code> 锁定。
+        <b>真机证据</b> 网关 <code>/v1/models</code> 返回 2 项、App 拉到 1 项。</div>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><span class="id">F2</span><span class="sev p2">P2</span>
+        <h3>模型目录抓取的重试顺序与已知约束相反</h3></div>
+      <p>某些上游只在对话接口放行客户端标识，在 <code>/models</code> 上遇到它会挂起。抓取逻辑原本把它作为
+        <b>首选</b>、失败后才退到不带标识，等于每次都先撞一次超时。更正为先带标识、失败再退。</p>
+      <div class="ev"><b>状态</b> 已修；新增 <code>test_catalog_retries_without_the_client_identifier</code>。
+        <b>注意</b> 修的过程中两次丢失了 <code>vision</code> / <code>context_window</code> 元数据，均由既有回归用例拦下。</div>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><span class="id">F3</span><span class="sev p1">P1</span>
+        <h3>连接失败提示三项建议，没有一项是真因</h3></div>
+      <p>在手机以 WiFi 为默认网络时，<code>127.0.0.1:8787</code> 指向手机自身，App 连不上网关。此时它提示
+        「请检查 URL、网络与明文 HTTP 限制」——而当时 URL 正确、网络通畅、明文例外也包含 127.0.0.1，
+        真正的原因是 <code>adb reverse</code> 未生效或默认网络切换。<b>提示把人引向三个错误方向。</b></p>
+      <div class="ev"><b>证据</b> 真机复现：同一配置在断开 WiFi 后立即成功（HTTP 200）。
+        见 <code>providers.testNetwork</code> 文案（该项为活键）。</div>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><span class="id">F4</span><span class="sev p1">P1</span>
+        <h3>「测试并获取模型」一词两义，失败后无法定位</h3></div>
+      <p>一个按钮同时做「连通性测试」和「拉取模型清单」。文案里其实备好了分开的表述
+        （<code>providers.test</code> = 测试连接、<code>providers.testOkDetail</code> = 连通性结果），
+        但这两条都是死键——说明<b>分步的界面设计过，合并的界面才是实现</b>。用户无法判断失败发生在哪一步。</p>
+      <div class="ev"><b>证据</b> <code>providers.test</code>、<code>providers.testOkDetail</code> 在确认死键清单中；
+        但 <code>providers.testNetwork / testAuth / testNotFound / testTimeout / testHttp</code> 全部为活键，
+        说明错误分类做了、步骤拆分没做。</div>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><span class="id">F5</span><span class="sev p2">P2</span>
+        <h3>编辑态「密钥留空」的语义只能靠提示文案发现</h3></div>
+      <p>编辑已保存供应商时，API Key 输入框留空表示沿用旧密钥。这个规则写在
+        <code>providers.editingHint</code> 与 <code>providers.apiKeyKeepPlaceholder</code> 里，
+        但输入框本身与新建态外观一致，<b>没有视觉区分</b>。用户很容易以为密钥丢了而重新输入，
+        或反过来以为已清空。</p>
+      <div class="ev"><b>证据</b> 两个键均为活键；真机编辑页的 API Key 字段与新建页占位符样式相同。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>三、体验优化<span class="tag">按可执行通道分组</span></h2>
+    <p class="hint">同样的改动，能不能做取决于落在哪一层——这一栏比建议本身更重要。</p>
+
+    <div class="item">
+      <div class="item-head"><span class="id">U1</span><span class="sev p1">P1</span>
+        <h3>把「拉取 / 重新拉取 / 测试」拆成三个动作</h3></div>
+      <p>用户当前的心智模型是：先要知道通不通，再决定拉不拉；拉完要能对比、能只留想要的。
+        现存一个按钮把三件事压成一件。拆分后每个动作都有独立结果，失败时能指到具体环节。
+        <b>通道：需 RN 源码。</b></p>
+      <div class="ev">文案已就位（<code>providers.test</code>、<code>models.pull</code>、<code>models.pulling</code>），只差界面。</div>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><span class="id">U2</span><span class="sev p1">P1</span>
+        <h3>多选放进弹窗，并做本地与云端的差异视图</h3></div>
+      <p>现在模型列表是页面内嵌的，勾选后要点「保存供应商」才生效，中间状态容易丢。改成
+        「拉取 → 弹窗列出云端全量 + 差异标记 → 多选 → 应用」，一次操作闭环。
+        差异需要三种状态：云端新增未选、已选且存在、已选但云端已下线（后者要能一键清掉）。</p>
+      <div class="ev"><b>可行替代</b> 无源码时，这套语义已在网关侧以 <code>/admin</code> 落地（拉取 / 重新拉取 /
+        多选 / <code>stale</code> 与 <code>unselected</code> 差异 / 应用），App 的多选列表会随之变化——
+        但入口在浏览器，不在 App 内。</div>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><span class="id">U3</span><span class="sev p2">P2</span>
+        <h3>把能力标签与上下文窗口显示出来</h3></div>
+      <p>数据其实已经拿到：网关 <code>/v1/models</code> 就返回 <code>vision</code> 与 <code>context_window</code>，
+        App 也解析了（用于「上下文占用 822 / 1M」）。但列表里不展示。用户要到对话超限才发现选错模型。
+        四类标签（工具 / 视觉 / 长上下文 / 推理）的文案已备好，仍是死键。</p>
+      <div class="ev">真机可见「上下文占用 822 / 1M tokens」，证明窗口数据已到手；<code>models.cap.*</code>、
+        <code>models.contextWindow</code> 全为死键。</div>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><span class="id">U4</span><span class="sev p2">P2</span>
+        <h3>失败提示改成「按可能性排序的单条结论」</h3></div>
+      <p>现在的失败态一次给三条并列建议，用户要自己排除。更好的做法是按环境推断收敛到一条：
+        检测到默认网络为 WiFi 且地址为回环 → 直接提示「回环地址指向手机本身，需 adb reverse 或改用局域网 IP」。
+        <b>通道：需 RN 源码；网关侧可先提供更精确的错误码供 App 映射。</b></p>
+      <div class="ev">对应当前 <code>providers.testNetwork</code> 的三项并列建议。</div>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><span class="id">U5</span><span class="sev p2">P2</span>
+        <h3>拉取过程给出进度与取消</h3></div>
+      <p>点下按钮后只有「测试中…」，多模型探测可能要几十秒，期间无进度、无取消。用户只能等或退出。
+        文案 <code>models.pulling</code>（拉取中…）已备好未用。</p>
+      <div class="ev">真机实测：单模型拉取约 6–9 秒；网关侧探测默认 20 秒超时、并发 2，模型多时线性增长。</div>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><span class="id">U6</span><span class="sev p2">P2</span>
+        <h3>编辑入口与列表状态不一致</h3></div>
+      <p>「管理供应商」进的是<b>新建</b>表单，已保存项要滚到页面底部另点「编辑」才进编辑态。
+        两个入口视觉权重相同，用户会反复走错。真机验证时我本人连续误入四次。</p>
+      <div class="ev">真机复现；入口文案 <code>models.manageProviders</code> 与页面标题「供应商」语义也不一致。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>四、优先级与执行通道</h2>
+    <table>
+      <thead><tr><th style="width:54px">编号</th><th>问题</th><th style="width:76px">级别</th>
+        <th style="width:130px">通道</th><th style="width:96px">状态</th></tr></thead>
+      <tbody>
+        <tr><td class="num">D1</td><td>无源码，界面不可迭代</td><td>P0</td><td>取源码</td><td>阻断中</td></tr>
+        <tr><td class="num">F1</td><td>配置覆盖模型被探测误杀</td><td>P1</td><td>网关</td><td>已修</td></tr>
+        <tr><td class="num">F3</td><td>连接失败提示误诊</td><td>P1</td><td>需源码</td><td>待定</td></tr>
+        <tr><td class="num">F4</td><td>测试与拉取混为一个动作</td><td>P1</td><td>需源码</td><td>待定</td></tr>
+        <tr><td class="num">U1</td><td>动作拆分</td><td>P1</td><td>需源码</td><td>待定</td></tr>
+        <tr><td class="num">U2</td><td>弹窗多选 + 差异视图</td><td>P1</td><td>需源码</td><td>网关侧已替代</td></tr>
+        <tr><td class="num">D2</td><td>模型管理只发字符串</td><td>P1</td><td>需源码</td><td>待定</td></tr>
+        <tr><td class="num">D3</td><td>清单快照、无单一数据源</td><td>P1</td><td>需源码</td><td>部分绕开</td></tr>
+        <tr><td class="num">F2</td><td>目录抓取重试顺序</td><td>P2</td><td>网关</td><td>已修</td></tr>
+        <tr><td class="num">F5</td><td>密钥留空语义无视觉区分</td><td>P2</td><td>需源码</td><td>待定</td></tr>
+        <tr><td class="num">U3</td><td>能力标签未展示</td><td>P2</td><td>需源码</td><td>数据已就绪</td></tr>
+        <tr><td class="num">U4</td><td>失败提示收敛</td><td>P2</td><td>需源码</td><td>待定</td></tr>
+        <tr><td class="num">U5</td><td>进度与取消</td><td>P2</td><td>需源码</td><td>待定</td></tr>
+        <tr><td class="num">U6</td><td>编辑入口不一致</td><td>P2</td><td>需源码</td><td>待定</td></tr>
+        <tr><td class="num">D4</td><td>竖屏锁定</td><td>P2</td><td>打包配置</td><td>可改</td></tr>
+        <tr><td class="num">D5</td><td>写死局域网 IP</td><td>P2</td><td>打包配置</td><td>可改</td></tr>
+        <tr><td class="num">D6</td><td>debuggable / allowBackup</td><td>P2</td><td>打包配置</td><td>可改</td></tr>
+      </tbody>
+    </table>
+    <div class="note">
+      <h4>读法</h4>
+      <ol>
+        <li><b>「打包配置」四三项现在就能改</b>——清单与资源层，不需要源码。改完重新签名即可验证。</li>
+        <li><b>「网关」两项已闭环</b>，43 条离线回归覆盖，真机验证过。</li>
+        <li><b>其余全部卡在 D1</b>。这不是「难」，是「不可能」：没有源码就没有构建链，改一个按钮的文案都要冒整包崩溃的风险。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>五、一句话建议</h2>
+    <div class="note">
+      <ol>
+        <li><b>先把源码拿到手</b>，其余 13 项才有讨论意义。这是唯一真正的阻塞项。</li>
+        <li>源码到位后，按 U1→U2→U3 顺序做，正好对应已备好的 42 条文案——那批文案就是现成的验收清单。</li>
+        <li>落地前先把 D5（写死的局域网 IP）和 D6（debuggable）清掉，这两个是对外分发前必须处理的。</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    分析时间 2026-12-06 · 对象 ai.yjcode.app 2.1.1 · 字节码 11,335 字符串 / 4,396 函数 ·
+    死键判定含动态拼接校验（45 条无字面引用 → 3 条经前缀校验为活 → 42 条确认死）。
+  </footer>
+
+</div>
+</body>
+</html>
