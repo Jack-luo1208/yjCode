@@ -1,7 +1,9 @@
-# WorkBuddy (Android) — 解析源码仓库
+# yjCode — WorkBuddy Android 定制与本地网关
 
-> 本仓库为 `ai.workbuddy.mobile` v2.1.1 的静态解析产物。原始 APK 由授权测试设备（华为 PPG-AN00）拉取。
-> 上一版错误源码（Tauri/crosserp 项目）已全部清除，完整备份见 `F:/proiect/yjCode-wrong-source-backup.bundle`（git bundle，含清除前全部分支与标签，`git clone` 该文件即可回滚）。
+> 本仓库只存放我们自己的代码与文档：APK 定制打包链、本地 OpenAI 兼容网关、测试用例。
+> 原来的反编译产物（`jadx-sources/`、`apktool/`、`js/` 三件套、`TEST-REPORT.md`、
+> `patch/index.android.bundle.orig`）已全部移除，仓库从 6,539 个文件 / 约 83 MB 降到 20 个文件 / 约 1.7 MB。
+> 需要反查应用内部结构时，从 Releases 下载 `WorkBuddy-v2.1.1-parsed-source.zip`，或从 git 历史取回。
 
 ## 应用画像
 
@@ -9,11 +11,11 @@
 | --- | --- |
 | 应用名 | WorkBuddy |
 | 包名 | `ai.workbuddy.mobile` |
-| 版本 | 2.1.1 (versionCode 见 `apktool/apktool.yml`) |
+| 定制版包名 | `ai.yjcode.app`（应用名 yjCode，图标为棱面晶体） |
+| 版本 | 2.1.1 |
 | 框架 | Expo SDK 58 / React Native（新架构 Fabric 已启用）/ expo-router |
 | JS 引擎 | Hermes 字节码（非明文 JS，`__DEV__=false` release 构建） |
 | 编译器 | R8 混淆（Java/Kotlin 层类名已缩短为 `defpackage.*`） |
-| ABI | arm64-v8a / armeabi-v7a / x86 / x86_64（16 个 `.so`，未入库） |
 | 业务层 | Metro 打包 1179 个模块，全部在 `assets/index.android.bundle` |
 | 权限 | INTERNET、存储读写、生物识别（USE_BIOMETRIC）、VIBRATE、SYSTEM_ALERT_WINDOW |
 | AI 提供商 | OpenAI / DeepSeek / Moonshot / OpenRouter / Ollama(本地) |
@@ -22,32 +24,34 @@
 ## 目录结构
 
 ```
-workbuddy-v2.1.1/
-├── README.md                  # 本文件（分析画像 + 复现指南）
-├── analysis/
-│   └── hermes-dec.err.log     # 反编译告警日志（登记 10 处 jadx 容错）
-├── apktool/                   # Apktool 解包产物（资源层）
-│   ├── AndroidManifest.xml    # 明文清单（组件/权限/深链 scheme=workbuddy）
-│   ├── apktool.yml            # 解包元数据、doNotCompress 清单
-│   ├── res/                   # 全量资源（布局/字符串/图标/xml）
-│   ├── assets/                # app.config（Expo 配置）、baseline.prof
-│   └── original/ unknown/     # 签名块与未知文件
-├── jadx-sources/              # JADX 反编译 Java/Kotlin 源码（146 文件）
-│   ├── ai/workbuddy/mobile/   # 应用壳（MainActivity / MainApplication / R）
-│   ├── com/facebook/react/    # RN 框架层
-│   ├── expo/modules/          # Expo 模块（securestore/webview/filesystem/...）
-│   ├── com/swmansion/         # reanimated/screens 库
-│   └── defpackage/            # R8 混淆后的宿主/框架类
-├── js/                        # Hermes 字节码三件套（业务逻辑核心）
-│   ├── index.android.bundle   # 原始 Hermes 字节码（2.1MB，未修改）
-│   ├── hermes-decompiled.js   # hermes-dec 伪 JS（74MB，寄存器风格，可全文检索）
-│   └── hermes-disasm.hasm     # hermes-dec 汇编（26MB，精确指令级）
-└── patch/                     # 定制补丁（见 patch/README.md）
-    ├── README.md              # 字节级分析与复现步骤
-    ├── patch_a.py             # 移除预设供应商模板
-    ├── fix_sha1.py            # 重算 Hermes bundle SHA1 校验和
-    └── index.android.bundle.orig
+yjCode/
+├── README.md                  # 本文件（画像 + 使用指南）
+├── docs/
+│   ├── TEST-CASES.html        # 全量用例（87 条，67 自动化 / 20 手工）
+│   └── TEST-CASES-SMOKE.html  # 冒烟报告（S1–S9）
+├── patch/                     # APK 定制打包链
+│   ├── README.md              # Hermes 字节码级补丁说明
+│   ├── AttachmentButton.java  # 附件按钮 dex 源类
+│   ├── build_attachment_apk.py# dex 补丁 + 重打包 + 签名 + 校验
+│   ├── build_yjcode_apk.py    # 重命名 ai.yjcode.app + 换图标 + 签名
+│   ├── make_icon.py           # 棱面晶体图标生成（5 密度 × 2 版本）
+│   ├── patch_v2.py / patch_final.py / fix_sha1.py
+├── proxy/                     # 本地 OpenAI 兼容网关
+│   ├── gateway.py             # 服务端 + Responses 翻译 + 重试 + 模型实测
+│   ├── selftest.py            # 离线回归（36 项）
+│   ├── config.yaml            # 配置样例（无密钥）
+│   └── mock_mcp_server.py     # MCP 联调用假服务端
+└── tools/                     # hermes 字节码检索/过滤脚本
 ```
+
+## 已知边界
+
+原 App 是 Expo/Hermes 应用，**机器上没有 React Native 源码**：
+
+- `js/hermes-decompiled.js` 不是 JS 源码，是字节码 dump（`for(;;) switch(ip)` 寄存器风格，`node --check` 直接报错），无法重新编译；Hermes 也没有汇编器。
+- 宿主 `getJSBundleFile()` 返回 null，只从 APK assets 加载 bundle，无法 Metro 热加载。
+- 因此原生界面功能（新增弹窗、按钮、交互逻辑）**无法通过改包实现**，能做的是字节码等长编辑和字符串表改写。
+- RN 界面需求需要拿到 Expo 工程源码后才能开发。
 
 ## Releases（成品包下载）
 
@@ -61,15 +65,31 @@ workbuddy-v2.1.1/
 
 ## 定制补丁
 
-`patch/` 目录包含 Hermes 字节码级补丁，详见 [patch/README.md](patch/README.md)。
+`patch/` 目录包含 Hermes 字节码级补丁与打包脚本，详见 [patch/README.md](patch/README.md)。
 
-已实现（真机验证通过）：**移除「添加供应商」页的 5 个预设模板（OpenAI / DeepSeek / Moonshot / OpenRouter / Ollama），只保留「自定义」，并清除表单的 DeepSeek 预填默认值**。
+已实现（真机验证通过）：
 
-核心原理：把 5 个预设的 `DefineOwnInDenseArray` 索引字节（`0..4`）全部改为 `5`，使其写入同一槽位并被 custom 覆盖；槽位 `0..4` 保持稀疏空洞，`Array.prototype.map` 按规范跳过，模板网格只渲染自定义项。
+1. **移除「添加供应商」页的 5 个预设模板**（OpenAI / DeepSeek / Moonshot / OpenRouter / Ollama），只保留「自定义」，并清除表单的 DeepSeek 预填默认值。原理：把 5 个预设的 `DefineOwnInDenseArray` 索引字节（`0..4`）全部改为 `5`，使其写入同一槽位并被 custom 覆盖；槽位 `0..4` 保持稀疏空洞，`Array.prototype.map` 按规范跳过。仅改 5 字节，必须同步重算 bundle 尾部 20 字节 SHA1，否则 Hermes 加载断言失败。
+2. **附件按钮 + 网关模式**：在对话页加「添加附件」按钮，附件经 `proxy/` 网关上传后按 `真实模型ID@demo` 约定追加到会话，由 dex 侧完成，业务逻辑不动。
+3. **yjCode 重塑**：包名改 `ai.yjcode.app`、应用名改 `yjCode`、深链 scheme 改 `yjcode`、图标换成棱面晶体（5 个密度 × 圆形/方形共 10 个文件）。脚本直接改二进制清单的字符串池，不动 `resources.arsc`。
 
-- 改动字节数：5
-- 文件长度不变、指令长度不变、渲染代码未触碰
-- 必须同步重算 bundle 尾部 20 字节 SHA1，否则 Hermes 加载断言失败
+### 打包
+
+```bash
+BASE=/path/to/WorkBuddy-v2.1.1-custom.apk      # 见 Releases
+SDK=/path/to/android-sdk
+
+# dex 补丁包（附件按钮 + 上下文 1M）
+python patch/build_attachment_apk.py --base "$BASE" --sdk "$SDK" \
+    --apktool /path/to/apktool.jar --output attachment.apk
+
+# 图标 + 重命名包
+python patch/make_icon.py yjcode-icon
+python patch/build_yjcode_apk.py --base attachment.apk --icons yjcode-icon \
+    --sdk "$SDK" --output yjCode.apk
+```
+
+两个脚本都会校验签名（v2/v3）、确认 16 KiB 对齐、并逐字节比对未预期变化的条目，失败即报错不产出。
 
 ## 本地代理（不改 APK）
 
@@ -112,26 +132,10 @@ MCP 支持 stdio 和回环地址的 Streamable HTTP。配置服务后，带网�
 
 离线回归：`python -B .\proxy\selftest.py`。附件默认保存在 `proxy/uploads/attachments.sqlite3`，不要提交到仓库。
 
-## 复现指南（可从 APK 一键重建）
-
-```bash
-# 解包
-apktool d WorkBuddy-v2.1.1.apk -o apktool-out
-
-# 应用补丁
-cp patch/index.android.bundle.orig index.android.bundle
-python patch/patch_a.py        # 5 字节索引重定向
-python patch/fix_sha1.py       # 重算 SHA1（必需）
-cp index.android.bundle apktool-out/assets/index.android.bundle
-
-# 重打包 + 对齐 + 签名
-cd apktool-out && apktool b -o patched.apk .
-zipalign -p -f 4 patched.apk aligned.apk
-apksigner sign --ks workbuddy.keystore --ks-key-alias workbuddy --out final.apk aligned.apk
-```
-
 ## 说明
 
 - 字节码工具链：`hermes-dec 0.1.8`（反编译 + 反汇编），Hermes bytecode v99
 - v99 无可用的重汇编工具（`hbctool` 不支持 v99），所有补丁均为**等长字节编辑**
 - `index.android.bundle` 三段：magic `c6 1f bc 03 c1 03 19 1f` + 头部 + 字节码 + 末尾 20 字节 SHA1
+- `patch/index.android.bundle.orig`（2,188,888 字节）已从仓库移除；需要时从 Releases 的 parsed-source 包或 git 历史取回
+- 密钥一律走环境变量，仓库内无 `sk-` 字样；`proxy/uploads/`、`proxy/live-uploads/`、`.workbuddy/` 在 `.gitignore` 内

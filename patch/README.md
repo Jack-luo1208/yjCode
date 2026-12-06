@@ -13,7 +13,7 @@
 ## 产物
 | 文件 | 说明 |
 | :--- | :--- |
-| `index.android.bundle.orig` | 原始 Hermes 字节码（未改动，2,188,888 字节） |
+| `index.android.bundle.orig` | 原始 Hermes 字节码（未改动，2,188,888 字节）。**已从仓库移除**，见下方「补丁原料」 |
 | `patch_final.py` | 完整补丁（模板数组 + 表单默认值） |
 | `fix_sha1.py` | 重算 Hermes bundle 尾部 SHA1 校验和 |
 
@@ -139,7 +139,7 @@ Hermes v99 无重汇编器，只能等长编辑，无法新增指令序列。
 ## 复现步骤
 
 ```bash
-cp index.android.bundle.orig index.android.bundle
+cp index.android.bundle.orig index.android.bundle   # 原料见下
 python patch_final.py          # 补丁 1 + 2
 python fix_sha1.py             # 重算 SHA1（必需）
 cp index.android.bundle <apktool-out>/assets/index.android.bundle
@@ -154,3 +154,13 @@ apksigner sign --ks workbuddy.keystore --ks-key-alias workbuddy --out final.apk 
 - `hermes-dec 0.1.8`（反编译 + 反汇编）
 - v99 无可用的重汇编工具（`hbctool` 不支持 v99），所有补丁均为**等长字节编辑**
 - 操作码表：`hermes_dec/parsers/hbc_opcodes/hbc99.py`
+
+## 补丁原料（不在仓库内）
+
+`index.android.bundle.orig` 与三段中间产物体积大且可从发布包重建，已不入库。取回方式：
+
+1. Releases 下载 `WorkBuddy-v2.1.1-parsed-source.zip`，解包后取 `patch/index.android.bundle.orig`；
+2. 或从 git 历史取回：`git checkout 50ddbc9 -- patch/index.android.bundle.orig`；
+3. 或从原包提取：`unzip -p WorkBuddy-v2.1.1.apk assets/index.android.bundle > index.android.bundle.orig`。
+
+补丁脚本本身仍在 `patch/` 内，拿到原料即可复现。
