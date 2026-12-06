@@ -62,14 +62,14 @@
   </header>
 
   <div class="cards">
-    <div class="card"><div class="n">9</div><div class="k">冒烟项</div></div>
-    <div class="card"><div class="n">8</div><div class="k">通过</div></div>
+    <div class="card"><div class="n">10</div><div class="k">冒烟项</div></div>
+    <div class="card"><div class="n">9</div><div class="k">通过</div></div>
     <div class="card"><div class="n">1</div><div class="k">发现并已修复</div></div>
     <div class="card"><div class="n">0</div><div class="k">阻塞</div></div>
   </div>
 
   <section>
-    <h2>冒烟结果<span class="tag">S1–S9</span></h2>
+    <h2>冒烟结果<span class="tag">S1–S10</span></h2>
     <table>
       <thead><tr><th style="width:56px">编号</th><th>用例</th><th style="width:190px">步骤要点</th><th>预期</th><th style="width:230px">实测</th><th style="width:70px">结果</th></tr></thead>
       <tbody>
@@ -81,7 +81,8 @@
         <tr><td class="id">S6</td><td>网关进程冒烟</td><td>独立端口启动进程，请求 health / 无凭证 / 带凭证</td><td>health 正常；无凭证 401；带凭证 200</td><td>health ok；无凭证 401；models 200</td><td><span class="st pass">PASS</span></td></tr>
         <tr><td class="id">S7</td><td>真链路模型探测</td><td>网关连真实上游，取 /v1/models</td><td>返回可用模型</td><td>返回 <code>gpt-6.1-sol</code></td><td><span class="st pass">PASS</span></td></tr>
         <tr><td class="id">S8</td><td>真链路对话</td><td>经网关发 1+1</td><td>返回 2</td><td><code>chat: 2</code></td><td><span class="st pass">PASS</span></td></tr>
-        <tr><td class="id">S9</td><td>真机端到端</td><td> yjCode 内添加 gatelive→gpt-6.1-sol，发 1+1</td><td>返回 2，无报错</td><td>供应商重配成功（HTTP 200，1 个模型）；对话返回 <code>2</code>，上下文 822/1M</td><td><span class="st pass">PASS</span></td></tr>
+        <tr><td class="id">S9</td><td>真机端到端</td><td>yjCode 内拉取模型 → 多选 → 保存 → 发 1+1</td><td>模型列表与勾选可用，对话有回复</td><td>重配供应商成功（HTTP 200）；多选列表、全选/清空、手动添加均正常渲染；对话返回 <code>2</code></td><td><span class="st pass">PASS</span></td></tr>
+        <tr><td class="id">S10</td><td>真机 × 模型策展</td><td>网关侧切到 2 个模型（1 真实 + 1 配置覆盖），App 重新拉取</td><td>App 列表出现 2 个模型，已勾选 2 个</td><td>「连接成功，发现 2 个模型（HTTP 200）」「已勾选 2 个」；列表含 <code>gpt-6.1-sol</code> 与 <code>gpt-6.1-sol-ghost</code></td><td><span class="st pass">PASS</span></td></tr>
       </tbody>
     </table>
   </section>
@@ -99,7 +100,9 @@
   <div class="note">
     <h3>冒烟过程中处理的环境阻塞</h3>
     <ol>
-      <li>Windscribe 反复抢焦点，三次打断界面自动化。已恢复为启用状态并经复测确认：VPN 开启下真机 1+1 仍返回 2，说明抢焦点是弹窗问题而非链路问题。</li>
+      <li>Windscribe 与 TurboVPN 反复抢焦点，多次打断界面自动化，已分别停用 / 恢复。真机复测确认：抢焦点是弹窗干扰，不是链路阻断。</li>
+      <li>网关侧真机验证曾出现「发现 1 个模型」而网关实际有 2 个：根因是本地 <code>models:</code> 配置覆盖也会被探测，而上游没有该模型，探测必然失败把它过滤掉。已修：配置覆盖不参与探测，并补 <code>test_probe_never_touches_config_overrides</code> 锁定。</li>
+      <li>WiFi 作为默认网络时 <code>127.0.0.1</code> 指向手机本身，App 连网关会失败；断开 WiFi 走 <code>adb reverse</code> 后恢复。测试时需注意这一点。</li>
       <li>新包名等于新应用，本地无任何供应商。测试包里重新添加了 <code>gatelive</code>（Base URL <code>http://127.0.0.1:8787/v1</code>，模型 <code>gpt-6.1-sol</code>），原 <code>prime</code> 供应商随旧包名留在原应用里，未受影响。</li>
     </ol>
   </div>

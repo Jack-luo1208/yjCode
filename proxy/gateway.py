@@ -640,6 +640,34 @@ class Gateway:
             headers["User-Agent"] = self.user_agent
         return headers
 
+    async def _fetch_catalog(self, headers: dict[str, str]) -> dict[str, Model] | None:
+        """Read the upstream model list. Retries once without the client identifier,
+        because some providers allowlist it on the chat endpoint and stall on /models."""
+        url = f"{self.upstream_url}/models"
+        for attempt in (headers, self.upstream_headers(with_user_agent=False)):
+            try:
+                async with self.session.get(url, headers=attempt, allow_redirects=False,
+                                            timeout=aiohttp.ClientTimeout(total=10)) as response:
+                    if response.status != 200:
+                        return None
+                    raw = bytearray()
+                    async for chunk in response.content.iter_chunked(65536):
+                        if len(raw) + len(chunk) > MAX_CATALOG_BYTES:
+                            return None
+                        raw.extend(chunk)
+            except (TimeoutError, aiohttp.ClientError, ValueError, RecursionError):
+                continue
+            try:
+                entries = json.loads(raw).get("data")
+            except (ValueError, RecursionError):
+                continue
+            if not isinstance(entries, list):
+                return None
+            catalog = {entry["id"]: Model.from_catalog(entry) for entry in entries
+                       if isinstance(entry, dict) and isinstance(entry.get("id"), str) and entry["id"]}
+            return catalog
+        return None
+
     async def refresh_catalog(self, *, force: bool = False) -> None:
         """Fetch the upstream catalog, at most once per TTL unless force is set."""
         if not self.upstream_url or (time.monotonic() < self.catalog_expires and not force):
@@ -648,28 +676,11 @@ class Gateway:
             if time.monotonic() < self.catalog_expires and not force:
                 return
             ttl = 30
-            try:
-                async with self.session.get(f"{self.upstream_url}/models",
-                                            headers=self.upstream_headers(with_user_agent=False),
-                                            allow_redirects=False, timeout=aiohttp.ClientTimeout(total=15)) as response:
-                    if response.status != 200:
-                        return
-                    raw = bytearray()
-                    async for chunk in response.content.iter_chunked(65536):
-                        if len(raw) + len(chunk) > MAX_CATALOG_BYTES:
-                            return
-                        raw.extend(chunk)
-                data = json.loads(raw)
-                entries = data.get("data") if isinstance(data, dict) else None
-                if not isinstance(entries, list):
-                    return
-                self.catalog = {entry["id"]: Model.from_catalog(entry) for entry in entries
-                                if isinstance(entry, dict) and isinstance(entry.get("id"), str) and entry["id"]}
+            catalog = await self._fetch_catalog(self.upstream_headers())
+            if catalog is not None:
+                self.catalog = catalog
                 ttl = 300
-            except (TimeoutError, aiohttp.ClientError, ValueError, RecursionError):
-                pass  # Some compatible providers do not implement /models.
-            finally:
-                self.catalog_expires = time.monotonic() + ttl
+            self.catalog_expires = time.monotonic() + ttl
 
     def model_healthy(self, name: str) -> bool | None:
         """Last probe result for a model, or None when unknown or expired."""
@@ -710,10 +721,12 @@ class Gateway:
         return isinstance(choices, list) and bool(choices)
 
     async def probe_models(self, names: list[str], *, force: bool = False) -> dict[str, bool]:
-        """Probe unknown or expired models and cache the verdict."""
+        """Probe unknown or expired models and cache the verdict. Local overrides are
+        never probed: they exist only in config.yaml, so the probe can only fail."""
         if not self.upstream_url or not self.probe_enabled:
             return {}
-        todo = [name for name in names if force or self.model_healthy(name) is None]
+        todo = [name for name in names
+                if name not in self.model_overrides and (force or self.model_healthy(name) is None)]
         if not todo:
             return {}
         expires = time.monotonic() + self.probe_ttl

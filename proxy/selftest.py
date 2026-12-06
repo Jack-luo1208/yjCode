@@ -238,8 +238,8 @@ class GatewayTests(unittest.TestCase):
         self.assertEqual(response.json()["model"], "named@revision")
         self.assertEqual(len(self.upstream.gets), 1)
         for _, kwargs in [*self.upstream.gets, *((url, opts) for url, _, opts in self.upstream.posts)]:
-            self.assertEqual(kwargs["headers"], {"Authorization": f"Bearer {UPSTREAM_KEY}"})
             self.assertFalse(kwargs["allow_redirects"])
+            self.assertEqual(kwargs["headers"], {"Authorization": f"Bearer {UPSTREAM_KEY}"})
 
     def test_vision_follows_the_selected_model(self):
         self.assertEqual(self.attach("images", "figure.png", PNG).status_code, 201)
@@ -312,11 +312,32 @@ class GatewayTests(unittest.TestCase):
 
     def test_probe_hides_unusable_models(self):
         self.app.state.gateway.probe_enabled = True
-        self.upstream.unhealthy = {"small", "override"}
+        self.upstream.unhealthy = {"small", "vision"}
         response = self.client.get("/v1/models", headers=AUTH)
         self.assertEqual(response.status_code, 200, response.text)
+        # "override" is a config override: never probed, so it stays listed even when
+        # the upstream would refuse it.
         self.assertEqual({entry["id"] for entry in response.json()["data"]},
-                         {"vision", "named@revision", "unknown"})
+                         {"named@revision", "unknown", "override"})
+        # Cached verdicts: a second listing must not probe again.
+        probes = len(self.upstream.posts)
+        self.client.get("/v1/models", headers=AUTH)
+        self.assertEqual(len(self.upstream.posts), probes)
+
+    def test_probe_never_touches_config_overrides(self):
+        """A local override is not upstream, so probing it can only fail and drop it."""
+        self.app.state.gateway.probe_enabled = True
+        self.upstream.unhealthy = {"override", "vision", "small"}
+        response = self.client.get("/v1/models", headers=AUTH)
+        self.assertEqual(response.status_code, 200, response.text)
+        ids = {entry["id"] for entry in response.json()["data"]}
+        self.assertIn("override", ids)
+        self.assertNotIn("small", ids)
+        self.assertNotIn("vision", ids)
+        probed = [body["model"] for _, body, _ in self.upstream.posts
+                  if body.get("messages") and body["messages"][0].get("content") in ("ping", "1+1")
+                  and body.get("stream") is False]
+        self.assertNotIn("override", probed)
         # Cached verdicts: a second listing must not probe again.
         probes = len(self.upstream.posts)
         self.client.get("/v1/models", headers=AUTH)
@@ -448,6 +469,29 @@ class GatewayTests(unittest.TestCase):
         response = self.client.get("/v1/models", headers=AUTH)
         # Local overrides are always advertised, so "override" is expected here too.
         self.assertEqual(sorted(entry["id"] for entry in response.json()["data"]), ["good", "override"])
+
+    def test_catalog_retries_without_the_client_identifier(self):
+        """Some providers stall on /models when it is sent; the retry must still find it."""
+        gateway_instance = self.app.state.gateway
+        gateway_instance.user_agent = "WorkBuddy/2.1.1"
+        original = self.upstream.get
+
+        def first_stalls(url, **kwargs):
+            self.upstream.gets.append((url, kwargs))
+            if "User-Agent" in kwargs["headers"]:
+                raise asyncio.TimeoutError
+            return Reply(CATALOG, status=200)
+
+        self.upstream.get = first_stalls
+        try:
+            response = self.client.get("/v1/models", headers=AUTH)
+        finally:
+            self.upstream.get = original
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertIn("small", {entry["id"] for entry in response.json()["data"]})
+        self.assertEqual(len(self.upstream.gets), 2)
+        self.assertIn("User-Agent", self.upstream.gets[0][1]["headers"])
+        self.assertNotIn("User-Agent", self.upstream.gets[1][1]["headers"])
 
     def test_stream_flag_must_be_boolean(self):
         response = self.client.post("/v1/chat/completions", headers=AUTH, json={
