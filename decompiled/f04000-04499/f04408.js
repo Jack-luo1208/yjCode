@@ -1,0 +1,2 @@
+function ignoreAllLogs(arg0) {
+}

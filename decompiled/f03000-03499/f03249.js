@@ -1,0 +1,3 @@
+function isEnabled() {
+  return false;
+}

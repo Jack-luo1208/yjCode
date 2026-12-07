@@ -1,0 +1,30 @@
+function useNavigationCache(arg0) {
+  let emitter;
+  let navigation;
+  let routeNames;
+  let routes;
+  ({ routes, routeNames, navigation } = arg0);
+  closure_0 = navigation;
+  const setOptions = arg0.setOptions;
+  closure_1 = setOptions;
+  ({ router: closure_2, emitter } = arg0);
+  closure_3 = emitter;
+  closure_4 = undefined;
+  closure_5 = undefined;
+  closure_6 = undefined;
+  const items = [, , ];
+  items[0] = navigation;
+  items[1] = setOptions;
+  items[2] = emitter;
+  const obj = closure_2();
+  const memo = obj.useMemo(function() { /* body not rendered: F8926 */ }, items);
+  closure_4 = memo;
+  const items1 = [];
+  HermesBuiltin.applyArguments(routeNames, HermesBuiltin.applyArguments(routes.map(function() { /* body not rendered: F8927 */ }), 0));
+  closure_5 = new Set(items1.flatMap(function() { /* body not rendered: F8928 */ }));
+  const set = new Set(items1.flatMap(function() { /* body not rendered: F8928 */ }));
+  const entries = Object.entries(memo.current);
+  memo.current = fromEntries(entries.filter(function() { /* body not rendered: F8929 */ }));
+  closure_6 = function createNavigation() { /* body not rendered: F8930 */ };
+  return () => { /* body not rendered: F8931 */ };
+}

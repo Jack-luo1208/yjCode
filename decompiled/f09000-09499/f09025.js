@@ -1,0 +1,2 @@
+function stackUseEffectCallback(arg0) {
+}

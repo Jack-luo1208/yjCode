@@ -1,0 +1,4 @@
+# Decompiled output must keep its original line endings or every
+# file shows as fully rewritten on checkout.
+decompiled/** text eol=lf
+*.py text eol=lf

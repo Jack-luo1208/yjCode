@@ -1,0 +1,26 @@
+function f829(arg0, arg1, arg2, arg3, arg4, arg5, arg6) {
+  let defineProperty;
+  try {
+    const _Object = Object;
+    defineProperty = Object.defineProperty;
+  } catch (e) {
+    defineProperty(exports, "__esModule", { value: true });
+    const _Object2 = Object;
+    const obj = { enumerable: true, get: null };
+    obj.get = function get() { /* body not rendered: F5917 */ };
+    Object.defineProperty(exports, "StatusBar", obj);
+    const _Object3 = Object;
+    const obj1 = { enumerable: true, get: null };
+    obj1.get = function get() { /* body not rendered: F5918 */ };
+    Object.defineProperty(exports, "setStatusBarStyle", obj1);
+    const _Object4 = Object;
+    const obj5 = { enumerable: true, get: null };
+    obj5.get = function get() { /* body not rendered: F5919 */ };
+    Object.defineProperty(exports, "setStatusBarHidden", obj5);
+    const _Object5 = Object;
+    const obj6 = { enumerable: true, get: null };
+    obj6.get = function get() { /* body not rendered: F5920 */ };
+    Object.defineProperty(exports, "useVerticalBarEdgeIOS", obj6);
+    closure_0 = require(dependencyMap[0]);
+  }
+}

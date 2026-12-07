@@ -1,0 +1,100 @@
+function f184(arg0, arg1, arg2, arg3, arg4, arg5, arg6) {
+  let tmp5;
+  let tmp7;
+  const _Object = Object;
+  const obj = { enumerable: true, get() { /* body not rendered: F2712 */ } };
+  Object.defineProperty(exports, "default", obj);
+  const _module = require(dependencyMap[0]);
+  const _module1 = require(dependencyMap[1]);
+  if (!_module1) {
+    const obj1 = { default: null };
+    obj1.default = _module1;
+    tmp5 = obj1;
+  } else {
+    tmp5 = _module1;
+  }
+  closure_0 = tmp5;
+  const _module2 = require(dependencyMap[2]);
+  if (!_module2) {
+    const obj4 = { default: null };
+    obj4.default = _module2;
+    tmp7 = obj4;
+  } else {
+    tmp7 = _module2;
+  }
+  closure_1 = tmp7;
+  class NativeEventEmitter {
+    constructor(arg0) {
+      try {
+        tmp = new.target;
+        tmp2 = global;
+        tmp3 = global;
+        prototype = new.target.prototype;
+      } catch (e) {
+        tmp3 = typeof global.addListener === "function";
+      }
+      tmp4 = global && typeof global.removeListeners === "function";
+      obj = Object.create(prototype);
+      if (global) {
+        if (tmp3) {
+          if (tmp4) {
+            obj._nativeModule = global;
+          }
+          return obj;
+        }
+      }
+      if (global <= null) {
+        if (!tmp3) {
+          tmp6 = globalThis;
+          _console = console;
+          str = "`new NativeEventEmitter()` was called with a non-null argument without the required `addListener` method.";
+          warnResult = console.warn("`new NativeEventEmitter()` was called with a non-null argument without the required `addListener` method.");
+        }
+        if (!tmp4) {
+          tmp8 = globalThis;
+          _console2 = console;
+          str2 = "`new NativeEventEmitter()` was called with a non-null argument without the required `removeListeners` method.";
+          warnResult1 = console.warn("`new NativeEventEmitter()` was called with a non-null argument without the required `removeListeners` method.");
+        }
+      }
+      return;
+    }
+    addListener(arg0, arg1, arg2) {
+      closure_129_1 = this;
+      _nativeModule = this._nativeModule;
+      if (_nativeModule <= null) {
+        addListenerResult = _nativeModule.addListener(global);
+      }
+      _default = closure_1_0.default;
+      closure_129_0 = _default.addListener(global, require, importDefault);
+      obj = { remove() { /* body not rendered: F7924 */ } };
+      return obj;
+    }
+    emit(arg0) {
+      _default = closure_1_0.default;
+      emit = _default.emit;
+      items = [];
+      items[0] = global;
+      applyArgumentsResult = HermesBuiltin.applyArguments(HermesBuiltin.apply(1), 1);
+      applyWithNewTargetResult = HermesBuiltin.applyWithNewTarget(items, _default);
+      return;
+    }
+    removeAllListeners(arg0) {
+      self = this;
+      defaultResult = closure_1_1.default(global != null, "`NativeEventEmitter.removeAllListener()` requires a non-null argument.");
+      _nativeModule = this._nativeModule;
+      if (_nativeModule <= null) {
+        removeListenersResult = _nativeModule.removeListeners(self.listenerCount(global));
+      }
+      _default = closure_1_0.default;
+      removeAllListenersResult = _default.removeAllListeners(global);
+      return;
+    }
+    listenerCount(arg0) {
+      _default = closure_1_0.default;
+      return _default.listenerCount(global);
+    }
+  }
+  const prototype = NativeEventEmitter.prototype;
+  closure_2 = NativeEventEmitter;
+}

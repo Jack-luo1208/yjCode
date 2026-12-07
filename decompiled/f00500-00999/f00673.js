@@ -1,0 +1,51 @@
+function f673(arg0, arg1, arg2, arg3, arg4, arg5, arg6) {
+  closure_3 = function populateParams() { /* body not rendered: F5204 */ };
+  closure_4 = function safelyDecodeURIComponent() { /* body not rendered: F5205 */ };
+  closure_5 = function getUrlWithReactNavigationConcessions() { /* body not rendered: F5206 */ };
+  closure_6 = function createConfig() { /* body not rendered: F5207 */ };
+  closure_7 = function assertScreens() { /* body not rendered: F5208 */ };
+  closure_8 = function configRegExp() { /* body not rendered: F5209 */ };
+  closure_9 = function isDynamicPart() { /* body not rendered: F5210 */ };
+  closure_10 = function replacePart() { /* body not rendered: F5211 */ };
+  closure_11 = function getParamValue() { /* body not rendered: F5212 */ };
+  closure_12 = function formatRegexPattern() { /* body not rendered: F5213 */ };
+  closure_13 = function spreadParamsAcrossAllStates() { /* body not rendered: F5214 */ };
+  closure_14 = function stripBaseUrl() { /* body not rendered: F5215 */ };
+  closure_15 = function matchForEmptyPath() { /* body not rendered: F5216 */ };
+  closure_16 = function appendIsInitial() { /* body not rendered: F5217 */ };
+  closure_18 = function getRouteConfigSorter() { /* body not rendered: F5218 */ };
+  closure_19 = function parseQueryParams() { /* body not rendered: F5219 */ };
+  closure_20 = function cleanPath() { /* body not rendered: F5220 */ };
+  closure_21 = function routePatternToRegex() { /* body not rendered: F5221 */ };
+  const obj = {};
+  Object.defineProperty(obj, "appendIsInitial", { get: function appendIsInitial() { /* body not rendered: F5222 */ }, set: undefined });
+  Object.defineProperty(obj, "assertScreens", { get: function assertScreens() { /* body not rendered: F5223 */ }, set: undefined });
+  Object.defineProperty(obj, "cleanPath", { get: function cleanPath() { /* body not rendered: F5224 */ }, set: undefined });
+  Object.defineProperty(obj, "configRegExp", { get: function configRegExp() { /* body not rendered: F5225 */ }, set: undefined });
+  Object.defineProperty(obj, "createConfig", { get: function createConfig() { /* body not rendered: F5226 */ }, set: undefined });
+  Object.defineProperty(obj, "getParamValue", { get: function getParamValue() { /* body not rendered: F5227 */ }, set: undefined });
+  Object.defineProperty(obj, "getRouteConfigSorter", { get: function getRouteConfigSorter() { /* body not rendered: F5228 */ }, set: undefined });
+  Object.defineProperty(obj, "getUrlWithReactNavigationConcessions", { get: function getUrlWithReactNavigationConcessions() { /* body not rendered: F5229 */ }, set: undefined });
+  Object.defineProperty(obj, "isDynamicPart", { get: function isDynamicPart() { /* body not rendered: F5230 */ }, set: undefined });
+  Object.defineProperty(obj, "matchForEmptyPath", { get: function matchForEmptyPath() { /* body not rendered: F5231 */ }, set: undefined });
+  Object.defineProperty(obj, "parseQueryParams", { get: function parseQueryParams() { /* body not rendered: F5232 */ }, set: undefined });
+  Object.defineProperty(obj, "populateParams", { get: function populateParams() { /* body not rendered: F5233 */ }, set: undefined });
+  Object.defineProperty(obj, "replacePart", { get: function replacePart() { /* body not rendered: F5234 */ }, set: undefined });
+  Object.defineProperty(obj, "routePatternToRegex", { get: function routePatternToRegex() { /* body not rendered: F5235 */ }, set: undefined });
+  Object.defineProperty(obj, "safelyDecodeURIComponent", { get: function safelyDecodeURIComponent() { /* body not rendered: F5236 */ }, set: undefined });
+  Object.defineProperty(obj, "spreadParamsAcrossAllStates", { get: function spreadParamsAcrossAllStates() { /* body not rendered: F5237 */ }, set: undefined });
+  Object.defineProperty(obj, "stripBaseUrl", { get: function stripBaseUrl() { /* body not rendered: F5238 */ }, set: undefined });
+  for (const key10063 in obj) {
+    let tmp2 = key10063;
+    let _Object = Object;
+    let obj1 = { enumerable: true, get: null };
+    let _Object2 = Object;
+    obj1.get = Object.getOwnPropertyDescriptor(obj, key10063).get;
+    let definePropertyResult1 = defineProperty(exports, key10063, obj1);
+    continue;
+  }
+  closure_0 = require(dependencyMap[0]);
+  closure_1 = require(dependencyMap[1]);
+  closure_2 = require(dependencyMap[2]);
+  closure_17 = function joinPaths() { /* body not rendered: F5239 */ };
+}

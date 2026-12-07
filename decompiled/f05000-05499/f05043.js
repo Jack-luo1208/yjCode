@@ -1,0 +1,32 @@
+function createNavigationContainerRef() {
+  const items = [, , , , , , , , , , ];
+  const applyArgumentsResult = HermesBuiltin.applyArguments(Object.keys(closure_0.CommonActions), 0);
+  items[applyArgumentsResult] = "addListener";
+  const sum = applyArgumentsResult + 1;
+  items[sum] = "removeListener";
+  const sum1 = sum + 1;
+  items[sum1] = "dispatch";
+  const sum2 = sum1 + 1;
+  items[sum2] = "dispatchSync";
+  const sum3 = sum2 + 1;
+  items[sum3] = "isFocused";
+  const sum4 = sum3 + 1;
+  items[sum4] = "canGoBack";
+  const sum5 = sum4 + 1;
+  items[sum5] = "getRootState";
+  const sum6 = sum5 + 1;
+  items[sum6] = "getState";
+  const sum7 = sum6 + 1;
+  items[sum7] = "getParent";
+  const sum8 = sum7 + 1;
+  items[sum8] = "getCurrentRoute";
+  items[sum8 + 1] = "getCurrentOptions";
+  closure_0 = {};
+  closure_1 = function removeListener() { /* body not rendered: F8693 */ };
+  closure_2 = null;
+  const obj = {};
+  Object.defineProperty(obj, "current", { get: function current() { /* body not rendered: F8694 */ }, set: function current() { /* body not rendered: F8695 */ } });
+  obj.isReady = function isReady() { /* body not rendered: F8696 */ };
+  HermesBuiltin.arraySpread(obj, items.reduce(function() { /* body not rendered: F8697 */ }, {}));
+  return obj;
+}

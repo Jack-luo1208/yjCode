@@ -1,0 +1,37 @@
+function f1076(arg0, arg1, arg2, arg3, arg4, arg5, arg6) {
+  closure_0 = require;
+  closure_1 = dependencyMap;
+  closure_2 = function _jsxruntime() { /* body not rendered: F7105 */ };
+  closure_3 = function _expolinking() { /* body not rendered: F7106 */ };
+  closure_4 = function _react() { /* body not rendered: F7107 */ };
+  closure_5 = function _reactnative() { /* body not rendered: F7108 */ };
+  closure_12 = function Unmatched() { /* body not rendered: F7109 */ };
+  closure_13 = function UnmatchedInner() { /* body not rendered: F7110 */ };
+  closure_14 = function NotFoundAsset() { /* body not rendered: F7111 */ };
+  const obj = { enumerable: true, get() { /* body not rendered: F7112 */ } };
+  Object.defineProperty(exports, "Unmatched", obj);
+  closure_6 = require(dependencyMap[4]);
+  closure_7 = require(dependencyMap[5]);
+  closure_8 = require(dependencyMap[6]);
+  closure_9 = require(dependencyMap[7]);
+  closure_10 = require(dependencyMap[8]);
+  closure_11 = require(dependencyMap[9]);
+  const StyleSheet = closure_5().StyleSheet;
+  const obj1 = { container: { flex: 1, backgroundColor: "black", padding: 24, paddingBottom: 64, alignItems: "center", justifyContent: "center" }, image: { width: 270, height: 168, resizeMode: "contain", marginBottom: 28 }, title: null, subtitle: null, pageLink: null, secondaryText: null, placeholder: null, linkContainer: null, link: null, linkSeparator: null };
+  const obj4 = {};
+  const create = StyleSheet.create;
+  const Platform = closure_5().Platform;
+  HermesBuiltin.arraySpread(obj4, Platform.select({ web: { fontSize: 64, lineHeight: 64 }, default: { fontSize: 56, lineHeight: 56 } }));
+  obj4.color = "#fff";
+  obj4.fontWeight = "800";
+  obj4.textAlign = "center";
+  obj1.title = obj4;
+  obj1.subtitle = { fontSize: 34, marginTop: 4, marginBottom: 12, fontWeight: "200", textAlign: "center" };
+  obj1.pageLink = { minHeight: 20 };
+  obj1.secondaryText = { color: "#9ba1a6" };
+  obj1.placeholder = { backgroundColor: "#9ba1a644", minWidth: 180, borderRadius: 5 };
+  obj1.linkContainer = { marginTop: 28, flexDirection: "row", gap: 12 };
+  obj1.link = { fontSize: 20, textAlign: "center", color: "#52a9ff" };
+  obj1.linkSeparator = { fontSize: 20 };
+  closure_15 = create(obj1);
+}

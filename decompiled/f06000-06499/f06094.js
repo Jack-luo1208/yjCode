@@ -1,0 +1,37 @@
+function usePreviewTransition(arg0, arg1, arg2) {
+  let tmp3;
+  closure_129_0 = arg0;
+  closure_129_1 = arg1;
+  closure_129_2 = arg2;
+  const linkPreviewContext = closure_1_3.useLinkPreviewContext();
+  const getOpenPreviewKey = linkPreviewContext.getOpenPreviewKey;
+  closure_129_3 = getOpenPreviewKey;
+  const setOpenPreviewKey = linkPreviewContext.setOpenPreviewKey;
+  closure_129_4 = setOpenPreviewKey;
+  const obj = closure_1_2();
+  const state = obj.useState();
+  [tmp3, ] = state;
+  const items = [, ];
+  items[0] = arg0;
+  items[1] = tmp3;
+  const obj2 = closure_1_2();
+  const effect = obj2.useEffect(function() { /* body not rendered: F9200 */ }, items);
+  const items1 = [, , ];
+  items1[0] = getOpenPreviewKey;
+  items1[1] = arg1;
+  items1[2] = setOpenPreviewKey;
+  const obj3 = closure_1_2();
+  const callback = obj3.useCallback(() => { /* body not rendered: F9201 */ }, items1);
+  const items2 = [, ];
+  items2[0] = arg0;
+  items2[1] = tmp3;
+  const obj4 = closure_1_2();
+  const memo = obj4.useMemo(function() { /* body not rendered: F9202 */ }, items2);
+  closure_129_7 = memo;
+  const items3 = [, ];
+  items3[0] = memo;
+  items3[1] = arg2;
+  const obj5 = closure_1_2();
+  const obj1 = { computedState: memo, emit: callback, isPreloaded: obj5.useCallback(() => { /* body not rendered: F9203 */ }, items3) };
+  return obj1;
+}

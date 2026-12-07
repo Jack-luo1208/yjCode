@@ -1,0 +1,3 @@
+function isFocused() {
+  return true;
+}

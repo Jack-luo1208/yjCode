@@ -1,0 +1,3 @@
+function NativeToolbarSearchBarSlot() {
+  return null;
+}

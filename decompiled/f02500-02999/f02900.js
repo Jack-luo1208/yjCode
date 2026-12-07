@@ -1,0 +1,3 @@
+function enable() {
+  console.error("Fast Refresh is disabled in JavaScript bundles built in production mode. Did you forget to run Metro?");
+}

@@ -1,0 +1,51 @@
+function f896(arg0, arg1, arg2, arg3, arg4, arg5, arg6) {
+  closure_0 = require;
+  closure_1 = dependencyMap;
+  closure_2 = function _jsxruntime() { /* body not rendered: F6214 */ };
+  closure_3 = function _react() { /* body not rendered: F6215 */ };
+  closure_25 = function _getRequireWildcardCache() { /* body not rendered: F6216 */ };
+  closure_26 = function useSortedScreens() { /* body not rendered: F6217 */ };
+  closure_28 = function getQualifiedRouteComponent() { /* body not rendered: F6218 */ };
+  closure_29 = function AllRoutesProtectedWarning() { /* body not rendered: F6219 */ };
+  closure_30 = function AnalyticsListeners() { /* body not rendered: F6220 */ };
+  closure_31 = function screenOptionsFactory() { /* body not rendered: F6221 */ };
+  closure_32 = function routeToScreen() { /* body not rendered: F6222 */ };
+  const obj = {};
+  Object.defineProperty(obj, "getQualifiedRouteComponent", { get: function getQualifiedRouteComponent() { /* body not rendered: F6223 */ }, set: undefined });
+  Object.defineProperty(obj, "getSingularId", { get: function getSingularId() { /* body not rendered: F6224 */ }, set: undefined });
+  Object.defineProperty(obj, "routeToScreen", { get: function routeToScreen() { /* body not rendered: F6225 */ }, set: undefined });
+  Object.defineProperty(obj, "screenOptionsFactory", { get: function screenOptionsFactory() { /* body not rendered: F6226 */ }, set: undefined });
+  Object.defineProperty(obj, "useSortedScreens", { get: function useSortedScreens() { /* body not rendered: F6227 */ }, set: undefined });
+  for (const key10032 in obj) {
+    let tmp3 = key10032;
+    let _Object = Object;
+    let obj1 = { enumerable: true, get: null };
+    let _Object2 = Object;
+    obj1.get = Object.getOwnPropertyDescriptor(obj, key10032).get;
+    let definePropertyResult1 = defineProperty(exports, key10032, obj1);
+    continue;
+  }
+  closure_4 = require(dependencyMap[2]);
+  closure_5 = require(dependencyMap[3]);
+  closure_6 = require(dependencyMap[4]);
+  closure_7 = require(dependencyMap[5]);
+  closure_8 = require(dependencyMap[6]);
+  closure_9 = require(dependencyMap[7]);
+  closure_10 = require(dependencyMap[8]);
+  closure_11 = require(dependencyMap[9]);
+  closure_12 = require(dependencyMap[10]);
+  closure_13 = require(dependencyMap[11]);
+  closure_14 = require(dependencyMap[12]);
+  closure_15 = require(dependencyMap[13]);
+  closure_16 = require(dependencyMap[14]);
+  closure_17 = require(dependencyMap[15]);
+  closure_18 = require(dependencyMap[16]);
+  closure_19 = require(dependencyMap[17]);
+  closure_20 = require(dependencyMap[18]);
+  closure_21 = require(dependencyMap[19]);
+  closure_22 = require(dependencyMap[20]);
+  closure_23 = require(dependencyMap[21]);
+  closure_24 = require(dependencyMap[22]);
+  const weakMap = new WeakMap();
+  closure_27 = weakMap;
+}

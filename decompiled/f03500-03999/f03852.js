@@ -1,0 +1,2 @@
+function mockCompositeAnimation(arg0) {
+}

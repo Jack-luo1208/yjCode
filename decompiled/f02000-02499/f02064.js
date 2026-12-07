@@ -1,0 +1,3 @@
+function functionThatReturnsTrue() {
+  return true;
+}

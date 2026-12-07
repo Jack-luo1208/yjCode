@@ -1,0 +1,2 @@
+function isTerminalSignal(arg0) {
+}

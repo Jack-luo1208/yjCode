@@ -1,0 +1,6 @@
+function createImperativeRouter(arg0, arg1) {
+  closure_0 = arg0;
+  closure_1 = arg1;
+  const navigation = { navigate() { /* body not rendered: F8837 */ }, push() { /* body not rendered: F8838 */ }, dismiss() { /* body not rendered: F8839 */ }, dismissAll() { /* body not rendered: F8840 */ }, dismissTo() { /* body not rendered: F8841 */ }, canDismiss: closure_8.withWarnOnceIfCalledDuringRender(closure_14, "router.canDismiss() was called during render, which can return a stale value. Use the useCanDismiss() hook to read it during render, or call router.canDismiss() in an effect or event handler."), replace() { /* body not rendered: F8842 */ }, back() { /* body not rendered: F8843 */ }, goBack() { /* body not rendered: F8844 */ }, canGoBack: closure_8.withWarnOnceIfCalledDuringRender(closure_13, "router.canGoBack() was called during render, which can return a stale value. Use the useCanGoBack() hook to read it during render, or call router.canGoBack() in an effect or event handler."), reload: closure_12, prefetch() { /* body not rendered: F8845 */ }, setTransitionMode() { /* body not rendered: F8846 */ }, setParams: closure_15, linkTo() { /* body not rendered: F8847 */ } };
+  return navigation;
+}

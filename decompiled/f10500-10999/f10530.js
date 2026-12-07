@@ -1,0 +1,2 @@
+function stamp(arg0) {
+}

@@ -1,0 +1,3 @@
+function returnsFalse() {
+  return false;
+}

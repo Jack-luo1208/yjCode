@@ -1,0 +1,2 @@
+function stringifySafe(arg0) {
+}

@@ -1,0 +1,2 @@
+function ConditionallyIgnoredEventHandlers(arg0) {
+}

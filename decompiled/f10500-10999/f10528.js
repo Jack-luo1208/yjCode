@@ -1,0 +1,2 @@
+function ensureType(arg0) {
+}

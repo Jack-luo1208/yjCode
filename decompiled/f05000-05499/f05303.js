@@ -1,0 +1,2 @@
+function isGroup(arg0) {
+}

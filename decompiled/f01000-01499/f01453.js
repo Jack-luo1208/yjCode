@@ -1,0 +1,2 @@
+function setEnabled(arg0) {
+}

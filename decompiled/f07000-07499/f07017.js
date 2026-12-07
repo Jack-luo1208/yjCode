@@ -1,0 +1,2 @@
+function warnUnhandledAction(arg0) {
+}

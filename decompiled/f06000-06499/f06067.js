@@ -1,0 +1,2 @@
+function processBarButtonItems(arg0, arg1, arg2) {
+}

@@ -1,0 +1,50 @@
+function f9964(arg0, arg1) {
+  closure_0 = arg0;
+  const obj = closure_1_13;
+  const tmp = closure_1_1;
+  let jsxResult = null;
+  const jsxs = closure_1_13.jsxs;
+  const View = closure_1_1.View;
+  if (arg1 > 0) {
+    jsxResult = obj.jsx(closure_1_4.Divider, {});
+  }
+  const obj1 = { children: null };
+  const items = [, ];
+  items[0] = jsxResult;
+  const obj12 = { style: null, children: null };
+  const obj13 = { paddingVertical: closure_1_12.space.md, flexDirection: "row", gap: closure_1_12.space.md, alignItems: "flex-start" };
+  obj12.style = obj13;
+  const obj14 = { style: { flex: 1, gap: 4 }, children: null };
+  const obj15 = { style: null, children: arg0.text };
+  const obj16 = { color: closure_0.colors.ink, fontSize: closure_0.font.body, lineHeight: 20 };
+  obj15.style = obj16;
+  const jsxs2 = obj.jsxs;
+  const View2 = tmp.View;
+  const jsxs3 = obj.jsxs;
+  const View3 = tmp.View;
+  const items1 = [, ];
+  items1[0] = obj.jsx(tmp.Text, obj15);
+  const obj17 = { style: { color: closure_0.colors.ink3, fontSize: closure_0.font.micro }, children: null };
+  const jsxs4 = obj.jsxs;
+  const Text = tmp.Text;
+  const items2 = [, , ];
+  items2[0] = closure_1("knowledge.memory.scope." + arg0.scope);
+  items2[1] = " \u00B7 ";
+  const date = new Date(arg0.createdAt);
+  items2[2] = date.toLocaleDateString();
+  obj17.children = items2;
+  items1[1] = jsxs4(Text, obj17);
+  obj14.children = items1;
+  const items3 = [, ];
+  items3[0] = jsxs3(View3, obj14);
+  const obj18 = { onPress() { /* body not rendered: F10980 */ }, accessibilityRole: "button", accessibilityLabel: closure_1("knowledge.memory.deleteTitle"), style: { minWidth: closure_1_12.MIN_TOUCH, minHeight: closure_1_12.MIN_TOUCH, alignItems: "center", justifyContent: "center" }, children: null };
+  const jsx = obj.jsx;
+  const Pressable = tmp.Pressable;
+  const obj19 = { style: { color: closure_0.colors.risk, fontSize: closure_0.font.caption, fontWeight: "700" }, children: closure_1("common.delete") };
+  obj18.children = obj.jsx(tmp.Text, obj19);
+  items3[1] = jsx(Pressable, obj18);
+  obj12.children = items3;
+  items[1] = jsxs2(View2, obj12);
+  obj1.children = items;
+  return jsxs(View, obj1, arg0.id);
+}

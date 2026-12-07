@@ -1,0 +1,3 @@
+function isMounted() {
+  return false;
+}

@@ -1,0 +1,2 @@
+function extractSingleTouch(arg0) {
+}

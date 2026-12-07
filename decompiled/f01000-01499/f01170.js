@@ -1,0 +1,23 @@
+function f1170(arg0, arg1, arg2, arg3, arg4, arg5, arg6) {
+  try {
+    closure_12 = function ModelsScreen() { /* body not rendered: F7540 */ };
+  } catch (e) {
+    const _Object = Object;
+    const _Object2 = Object;
+    const obj = { enumerable: true, get: null };
+    obj.get = function get() { /* body not rendered: F7541 */ };
+    Object.defineProperty(exports, "default", obj);
+    closure_0 = require(dependencyMap[0]);
+    closure_1 = require(dependencyMap[1]);
+    closure_2 = require(dependencyMap[2]);
+    closure_3 = require(dependencyMap[3]);
+    closure_4 = require(dependencyMap[4]);
+    closure_5 = require(dependencyMap[5]);
+    closure_6 = require(dependencyMap[6]);
+    closure_7 = require(dependencyMap[7]);
+    closure_8 = require(dependencyMap[8]);
+    closure_9 = require(dependencyMap[9]);
+    closure_10 = require(dependencyMap[10]);
+    closure_11 = require(dependencyMap[11]);
+  }
+}

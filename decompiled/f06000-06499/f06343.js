@@ -1,0 +1,2 @@
+function shouldUseHorizontalLabels(arg0) {
+}

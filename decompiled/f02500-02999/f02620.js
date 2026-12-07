@@ -1,0 +1,3 @@
+function f2620(arg0) {
+  const result = closure_1_1.setEventHandlerAttribute(this, "abort", arg0);
+}

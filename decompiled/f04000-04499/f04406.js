@@ -1,0 +1,3 @@
+function isInstalled() {
+  return false;
+}

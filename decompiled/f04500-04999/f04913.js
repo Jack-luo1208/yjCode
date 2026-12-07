@@ -1,0 +1,2 @@
+function warnIfInitialRouteNameIsUsed(arg0) {
+}

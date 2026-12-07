@@ -1,0 +1,2 @@
+function displayWarningForProp(arg0) {
+}

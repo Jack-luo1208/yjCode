@@ -1,0 +1,33 @@
+function AnimatedScrollViewWithInvertedRefreshControl(arg0) {
+  let tmp11;
+  let tmp12;
+  let tmp6;
+  let tmp7;
+  const ref = arg0.ref;
+  const arraySpreadResult = HermesBuiltin.arraySpread({}, arg0, Object.assign({ ref: 0 }));
+  closure_0 = arraySpreadResult;
+  const items = [];
+  items[0] = arraySpreadResult;
+  const memo = closure_6.useMemo(() => { /* body not rendered: F8310 */ }, items);
+  const intermediatePropsForScrollView = memo.intermediatePropsForScrollView;
+  [tmp6, tmp7] = closure_5.default(memo.intermediatePropsForRefreshControl);
+  const obj1 = {};
+  const cloneElement = closure_6.cloneElement;
+  const refreshControl = arraySpreadResult.refreshControl;
+  const defaultResult = closure_5.default(memo.intermediatePropsForRefreshControl);
+  HermesBuiltin.arraySpread(obj1, tmp6);
+  obj1.ref = tmp7;
+  const cloneElementResult = cloneElement(refreshControl, obj1);
+  [tmp11, tmp12] = closure_5.default(intermediatePropsForScrollView);
+  const obj4 = {};
+  const defaultResult1 = closure_5.default(intermediatePropsForScrollView);
+  const jsx = closure_7.jsx;
+  const _default = closure_0.default;
+  const defaultResult2 = closure_4.default(tmp12, ref);
+  HermesBuiltin.arraySpread(obj4, tmp11);
+  obj4.ref = defaultResult2;
+  obj4.refreshControl = cloneElementResult;
+  const _default2 = closure_3.default;
+  obj4.style = _default2.compose(tmp11.style, tmp6.style);
+  return jsx(_default, obj4);
+}

@@ -1,0 +1,3 @@
+function currentTarget() {
+  return null;
+}

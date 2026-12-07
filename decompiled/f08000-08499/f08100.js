@@ -1,0 +1,3 @@
+function canUseNativeForeground() {
+  return true;
+}

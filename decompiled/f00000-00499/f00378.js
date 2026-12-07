@@ -1,0 +1,65 @@
+function f378(arg0, arg1, arg2, arg3, arg4, arg5, arg6) {
+  let tmp4;
+  let tmp6;
+  const obj = { enumerable: true, get() { /* body not rendered: F3990 */ } };
+  Object.defineProperty(exports, "default", obj);
+  const _module = require(dependencyMap[0]);
+  if (!_module) {
+    const obj1 = { default: null };
+    obj1.default = _module;
+    tmp4 = obj1;
+  } else {
+    tmp4 = _module;
+  }
+  closure_0 = tmp4;
+  const _module1 = require(dependencyMap[1]);
+  closure_129_0 = _module1;
+  closure_129_1 = undefined;
+  if (!_module1) {
+    const obj4 = {};
+    closure_129_1 = obj4;
+    if (_module1) {
+      const _Object = Object;
+      const keys = Object.keys(_module1);
+      const item = keys.forEach(function() { /* body not rendered: F8263 */ });
+    }
+    obj4.default = _module1;
+    tmp6 = obj4;
+  } else {
+    tmp6 = _module1;
+  }
+  const PureComponent = tmp6.PureComponent;
+  class StateSafePureComponent extends PureComponent {
+    constructor(arg0) {
+      tmp1 = new tmp(global, new.target, tmp);
+      tmp1._inAsyncStateUpdate = false;
+      result = tmp1._installSetStateHooks();
+      return tmp1;
+    }
+    setState(arg0, arg1) {
+      self = this;
+      closure_129_1 = this;
+      closure_129_0 = global;
+      if (typeof global === "function") {
+        tmp = closure_1_2;
+        setStateResult = super_.setState(function() { /* body not rendered: F8264 */ }, require);
+      } else {
+        tmp3 = closure_1_2;
+        setStateResult1 = super_.setState(global, require);
+      }
+      return;
+    }
+    _installSetStateHooks() {
+      closure_0 = this;
+      ({ props: closure_1, state: closure_2 } = this);
+      obj = { get() { /* body not rendered: F8265 */ }, set() { /* body not rendered: F8266 */ } };
+      definePropertyResult = Object.defineProperty(this, "props", obj);
+      obj1 = { get() { /* body not rendered: F8267 */ }, set() { /* body not rendered: F8268 */ } };
+      definePropertyResult1 = Object.defineProperty(this, "state", obj1);
+      return;
+    }
+  }
+  closure_3 = StateSafePureComponent;
+  closure_2 = StateSafePureComponent.prototype;
+  closure_1 = StateSafePureComponent;
+}

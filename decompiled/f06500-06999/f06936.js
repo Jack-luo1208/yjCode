@@ -1,0 +1,3 @@
+function canGoBack() {
+  return false;
+}

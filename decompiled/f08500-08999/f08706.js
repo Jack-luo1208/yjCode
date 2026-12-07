@@ -1,0 +1,3 @@
+function shouldActionChangeFocus() {
+  return false;
+}

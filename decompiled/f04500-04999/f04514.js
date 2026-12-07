@@ -1,0 +1,3 @@
+function touchableLongPressCancelsPress() {
+  return true;
+}

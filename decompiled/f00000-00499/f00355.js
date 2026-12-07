@@ -1,0 +1,3 @@
+function f355(arg0, arg1, arg2, arg3, arg4, arg5, arg6) {
+  arg5.isPublicInstance = function isPublicInstance() { /* body not rendered: F3778 */ };
+}

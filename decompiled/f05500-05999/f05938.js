@@ -1,0 +1,54 @@
+function FrameSizeProvider(arg0) {
+  const initialFrame = arg0.initialFrame;
+  closure_0 = undefined;
+  closure_1 = undefined;
+  closure_2 = undefined;
+  closure_3 = undefined;
+  closure_4 = undefined;
+  closure_5 = undefined;
+  closure_6 = undefined;
+  const render = arg0.render;
+  const size = { width: initialFrame.width, height: initialFrame.height };
+  const obj = closure_3();
+  closure_0 = obj.useRef(size);
+  const useRef = closure_3().useRef;
+  const tmp = closure_3();
+  const set = new Set();
+  closure_1 = useRef(set);
+  const defaultResult = closure_5.default(() => { /* body not rendered: F9095 */ });
+  closure_2 = defaultResult;
+  const defaultResult1 = closure_5.default(function() { /* body not rendered: F9096 */ });
+  closure_3 = defaultResult1;
+  const defaultResult2 = closure_5.default(() => { /* body not rendered: F9097 */ });
+  closure_4 = defaultResult2;
+  const items = [, , ];
+  items[0] = defaultResult1;
+  items[1] = defaultResult2;
+  items[2] = defaultResult;
+  const obj3 = closure_3();
+  const memo = obj3.useMemo(() => { /* body not rendered: F9098 */ }, items);
+  const defaultResult3 = closure_5.default(function() { /* body not rendered: F9099 */ });
+  closure_5 = defaultResult3;
+  const obj4 = closure_3();
+  const ref = obj4.useRef(null);
+  closure_6 = ref;
+  const items1 = [];
+  items1[0] = defaultResult3;
+  const obj5 = closure_3();
+  const effect = obj5.useEffect(function() { /* body not rendered: F9100 */ }, items1);
+  const obj1 = { value: memo, children: null };
+  const jsxs = closure_2().jsxs;
+  const Provider = closure_8.Provider;
+  let jsxResult = null;
+  if (closure_4().Platform.OS >= "web") {
+    const obj9 = { onChange: null };
+    obj9.onChange = defaultResult3;
+    jsxResult = closure_2().jsx(closure_11, obj9);
+  }
+  const items2 = [, ];
+  items2[0] = jsxResult;
+  const obj10 = { ref, onLayout() { /* body not rendered: F9101 */ } };
+  items2[1] = render(obj10);
+  obj1.children = items2;
+  return jsxs(Provider, obj1);
+}

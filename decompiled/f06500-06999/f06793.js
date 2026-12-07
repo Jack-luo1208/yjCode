@@ -1,0 +1,31 @@
+function RoutingQueueDrainer(arg0) {
+  const processIntent = arg0.processIntent;
+  closure_0 = processIntent;
+  closure_1 = undefined;
+  closure_2 = undefined;
+  closure_3 = undefined;
+  closure_4 = undefined;
+  closure_5 = undefined;
+  const obj = closure_2();
+  const useResult = obj.use(closure_3.PendingIntentsContext);
+  closure_1 = useResult;
+  const obj2 = closure_2();
+  const useResult1 = obj2.use(closure_3.RoutingQueueApiContext);
+  const dequeue = useResult1.dequeue;
+  closure_2 = dequeue;
+  const startTransition = useResult1.startTransition;
+  closure_3 = startTransition;
+  const transitionMode = useResult1.transitionMode;
+  closure_4 = transitionMode;
+  const obj3 = closure_2();
+  closure_5 = obj3.useRef(undefined);
+  const items = [, , , , ];
+  items[0] = dequeue;
+  items[1] = useResult;
+  items[2] = processIntent;
+  items[3] = startTransition;
+  items[4] = transitionMode;
+  const obj4 = closure_2();
+  const effect = obj4.useEffect(function() { /* body not rendered: F9544 */ }, items);
+  return null;
+}

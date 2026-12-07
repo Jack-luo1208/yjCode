@@ -1,0 +1,2 @@
+function warnIfScreenParam(arg0) {
+}

@@ -1,0 +1,3 @@
+function Fake() {
+  throw Error();
+}

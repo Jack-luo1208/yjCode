@@ -1,0 +1,2 @@
+function hasAnimation(arg0) {
+}

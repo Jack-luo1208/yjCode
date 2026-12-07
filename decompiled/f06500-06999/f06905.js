@@ -1,0 +1,3 @@
+function useHrefAttrs() {
+  return {};
+}

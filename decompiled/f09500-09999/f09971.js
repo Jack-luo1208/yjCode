@@ -1,0 +1,36 @@
+function f9971(arg0) {
+  closure_0 = arg0;
+  const obj = closure_1_11;
+  const obj1 = { onPress() { /* body not rendered: F10984 */ }, style: null, children: null };
+  const obj12 = { padding: closure_1_10.space.lg };
+  obj1.style = obj12;
+  const obj13 = { style: { flexDirection: "row", alignItems: "center", gap: closure_1_10.space.md }, children: null };
+  const obj14 = { style: null, children: null };
+  const size = { width: 40, height: 40, borderRadius: closure_1_10.radius.control, backgroundColor: closure_0.colors.surfaceAlt, alignItems: "center", justifyContent: "center" };
+  obj14.style = size;
+  const jsx = closure_1_11.jsx;
+  const Card = closure_1_5.Card;
+  const jsxs = obj.jsxs;
+  const View = closure_1_1.View;
+  const jsx2 = obj.jsx;
+  const View2 = closure_1_1.View;
+  const obj15 = { style: { color: closure_0.colors.brand, fontSize: closure_0.font.h2 }, children: arg0.glyph };
+  obj14.children = obj.jsx(closure_1_1.Text, obj15);
+  const items = [, , ];
+  items[0] = jsx2(View2, obj14);
+  const obj16 = { style: { flex: 1, gap: 3 }, children: null };
+  const jsxs2 = obj.jsxs;
+  const View3 = closure_1_1.View;
+  const items1 = [, ];
+  const obj17 = { style: { color: closure_0.colors.ink, fontSize: closure_0.font.body, fontWeight: "700" }, children: closure_1(arg0.titleKey) };
+  items1[0] = obj.jsx(closure_1_1.Text, obj17);
+  const obj18 = { style: { color: closure_0.colors.ink3, fontSize: closure_0.font.caption }, children: closure_1(arg0.hintKey) };
+  items1[1] = obj.jsx(closure_1_1.Text, obj18);
+  obj16.children = items1;
+  items[1] = jsxs2(View3, obj16);
+  const obj19 = { style: { color: closure_0.colors.ink3, fontSize: closure_0.font.h2 }, children: "\u203A" };
+  items[2] = obj.jsx(closure_1_1.Text, obj19);
+  obj13.children = items;
+  obj1.children = jsxs(View, obj13);
+  return jsx(Card, obj1, arg0.route);
+}

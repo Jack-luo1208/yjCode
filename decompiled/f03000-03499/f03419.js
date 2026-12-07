@@ -1,0 +1,2 @@
+function isPressInSignal(arg0) {
+}

@@ -1,0 +1,10 @@
+function f746(arg0, arg1, arg2, arg3, arg4, arg5, arg6) {
+  closure_0 = arg1;
+  closure_1 = arg6;
+  closure_2 = function _reactnative() { /* body not rendered: F5594 */ };
+  const obj = { enumerable: true, get() { /* body not rendered: F5595 */ } };
+  Object.defineProperty(arg5, "fonts", obj);
+  const Platform = closure_2().Platform;
+  const obj1 = { web: { regular: { fontFamily: "system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"", fontWeight: "400" }, medium: { fontFamily: "system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"", fontWeight: "500" }, bold: { fontFamily: "system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"", fontWeight: "600" }, heavy: { fontFamily: "system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"", fontWeight: "700" } }, ios: { regular: { fontFamily: "System", fontWeight: "400" }, medium: { fontFamily: "System", fontWeight: "500" }, bold: { fontFamily: "System", fontWeight: "600" }, heavy: { fontFamily: "System", fontWeight: "700" } }, default: { regular: { fontFamily: "sans-serif", fontWeight: "normal" }, medium: { fontFamily: "sans-serif-medium", fontWeight: "normal" }, bold: { fontFamily: "sans-serif", fontWeight: "600" }, heavy: { fontFamily: "sans-serif", fontWeight: "700" } } };
+  closure_3 = Platform.select(obj1);
+}

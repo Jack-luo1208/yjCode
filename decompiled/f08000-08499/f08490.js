@@ -1,0 +1,3 @@
+function getInteractionHandle() {
+  return null;
+}

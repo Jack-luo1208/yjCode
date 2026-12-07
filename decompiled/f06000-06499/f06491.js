@@ -1,0 +1,2 @@
+function getZoomTransitionIdFromAction(arg0) {
+}

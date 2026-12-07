@@ -1,0 +1,2 @@
+function getMarkTimeForMeasure(arg0) {
+}

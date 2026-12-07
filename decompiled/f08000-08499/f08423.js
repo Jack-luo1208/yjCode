@@ -1,0 +1,3 @@
+function f8423() {
+  return { cancelable: closure_1_2, disabled: closure_1_6, hitSlop: closure_1_7, pressRectOffset: closure_1_17, android_disableSound: closure_1_0, delayHoverIn: closure_1_3, delayHoverOut: closure_1_4, delayLongPress: closure_1_5, delayPressIn: closure_1_18, onBlur: closure_1_8, onFocus: closure_1_9, onHoverIn: closure_1_10, onHoverOut: closure_1_11, onLongPress: closure_1_12, onPress: closure_1_13, onPressIn() { /* body not rendered: F10415 */ }, onPressMove() { /* body not rendered: F10416 */ }, onPressOut() { /* body not rendered: F10417 */ }, blockNativeResponder: closure_1_1 };
+}

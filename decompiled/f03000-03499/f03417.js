@@ -1,0 +1,2 @@
+function isActiveSignal(arg0) {
+}

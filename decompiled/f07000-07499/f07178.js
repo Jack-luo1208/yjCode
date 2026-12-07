@@ -1,0 +1,2 @@
+function isNoOpOptionValue(arg0) {
+}

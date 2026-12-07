@@ -1,0 +1,35 @@
+function ExperimentalStackNavigatorContent(arg0) {
+  let emitter;
+  let isPreloaded;
+  let isRemovalPrevented;
+  let pop;
+  let removeRoutes;
+  const state = arg0.state;
+  closure_0 = state;
+  const descriptors = arg0.descriptors;
+  closure_1 = descriptors;
+  const subscribePopToTopOnParentTabPress = arg0.subscribePopToTopOnParentTabPress;
+  closure_2 = subscribePopToTopOnParentTabPress;
+  closure_3 = undefined;
+  ({ emitter, isPreloaded, isRemovalPrevented, pop, removeRoutes } = arg0);
+  const compositionRegistry = closure_5.useCompositionRegistry();
+  const registry = compositionRegistry.registry;
+  closure_3 = registry;
+  const contextValue = compositionRegistry.contextValue;
+  const items = [, , ];
+  items[0] = descriptors;
+  items[1] = registry;
+  items[2] = state;
+  const memo = closure_3().useMemo(() => { /* body not rendered: F9775 */ }, items);
+  const clearGuardedRoutes = closure_6.useClearGuardedRoutes(removeRoutes);
+  const items1 = [];
+  items1[0] = subscribePopToTopOnParentTabPress;
+  const obj = closure_3();
+  const effect = obj.useEffect(() => { /* body not rendered: F9776 */ }, items1);
+  const obj1 = { value: contextValue, children: null };
+  const jsx = closure_2().jsx;
+  const CompositionContext = closure_5.CompositionContext;
+  const obj4 = { state, emit: emitter.emit, isPreloaded, isRemovalPrevented, pop, descriptors: memo };
+  obj1.children = closure_2().jsx(closure_7.ExperimentalStackView, obj4);
+  return jsx(CompositionContext, obj1);
+}
