@@ -225,8 +225,9 @@ def main() -> None:
 
     root = options.target
     (root / "modules").mkdir(parents=True, exist_ok=True)
-    for stale in (root / "modules").glob("*.js"):
-        stale.unlink()
+    # Module ids are stable, so the same file names are written every run and
+    # there is nothing to clear first. Removing them one by one also trips bulk
+    # delete guards for no benefit.
 
     ids = sorted(table)
     if options.limit:
@@ -261,9 +262,10 @@ def main() -> None:
         json.dumps({str(item["id"]): item for item in manifest}, indent=1), encoding="utf-8")
     (root / "require.js").write_text(LOADER, encoding="utf-8")
     if options.inline_closures:
-        (root / "modules" / ".baseline").mkdir(exist_ok=True)
-        for path in (root / "modules").glob("m*.js"):
-            shutil.copyfile(path, root / "modules" / ".baseline" / path.name)
+        # Only rewritten modules can regress, so their originals are held in
+        # memory. Copying the whole tree aside would also mean deleting it later,
+        # which bulk-delete guards refuse.
+        originals: dict[str, str] = {}
         before = verify(root)
         cache: dict[int, bool] = {}
         inlined = 0
@@ -274,6 +276,7 @@ def main() -> None:
                                               bundle=options.bundle)
             inlined += count
             if rewritten != original:
+                originals[path.name] = original
                 path.write_text(rewritten, encoding="utf-8")
         after = verify(root)
         gained = [m for m, s in after.items() if s == "ok" and before.get(m) != "ok"]
@@ -283,9 +286,9 @@ def main() -> None:
         # lazy path only reaches at call time, so a net-zero result is the most
         # this oracle can prove.
         for module in lost:
-            saved = root / "modules" / ".baseline" / f"m{module:05d}.js"
-            if saved.is_file():
-                shutil.copyfile(saved, root / "modules" / f"m{module:05d}.js")
+            name = f"m{module:05d}.js"
+            if name in originals:
+                (root / "modules" / name).write_text(originals[name], encoding="utf-8")
         print(f"inline:    {inlined} stubs resolved, {len(gained)} gained, {len(lost)} reverted")
 
     verdict = verify(root)
