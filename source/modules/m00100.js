@@ -1,7 +1,11 @@
 module.exports = function f102(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let obj3;
   let tmp5;
-  const obj = { enumerable: true, get() { /* body not rendered: F1863 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_10;
+
+} };
   Object.defineProperty(exports, "default", obj);
   closure_0 = require(101);
   const _module = require(9);
@@ -36,17 +40,122 @@ module.exports = function f102(global, require, importDefault, importAll, module
   const obj13 = {};
   const obj10 = { measure() { /* body not rendered: F1864 */ }, measureInWindow() { /* body not rendered: F1865 */ }, measureLayout() { /* body not rendered: F1866 */ }, measureLayoutRelativeToParent() { /* body not rendered: F1867 */ }, dispatchViewManagerCommand() { /* body not rendered: F1868 */ } };
   const obj11 = { createView() { /* body not rendered: F1869 */ }, updateView() { /* body not rendered: F1870 */ }, setChildren() { /* body not rendered: F1871 */ }, manageChildren() { /* body not rendered: F1872 */ }, setJSResponder() { /* body not rendered: F1873 */ }, clearJSResponder() { /* body not rendered: F1874 */ } };
-  const obj12 = { getConstantsForViewManager() { /* body not rendered: F1875 */ }, getDefaultEventTypes() { /* body not rendered: F1876 */ }, setLayoutAnimationEnabledExperimental() { /* body not rendered: F1877 */ }, sendAccessibilityEvent() { /* body not rendered: F1878 */ } };
+  const obj12 = { getConstantsForViewManager() {
+  var arg0;
+
+  if (closure_6) {
+    return tmp(arg0);
+  } else {
+    const _console = console;
+    const _HermesInternal = HermesInternal;
+    console.error("" + "[ReactNative Architecture][JS] '" + "getConstantsForViewManager" + "' is not available in the new React Native architecture.");
+    return {};
+  }
+
+}, getDefaultEventTypes() { /* body not rendered: F1876 */ }, setLayoutAnimationEnabledExperimental() { /* body not rendered: F1877 */ }, sendAccessibilityEvent() {
+  var arg0, arg1;
+
+  let str = "focus";
+  if (arg1 < 8) {
+    str = "windowStateChange";
+    if (arg1 < 32) {
+      str = "click";
+      if (arg1 < 1) {
+        str = "viewHoverEnter";
+        if (arg1 < 128) {
+          const _console = console;
+          const _HermesInternal = HermesInternal;
+          console.error("sendAccessibilityEvent() dropping event: Called with unsupported eventType: " + arg1);
+        }
+      }
+    }
+  }
+  const defaultResult = closure_3.default(closure_2.getFabricUIManager());
+  const result = defaultResult.findShadowNodeByTag_DEPRECATED(arg0);
+  if (result) {
+    const result1 = defaultResult.sendAccessibilityEvent(result, str);
+  } else {
+    const _console2 = console;
+    const _HermesInternal2 = HermesInternal;
+    console.error("sendAccessibilityEvent() dropping event: Cannot find view with tag #" + arg0);
+  }
+
+} };
   HermesBuiltin.arraySpread(obj13, obj10);
   HermesBuiltin.arraySpread(obj13, {});
   HermesBuiltin.arraySpread(obj13, obj12);
   HermesBuiltin.arraySpread(obj13, obj11);
   obj13.getViewManagerConfig = function getViewManagerConfig() { /* body not rendered: F1879 */ };
-  obj13.hasViewManagerConfig = function hasViewManagerConfig() { /* body not rendered: F1880 */ };
+  obj13.hasViewManagerConfig = function hasViewManagerConfig() {
+  var arg0;
+
+  return closure_0.unstable_hasComponent(arg0);
+
+};
   obj13.getConstants = function getConstants() { /* body not rendered: F1881 */ };
-  obj13.findSubviewIn = function findSubviewIn() { /* body not rendered: F1882 */ };
-  obj13.viewIsDescendantOf = function viewIsDescendantOf() { /* body not rendered: F1883 */ };
-  obj13.configureNextLayoutAnimation = function configureNextLayoutAnimation() { /* body not rendered: F1884 */ };
+  obj13.findSubviewIn = function findSubviewIn() {
+  var arg0, arg1, arg2;
+
+  closure_129_0 = arg2;
+  const defaultResult = closure_3.default(closure_2.getFabricUIManager());
+  closure_129_1 = defaultResult;
+  const result = defaultResult.findShadowNodeByTag_DEPRECATED(arg0);
+  if (result) {
+    defaultResult.findNodeAtPoint(result, arg1[0], arg1[1], function() {
+  var arg0;
+
+  if (arg0 > null) {
+    const _console2 = console;
+    console.error("findSubviewIn(): Cannot find node at point");
+  } else {
+    const node = arg0.stateNode.node;
+    if (node) {
+      closure_0 = arg0.stateNode.canonical.nativeTag;
+      closure_1.measure(node, function() { /* body not rendered: F10200 */ });
+    } else {
+      const _console = console;
+      console.error("findSubviewIn(): Cannot find node at point");
+    }
+  }
+
+});
+  } else {
+    const _console = console;
+    const _HermesInternal = HermesInternal;
+    console.error("findSubviewIn() noop: Cannot find view with reactTag " + arg0);
+  }
+
+};
+  obj13.viewIsDescendantOf = function viewIsDescendantOf() {
+  var arg0, arg1, arg2;
+
+  const defaultResult = closure_3.default(closure_2.getFabricUIManager());
+  const result = defaultResult.findShadowNodeByTag_DEPRECATED(arg0);
+  if (result) {
+    const result1 = defaultResult.findShadowNodeByTag_DEPRECATED(arg1);
+    if (result1) {
+      const items = [];
+      items[0] = (defaultResult.compareDocumentPosition(result1, result) & 16) !== 0;
+      arg2(items);
+    } else {
+      const _console2 = console;
+      const _HermesInternal2 = HermesInternal;
+      console.error("viewIsDescendantOf() noop: Cannot find view with ancestorReactTag " + arg1);
+    }
+  } else {
+    const _console = console;
+    const _HermesInternal = HermesInternal;
+    console.error("viewIsDescendantOf() noop: Cannot find view with reactTag " + arg0);
+  }
+
+};
+  obj13.configureNextLayoutAnimation = function configureNextLayoutAnimation() {
+  var arg0, arg1, arg2;
+
+  const defaultResult = closure_3.default(closure_2.getFabricUIManager());
+  const result = defaultResult.configureNextLayoutAnimation(arg0, arg1, arg2);
+
+};
   closure_9 = obj13;
   if (RN$LegacyInterop_UIManager_getConstants) {
     const _Object = Object;
@@ -58,7 +167,14 @@ module.exports = function f102(global, require, importDefault, importAll, module
     const item = keys1.forEach(function() { /* body not rendered: F1885 */ });
     if (obj13.getConstants().ViewManagerNames) {
       const ViewManagerNames = obj13.getConstants().ViewManagerNames;
-      const item1 = ViewManagerNames.forEach(function() { /* body not rendered: F1886 */ });
+      const item1 = ViewManagerNames.forEach(function() {
+  var arg0;
+
+  closure_0 = arg0;
+  const obj = { get() { /* body not rendered: F7763 */ } };
+  closure_1.default(closure_9, arg0, obj);
+
+});
     }
   }
   closure_10 = obj13;

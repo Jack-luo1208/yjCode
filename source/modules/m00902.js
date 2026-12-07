@@ -1,12 +1,43 @@
 module.exports = function f904(global, require, importDefault, importAll, module, exports, dependencyMap) {
   closure_0 = require;
   closure_1 = dependencyMap;
-  closure_2 = function _react() { /* body not rendered: F6260 */ };
-  closure_4 = function createLoaderContextValue() { /* body not rendered: F6261 */ };
+  closure_2 = function _react() {
+
+  const tmp = closure_0(closure_1[0]);
+  closure_129_0 = tmp;
+  closure_2 = function _react() {
+
+  return closure_0;
+
+};
+  return tmp;
+
+};
+  closure_4 = function createLoaderContextValue() {
+  var arg0;
+
+  const obj = { client: arg0, store: null };
+  const loaderSuspenseStore = new closure_3.LoaderSuspenseStore();
+  obj.store = loaderSuspenseStore;
+  return obj;
+
+};
   const obj = {};
-  Object.defineProperty(obj, "LoaderContext", { get: function LoaderContext() { /* body not rendered: F6262 */ }, set: undefined });
-  Object.defineProperty(obj, "createLoaderContextValue", { get: function createLoaderContextValue() { /* body not rendered: F6263 */ }, set: undefined });
-  Object.defineProperty(obj, "defaultLoaderContextValue", { get: function defaultLoaderContextValue() { /* body not rendered: F6264 */ }, set: undefined });
+  Object.defineProperty(obj, "LoaderContext", { get: function LoaderContext() {
+
+  return closure_6;
+
+}, set: undefined });
+  Object.defineProperty(obj, "createLoaderContextValue", { get: function createLoaderContextValue() {
+
+  return closure_4;
+
+}, set: undefined });
+  Object.defineProperty(obj, "defaultLoaderContextValue", { get: function defaultLoaderContextValue() {
+
+  return closure_5;
+
+}, set: undefined });
   for (const key10021 in obj) {
     let tmp7 = key10021;
     let _Object = Object;

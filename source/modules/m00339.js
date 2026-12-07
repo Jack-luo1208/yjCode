@@ -1,7 +1,11 @@
 module.exports = function f341(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
   closure_0 = global;
-  const obj = { enumerable: true, get() { /* body not rendered: F3668 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "default", obj);
   closure_1 = require(340);
   const _module = require(341);
@@ -38,7 +42,11 @@ module.exports = function f341(global, require, importDefault, importAll, module
       if (!this.__startAnimationIfNative(module)) {
         tmp2 = globalThis;
         _requestAnimationFrame = requestAnimationFrame;
-        this._animationFrame = requestAnimationFrame(function() { /* body not rendered: F8179 */ });
+        this._animationFrame = requestAnimationFrame(function() {
+
+  return closure_0.onUpdate();
+
+});
       }
       return;
     }

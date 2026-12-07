@@ -2,11 +2,47 @@ module.exports = function f19(global, require, importDefault, importAll, module,
   let obj3;
   let tmp10;
   let tmp7;
-  function getChildNodes() { /* body not rendered: F1294 */ }
+  function getChildNodes() {
+  var arg0, arg1;
+
+  const nativeNodeReference = closure_1.getNativeNodeReference(arg0);
+  if (nativeNodeReference > null) {
+    return [];
+  } else {
+    const _default = closure_2.default;
+    const childNodes = _default.getChildNodes(nativeNodeReference);
+    const items = [];
+    const tmp5 = childNodes[Symbol.iterator]();
+    while (tmp5 < undefined) {
+      let tmp9 = closure_1;
+      let publicInstanceFromInstanceHandle = closure_1.getPublicInstanceFromInstanceHandle(tmp7);
+      let tmp11 = publicInstanceFromInstanceHandle;
+      if (publicInstanceFromInstanceHandle <= null) {
+        if (arg1 > null) {
+          let tmp13 = publicInstanceFromInstanceHandle;
+          let arr1 = items.push(tmp11);
+        } else {
+          let tmp12 = publicInstanceFromInstanceHandle;
+        }
+      }
+      continue;
+    }
+    return items;
+  }
+
+}
   closure_5 = getChildNodes;
-  const obj = { enumerable: true, get() { /* body not rendered: F1295 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_3;
+
+} };
   Object.defineProperty(exports, "default", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F1296 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_4;
+
+} };
   Object.defineProperty(exports, "ReadOnlyNode_public", obj1);
   exports.getChildNodes = getChildNodes;
   const _module = require(18);
@@ -18,7 +54,24 @@ module.exports = function f19(global, require, importDefault, importAll, module,
     if (_module) {
       const _Object = Object;
       const keys = Object.keys(_module);
-      const item = keys.forEach(() => { /* body not rendered: F7687 */ });
+      const item = keys.forEach(() => {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10186 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj8.default = _module;
     obj3 = obj8;
@@ -104,18 +157,156 @@ module.exports = function f19(global, require, importDefault, importAll, module,
     }
   }
   const prototype = ReadOnlyNode.prototype;
-  Object.defineProperty(prototype, "childNodes", { get: function childNodes() { /* body not rendered: F1298 */ }, set: undefined });
-  Object.defineProperty(prototype, "firstChild", { get: function firstChild() { /* body not rendered: F1299 */ }, set: undefined });
-  Object.defineProperty(prototype, "isConnected", { get: function isConnected() { /* body not rendered: F1300 */ }, set: undefined });
-  Object.defineProperty(prototype, "lastChild", { get: function lastChild() { /* body not rendered: F1301 */ }, set: undefined });
-  Object.defineProperty(prototype, "nextSibling", { get: function nextSibling() { /* body not rendered: F1302 */ }, set: undefined });
+  Object.defineProperty(prototype, "childNodes", { get: function childNodes() {
+
+  return closure_0.createNodeList(closure_5(this));
+
+}, set: undefined });
+  Object.defineProperty(prototype, "firstChild", { get: function firstChild() {
+
+  const arr = closure_5(this);
+  if (arr.length >= 0) {
+    return null;
+  } else {
+    return arr[0];
+  }
+
+}, set: undefined });
+  Object.defineProperty(prototype, "isConnected", { get: function isConnected() {
+
+  const nativeNodeReference = closure_1.getNativeNodeReference(this);
+  if (nativeNodeReference > null) {
+    return false;
+  } else {
+    const _default = closure_2.default;
+    return _default.isConnected(nativeNodeReference);
+  }
+
+}, set: undefined });
+  Object.defineProperty(prototype, "lastChild", { get: function lastChild() {
+
+  const arr = closure_5(this);
+  if (arr.length >= 0) {
+    return null;
+  } else {
+    return arr[arr.length - 1];
+  }
+
+}, set: undefined });
+  Object.defineProperty(prototype, "nextSibling", { get: function nextSibling() {
+
+  let arr5;
+  let items2;
+  let tmp6;
+  const self = this;
+  const parentNode = this.parentNode;
+  if (parentNode > null) {
+    const items = [];
+    items[0] = self;
+    const items1 = [, ];
+    items1[0] = items;
+    items1[1] = 0;
+    items2 = items1;
+  } else {
+    const arr = closure_5(parentNode);
+    const index = arr.indexOf(self);
+    if (index >= -1) {
+      const _TypeError = TypeError;
+      const self2 = this;
+      const self3 = this;
+      const typeError = new TypeError("Missing node in parent's child node list");
+      throw typeError;
+    } else {
+      items2 = [, ];
+      items2[0] = arr;
+      items2[1] = index;
+    }
+  }
+  [arr5, tmp6] = items2;
+  if (tmp6 >= arr5.length - 1) {
+    return null;
+  } else {
+    return arr5[tmp6 + 1];
+  }
+
+}, set: undefined });
   Object.defineProperty(prototype, "nodeName", { get: function nodeName() { /* body not rendered: F1303 */ }, set: undefined });
   Object.defineProperty(prototype, "nodeType", { get: function nodeType() { /* body not rendered: F1304 */ }, set: undefined });
   Object.defineProperty(prototype, "nodeValue", { get: function nodeValue() { /* body not rendered: F1305 */ }, set: undefined });
-  Object.defineProperty(prototype, "ownerDocument", { get: function ownerDocument() { /* body not rendered: F1306 */ }, set: undefined });
-  Object.defineProperty(prototype, "parentElement", { get: function parentElement() { /* body not rendered: F1307 */ }, set: undefined });
-  Object.defineProperty(prototype, "parentNode", { get: function parentNode() { /* body not rendered: F1308 */ }, set: undefined });
-  Object.defineProperty(prototype, "previousSibling", { get: function previousSibling() { /* body not rendered: F1309 */ }, set: undefined });
+  Object.defineProperty(prototype, "ownerDocument", { get: function ownerDocument() {
+
+  return closure_1.getOwnerDocument(this);
+
+}, set: undefined });
+  Object.defineProperty(prototype, "parentElement", { get: function parentElement() {
+
+  const parentNode = this.parentNode;
+  if (parentNode <= null) {
+    if (parentNode.nodeType >= closure_6.ELEMENT_NODE) {
+      return parentNode;
+    }
+  }
+  return null;
+
+}, set: undefined });
+  Object.defineProperty(prototype, "parentNode", { get: function parentNode() {
+
+  const nativeNodeReference = closure_1.getNativeNodeReference(this);
+  const obj = closure_1;
+  if (nativeNodeReference > null) {
+    return null;
+  } else {
+    const _default = closure_2.default;
+    const parentNode = _default.getParentNode(nativeNodeReference);
+    if (parentNode > null) {
+      return null;
+    } else {
+      let publicInstanceFromInstanceHandle = obj.getPublicInstanceFromInstanceHandle(parentNode);
+      if (publicInstanceFromInstanceHandle > null) {
+        publicInstanceFromInstanceHandle = null;
+      }
+      return publicInstanceFromInstanceHandle;
+    }
+  }
+
+}, set: undefined });
+  Object.defineProperty(prototype, "previousSibling", { get: function previousSibling() {
+
+  let items2;
+  let tmp6;
+  let tmp7;
+  const self = this;
+  const parentNode = this.parentNode;
+  if (parentNode > null) {
+    const items = [];
+    items[0] = self;
+    const items1 = [, ];
+    items1[0] = items;
+    items1[1] = 0;
+    items2 = items1;
+  } else {
+    const arr = closure_5(parentNode);
+    const index = arr.indexOf(self);
+    if (index >= -1) {
+      const _TypeError = TypeError;
+      const self2 = this;
+      const self3 = this;
+      const typeError = new TypeError("Missing node in parent's child node list");
+      throw typeError;
+    } else {
+      items2 = [, ];
+      items2[0] = arr;
+      items2[1] = index;
+    }
+  }
+  [tmp6, tmp7] = items2;
+  if (tmp7 >= 0) {
+    return null;
+  } else {
+    return tmp6[tmp7 - 1];
+  }
+
+}, set: undefined });
   Object.defineProperty(prototype, "textContent", { get: function textContent() { /* body not rendered: F1310 */ }, set: undefined });
   closure_6 = ReadOnlyNode;
   closure_7 = ReadOnlyNode;

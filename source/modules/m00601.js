@@ -1,72 +1,361 @@
 module.exports = function f603(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let value;
-  closure_37 = function _getRequireWildcardCache() { /* body not rendered: F4734 */ };
+  closure_37 = function _getRequireWildcardCache() {
+  var arg0;
+
+  if (typeof WeakMap !== "function") {
+    return null;
+  } else {
+    const _WeakMap = WeakMap;
+    const self = this;
+    const self2 = this;
+    const weakMap = new WeakMap();
+    let tmp3 = weakMap;
+    closure_129_0 = weakMap;
+    const _WeakMap2 = WeakMap;
+    const self3 = this;
+    const self4 = this;
+    const weakMap1 = new WeakMap();
+    closure_129_1 = weakMap1;
+    closure_37 = function _getRequireWildcardCache() {
+  var arg0;
+
+  return arg0 ? closure_1 : closure_0;
+
+};
+    if (arg0) {
+      tmp3 = weakMap1;
+    }
+    return tmp3;
+  }
+
+};
   const obj = {};
-  Object.defineProperty(obj, "Badge", { get: function Badge() { /* body not rendered: F4735 */ }, set: undefined });
-  Object.defineProperty(obj, "DarkTheme", { get: function DarkTheme() { /* body not rendered: F4736 */ }, set: undefined });
-  Object.defineProperty(obj, "DefaultTheme", { get: function DefaultTheme() { /* body not rendered: F4737 */ }, set: undefined });
-  Object.defineProperty(obj, "ErrorBoundary", { get: function ErrorBoundary() { /* body not rendered: F4738 */ }, set: undefined });
-  Object.defineProperty(obj, "ExperimentalStack", { get: function ExperimentalStack() { /* body not rendered: F4739 */ }, set: undefined });
-  Object.defineProperty(obj, "ExpoRoot", { get: function ExpoRoot() { /* body not rendered: F4740 */ }, set: undefined });
-  Object.defineProperty(obj, "Icon", { get: function Icon() { /* body not rendered: F4741 */ }, set: undefined });
-  Object.defineProperty(obj, "IsWithinNativeNavigator", { get: function IsWithinNativeNavigator() { /* body not rendered: F4742 */ }, set: undefined });
-  Object.defineProperty(obj, "Label", { get: function Label() { /* body not rendered: F4743 */ }, set: undefined });
-  Object.defineProperty(obj, "LocaleProvider", { get: function LocaleProvider() { /* body not rendered: F4744 */ }, set: undefined });
-  Object.defineProperty(obj, "NativeStackView", { get: function NativeStackView() { /* body not rendered: F4745 */ }, set: undefined });
-  Object.defineProperty(obj, "NavigationAwareActivity", { get: function NavigationAwareActivity() { /* body not rendered: F4746 */ }, set: undefined });
-  Object.defineProperty(obj, "Navigator", { get: function Navigator() { /* body not rendered: F4747 */ }, set: undefined });
-  Object.defineProperty(obj, "RouterActionHandling", { get: function RouterActionHandling() { /* body not rendered: F4748 */ }, set: undefined });
-  Object.defineProperty(obj, "Sitemap", { get: function Sitemap() { /* body not rendered: F4749 */ }, set: undefined });
-  Object.defineProperty(obj, "Slot", { get: function Slot() { /* body not rendered: F4750 */ }, set: undefined });
-  Object.defineProperty(obj, "SplashScreen", { get: function SplashScreen() { /* body not rendered: F4751 */ }, set: undefined });
-  Object.defineProperty(obj, "StackRouter", { get: function StackRouter() { /* body not rendered: F4752 */ }, set: undefined });
-  Object.defineProperty(obj, "SuspenseFallback", { get: function SuspenseFallback() { /* body not rendered: F4753 */ }, set: undefined });
-  Object.defineProperty(obj, "TabRouter", { get: function TabRouter() { /* body not rendered: F4754 */ }, set: undefined });
-  Object.defineProperty(obj, "Tabs", { get: function Tabs() { /* body not rendered: F4755 */ }, set: undefined });
-  Object.defineProperty(obj, "ThemeProvider", { get: function ThemeProvider() { /* body not rendered: F4756 */ }, set: undefined });
-  Object.defineProperty(obj, "Unmatched", { get: function Unmatched() { /* body not rendered: F4757 */ }, set: undefined });
-  Object.defineProperty(obj, "VectorIcon", { get: function VectorIcon() { /* body not rendered: F4758 */ }, set: undefined });
-  Object.defineProperty(obj, "attachRouteState", { get: function attachRouteState() { /* body not rendered: F4759 */ }, set: undefined });
-  Object.defineProperty(obj, "createBaseStackProps", { get: function createBaseStackProps() { /* body not rendered: F4760 */ }, set: undefined });
-  Object.defineProperty(obj, "createBaseTabProps", { get: function createBaseTabProps() { /* body not rendered: F4761 */ }, set: undefined });
-  Object.defineProperty(obj, "createNativeStackProps", { get: function createNativeStackProps() { /* body not rendered: F4762 */ }, set: undefined });
-  Object.defineProperty(obj, "createStandardRouterNavigator", { get: function createStandardRouterNavigator() { /* body not rendered: F4763 */ }, set: undefined });
-  Object.defineProperty(obj, "enableLegacyHeaderAppearance", { get: function enableLegacyHeaderAppearance() { /* body not rendered: F4764 */ }, set: undefined });
-  Object.defineProperty(obj, "extendRouter", { get: function extendRouter() { /* body not rendered: F4765 */ }, set: undefined });
-  Object.defineProperty(obj, "extendRouterActions", { get: function extendRouterActions() { /* body not rendered: F4766 */ }, set: undefined });
-  Object.defineProperty(obj, "integrateWithRouter", { get: function integrateWithRouter() { /* body not rendered: F4767 */ }, set: undefined });
-  Object.defineProperty(obj, "isActionHandled", { get: function isActionHandled() { /* body not rendered: F4768 */ }, set: undefined });
-  Object.defineProperty(obj, "router", { get: function router() { /* body not rendered: F4769 */ }, set: undefined });
-  Object.defineProperty(obj, "unstable_PerformanceObserver", { get: function unstable_PerformanceObserver() { /* body not rendered: F4770 */ }, set: undefined });
-  Object.defineProperty(obj, "unstable_createStandardRouterNavigator", { get: function unstable_createStandardRouterNavigator() { /* body not rendered: F4771 */ }, set: undefined });
-  Object.defineProperty(obj, "unstable_enablePerformanceIntegration", { get: function unstable_enablePerformanceIntegration() { /* body not rendered: F4772 */ }, set: undefined });
-  Object.defineProperty(obj, "unstable_integrateWithRouter", { get: function unstable_integrateWithRouter() { /* body not rendered: F4773 */ }, set: undefined });
-  Object.defineProperty(obj, "unstable_performance", { get: function unstable_performance() { /* body not rendered: F4774 */ }, set: undefined });
-  Object.defineProperty(obj, "unstable_useIsNavigating", { get: function unstable_useIsNavigating() { /* body not rendered: F4775 */ }, set: undefined });
-  Object.defineProperty(obj, "unstable_useReconcileTabHistory", { get: function unstable_useReconcileTabHistory() { /* body not rendered: F4776 */ }, set: undefined });
-  Object.defineProperty(obj, "useCanDismiss", { get: function useCanDismiss() { /* body not rendered: F4777 */ }, set: undefined });
-  Object.defineProperty(obj, "useCanGoBack", { get: function useCanGoBack() { /* body not rendered: F4778 */ }, set: undefined });
-  Object.defineProperty(obj, "useCurrentRouteInfo", { get: function useCurrentRouteInfo() { /* body not rendered: F4779 */ }, set: undefined });
-  Object.defineProperty(obj, "useFocusEffect", { get: function useFocusEffect() { /* body not rendered: F4780 */ }, set: undefined });
-  Object.defineProperty(obj, "useGlobalSearchParams", { get: function useGlobalSearchParams() { /* body not rendered: F4781 */ }, set: undefined });
-  Object.defineProperty(obj, "useIsFocused", { get: function useIsFocused() { /* body not rendered: F4782 */ }, set: undefined });
-  Object.defineProperty(obj, "useLoaderData", { get: function useLoaderData() { /* body not rendered: F4783 */ }, set: undefined });
-  Object.defineProperty(obj, "useLocalSearchParams", { get: function useLocalSearchParams() { /* body not rendered: F4784 */ }, set: undefined });
-  Object.defineProperty(obj, "useNavigation", { get: function useNavigation() { /* body not rendered: F4785 */ }, set: undefined });
-  Object.defineProperty(obj, "useNavigationContainerRef", { get: function useNavigationContainerRef() { /* body not rendered: F4786 */ }, set: undefined });
-  Object.defineProperty(obj, "usePathname", { get: function usePathname() { /* body not rendered: F4787 */ }, set: undefined });
-  Object.defineProperty(obj, "usePreventRemove", { get: function usePreventRemove() { /* body not rendered: F4788 */ }, set: undefined });
-  Object.defineProperty(obj, "useRootNavigation", { get: function useRootNavigation() { /* body not rendered: F4789 */ }, set: undefined });
-  Object.defineProperty(obj, "useRootNavigationState", { get: function useRootNavigationState() { /* body not rendered: F4790 */ }, set: undefined });
-  Object.defineProperty(obj, "useRoute", { get: function useRoute() { /* body not rendered: F4791 */ }, set: undefined });
-  Object.defineProperty(obj, "useRoutePath", { get: function useRoutePath() { /* body not rendered: F4792 */ }, set: undefined });
-  Object.defineProperty(obj, "useRouter", { get: function useRouter() { /* body not rendered: F4793 */ }, set: undefined });
-  Object.defineProperty(obj, "useScrollToTop", { get: function useScrollToTop() { /* body not rendered: F4794 */ }, set: undefined });
-  Object.defineProperty(obj, "useSegments", { get: function useSegments() { /* body not rendered: F4795 */ }, set: undefined });
-  Object.defineProperty(obj, "useSitemap", { get: function useSitemap() { /* body not rendered: F4796 */ }, set: undefined });
-  Object.defineProperty(obj, "useTheme", { get: function useTheme() { /* body not rendered: F4797 */ }, set: undefined });
-  Object.defineProperty(obj, "useUnstableGlobalHref", { get: function useUnstableGlobalHref() { /* body not rendered: F4798 */ }, set: undefined });
-  Object.defineProperty(obj, "withLayoutContext", { get: function withLayoutContext() { /* body not rendered: F4799 */ }, set: undefined });
+  Object.defineProperty(obj, "Badge", { get: function Badge() {
+
+  return closure_25.Badge;
+
+}, set: undefined });
+  Object.defineProperty(obj, "DarkTheme", { get: function DarkTheme() {
+
+  return closure_16.DarkTheme;
+
+}, set: undefined });
+  Object.defineProperty(obj, "DefaultTheme", { get: function DefaultTheme() {
+
+  return closure_17.DefaultTheme;
+
+}, set: undefined });
+  Object.defineProperty(obj, "ErrorBoundary", { get: function ErrorBoundary() {
+
+  return closure_9.ErrorBoundary;
+
+}, set: undefined });
+  Object.defineProperty(obj, "ExperimentalStack", { get: function ExperimentalStack() {
+
+  return closure_36.ExperimentalStack;
+
+}, set: undefined });
+  Object.defineProperty(obj, "ExpoRoot", { get: function ExpoRoot() {
+
+  return closure_5.ExpoRoot;
+
+}, set: undefined });
+  Object.defineProperty(obj, "Icon", { get: function Icon() {
+
+  return closure_25.Icon;
+
+}, set: undefined });
+  Object.defineProperty(obj, "IsWithinNativeNavigator", { get: function IsWithinNativeNavigator() {
+
+  return closure_26.IsWithinNativeNavigator;
+
+}, set: undefined });
+  Object.defineProperty(obj, "Label", { get: function Label() {
+
+  return closure_25.Label;
+
+}, set: undefined });
+  Object.defineProperty(obj, "LocaleProvider", { get: function LocaleProvider() {
+
+  return closure_20.LocaleProvider;
+
+}, set: undefined });
+  Object.defineProperty(obj, "NativeStackView", { get: function NativeStackView() {
+
+  return closure_32.NativeStackView;
+
+}, set: undefined });
+  Object.defineProperty(obj, "NavigationAwareActivity", { get: function NavigationAwareActivity() {
+
+  return closure_11.NavigationAwareActivity;
+
+}, set: undefined });
+  Object.defineProperty(obj, "Navigator", { get: function Navigator() {
+
+  return closure_0.Navigator;
+
+}, set: undefined });
+  Object.defineProperty(obj, "RouterActionHandling", { get: function RouterActionHandling() {
+
+  return closure_31.RouterActionHandling;
+
+}, set: undefined });
+  Object.defineProperty(obj, "Sitemap", { get: function Sitemap() {
+
+  return closure_7.Sitemap;
+
+}, set: undefined });
+  Object.defineProperty(obj, "Slot", { get: function Slot() {
+
+  return closure_0.Slot;
+
+}, set: undefined });
+  Object.defineProperty(obj, "SplashScreen", { get: function SplashScreen() {
+
+  return closure_12;
+
+}, set: undefined });
+  Object.defineProperty(obj, "StackRouter", { get: function StackRouter() {
+
+  return closure_31.StackRouter;
+
+}, set: undefined });
+  Object.defineProperty(obj, "SuspenseFallback", { get: function SuspenseFallback() {
+
+  return closure_10.SuspenseFallback;
+
+}, set: undefined });
+  Object.defineProperty(obj, "TabRouter", { get: function TabRouter() {
+
+  return closure_31.TabRouter;
+
+}, set: undefined });
+  Object.defineProperty(obj, "Tabs", { get: function Tabs() {
+
+  return closure_35.Tabs;
+
+}, set: undefined });
+  Object.defineProperty(obj, "ThemeProvider", { get: function ThemeProvider() {
+
+  return closure_18.ThemeProvider;
+
+}, set: undefined });
+  Object.defineProperty(obj, "Unmatched", { get: function Unmatched() {
+
+  return closure_6.Unmatched;
+
+}, set: undefined });
+  Object.defineProperty(obj, "VectorIcon", { get: function VectorIcon() {
+
+  return closure_25.VectorIcon;
+
+}, set: undefined });
+  Object.defineProperty(obj, "attachRouteState", { get: function attachRouteState() {
+
+  return closure_31.attachRouteState;
+
+}, set: undefined });
+  Object.defineProperty(obj, "createBaseStackProps", { get: function createBaseStackProps() {
+
+  return closure_28.createBaseStackProps;
+
+}, set: undefined });
+  Object.defineProperty(obj, "createBaseTabProps", { get: function createBaseTabProps() {
+
+  return closure_29.createBaseTabProps;
+
+}, set: undefined });
+  Object.defineProperty(obj, "createNativeStackProps", { get: function createNativeStackProps() {
+
+  return closure_30.createNativeStackProps;
+
+}, set: undefined });
+  Object.defineProperty(obj, "createStandardRouterNavigator", { get: function createStandardRouterNavigator() {
+
+  return closure_26.createStandardRouterNavigator;
+
+}, set: undefined });
+  Object.defineProperty(obj, "enableLegacyHeaderAppearance", { get: function enableLegacyHeaderAppearance() {
+
+  return closure_33.enableLegacyHeaderAppearance;
+
+}, set: undefined });
+  Object.defineProperty(obj, "extendRouter", { get: function extendRouter() {
+
+  return closure_31.extendRouter;
+
+}, set: undefined });
+  Object.defineProperty(obj, "extendRouterActions", { get: function extendRouterActions() {
+
+  return closure_31.extendRouterActions;
+
+}, set: undefined });
+  Object.defineProperty(obj, "integrateWithRouter", { get: function integrateWithRouter() {
+
+  return closure_26.integrateWithRouter;
+
+}, set: undefined });
+  Object.defineProperty(obj, "isActionHandled", { get: function isActionHandled() {
+
+  return closure_31.isActionHandled;
+
+}, set: undefined });
+  Object.defineProperty(obj, "router", { get: function router() {
+
+  return closure_2.router;
+
+}, set: undefined });
+  Object.defineProperty(obj, "unstable_PerformanceObserver", { get: function unstable_PerformanceObserver() {
+
+  return closure_34.unstable_PerformanceObserver;
+
+}, set: undefined });
+  Object.defineProperty(obj, "unstable_createStandardRouterNavigator", { get: function unstable_createStandardRouterNavigator() {
+
+  return closure_26.unstable_createStandardRouterNavigator;
+
+}, set: undefined });
+  Object.defineProperty(obj, "unstable_enablePerformanceIntegration", { get: function unstable_enablePerformanceIntegration() {
+
+  return closure_34.unstable_enablePerformanceIntegration;
+
+}, set: undefined });
+  Object.defineProperty(obj, "unstable_integrateWithRouter", { get: function unstable_integrateWithRouter() {
+
+  return closure_26.unstable_integrateWithRouter;
+
+}, set: undefined });
+  Object.defineProperty(obj, "unstable_performance", { get: function unstable_performance() {
+
+  return closure_34.unstable_performance;
+
+}, set: undefined });
+  Object.defineProperty(obj, "unstable_useIsNavigating", { get: function unstable_useIsNavigating() {
+
+  return closure_3.useIsNavigating;
+
+}, set: undefined });
+  Object.defineProperty(obj, "unstable_useReconcileTabHistory", { get: function unstable_useReconcileTabHistory() {
+
+  return closure_27.useReconcileTabHistory;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useCanDismiss", { get: function useCanDismiss() {
+
+  return closure_1.useCanDismiss;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useCanGoBack", { get: function useCanGoBack() {
+
+  return closure_1.useCanGoBack;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useCurrentRouteInfo", { get: function useCurrentRouteInfo() {
+
+  return closure_1.useCurrentRouteInfo;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useFocusEffect", { get: function useFocusEffect() {
+
+  return closure_14.useFocusEffect;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useGlobalSearchParams", { get: function useGlobalSearchParams() {
+
+  return closure_1.useGlobalSearchParams;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useIsFocused", { get: function useIsFocused() {
+
+  return closure_15.useIsFocused;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useLoaderData", { get: function useLoaderData() {
+
+  return closure_1.useLoaderData;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useLocalSearchParams", { get: function useLocalSearchParams() {
+
+  return closure_1.useLocalSearchParams;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useNavigation", { get: function useNavigation() {
+
+  return closure_13.useNavigation;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useNavigationContainerRef", { get: function useNavigationContainerRef() {
+
+  return closure_1.useNavigationContainerRef;
+
+}, set: undefined });
+  Object.defineProperty(obj, "usePathname", { get: function usePathname() {
+
+  return closure_1.usePathname;
+
+}, set: undefined });
+  Object.defineProperty(obj, "usePreventRemove", { get: function usePreventRemove() {
+
+  return closure_24.usePreventRemove;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useRootNavigation", { get: function useRootNavigation() {
+
+  return closure_1.useRootNavigation;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useRootNavigationState", { get: function useRootNavigationState() {
+
+  return closure_1.useRootNavigationState;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useRoute", { get: function useRoute() {
+
+  return closure_23.useRoute;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useRoutePath", { get: function useRoutePath() {
+
+  return closure_21.useRoutePath;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useRouter", { get: function useRouter() {
+
+  return closure_1.useRouter;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useScrollToTop", { get: function useScrollToTop() {
+
+  return closure_22.useScrollToTop;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useSegments", { get: function useSegments() {
+
+  return closure_1.useSegments;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useSitemap", { get: function useSitemap() {
+
+  return closure_8.useSitemap;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useTheme", { get: function useTheme() {
+
+  return closure_19.useTheme;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useUnstableGlobalHref", { get: function useUnstableGlobalHref() {
+
+  return closure_1.useUnstableGlobalHref;
+
+}, set: undefined });
+  Object.defineProperty(obj, "withLayoutContext", { get: function withLayoutContext() {
+
+  return closure_4.withLayoutContext;
+
+}, set: undefined });
   for (const key10142 in obj) {
     let tmp13 = key10142;
     let _Object6 = Object;

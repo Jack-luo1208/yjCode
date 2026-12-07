@@ -1,6 +1,10 @@
 module.exports = function f22(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let obj2;
-  const obj = { enumerable: true, get() { /* body not rendered: F1424 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(21);
   closure_129_0 = _module;
@@ -11,7 +15,24 @@ module.exports = function f22(global, require, importDefault, importAll, module,
     if (_module) {
       const _Object = Object;
       const keys = Object.keys(_module);
-      const item = keys.forEach(() => { /* body not rendered: F7692 */ });
+      const item = keys.forEach(() => {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10187 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj1.default = _module;
     obj2 = obj1;

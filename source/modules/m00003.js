@@ -1,6 +1,70 @@
 module.exports = function f5(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp6;
-  exports.wrapFetchWithWindowLocation = function wrapFetchWithWindowLocation() { /* body not rendered: F1216 */ };
+  exports.wrapFetchWithWindowLocation = function wrapFetchWithWindowLocation() {
+  var arg0;
+
+  closure_129_0 = arg0;
+  if (arg0[closure_0]) {
+    return arg0;
+  } else {
+    function _fetch() {
+
+  const applyResult = HermesBuiltin.apply(0);
+  let tmp3;
+  if (typeof window !== "undefined") {
+    const _window = window;
+    const _location = window.location;
+    let origin;
+    if (_location != null) {
+      origin = _location.origin;
+    }
+    tmp3 = origin;
+  }
+  if (tmp3) {
+    if (applyResult[0]) {
+      if (typeof applyResult[0] === "string") {
+        const first = applyResult[0];
+        if (first.startsWith("/")) {
+          const _URL2 = URL;
+          const self3 = this;
+          const self4 = this;
+          const str2 = new URL(applyResult[0], tmp3);
+          applyResult[0] = str2.toString();
+        }
+      }
+    }
+    if (applyResult[0]) {
+      if (typeof applyResult[0] === "object") {
+        if (applyResult[0].url) {
+          if (typeof applyResult[0].url === "string") {
+            const url = applyResult[0].url;
+            if (url.startsWith("/")) {
+              const _URL = URL;
+              const self = this;
+              const self2 = this;
+              const first1 = applyResult[0];
+              const str = new URL(applyResult[0].url, tmp3);
+              first1.url = str.toString();
+            }
+          }
+        }
+      }
+    }
+  }
+  const items = [];
+  HermesBuiltin.applyArguments(applyResult, 0);
+  return HermesBuiltin.applyWithNewTarget(items, undefined);
+
+}
+    _fetch[tmp] = true;
+    if (arg0[closure_1] >= true) {
+      const _Object = Object;
+      Object.defineProperty(_fetch, tmp2, { value: true, enumerable: false, configurable: false });
+    }
+    return _fetch;
+  }
+
+};
   const _module = require(4);
   const _module1 = require(190);
   const _module2 = require(256);
@@ -74,7 +138,55 @@ module.exports = function f5(global, require, importDefault, importAll, module, 
     let _fetch2 = fetch;
     const _Object2 = Object;
     if (!fetch[forResult]) {
-      const _fetch3 = function _fetch() { /* body not rendered: F7666 */ };
+      const _fetch3 = function _fetch() {
+
+  const applyResult = HermesBuiltin.apply(0);
+  let tmp3;
+  if (typeof window !== "undefined") {
+    const _window = window;
+    const _location = window.location;
+    let origin;
+    if (_location != null) {
+      origin = _location.origin;
+    }
+    tmp3 = origin;
+  }
+  if (tmp3) {
+    if (applyResult[0]) {
+      if (typeof applyResult[0] === "string") {
+        const first = applyResult[0];
+        if (first.startsWith("/")) {
+          const _URL2 = URL;
+          const self3 = this;
+          const self4 = this;
+          const str2 = new URL(applyResult[0], tmp3);
+          applyResult[0] = str2.toString();
+        }
+      }
+    }
+    if (applyResult[0]) {
+      if (typeof applyResult[0] === "object") {
+        if (applyResult[0].url) {
+          if (typeof applyResult[0].url === "string") {
+            const url = applyResult[0].url;
+            if (url.startsWith("/")) {
+              const _URL = URL;
+              const self = this;
+              const self2 = this;
+              const first1 = applyResult[0];
+              const str = new URL(applyResult[0].url, tmp3);
+              first1.url = str.toString();
+            }
+          }
+        }
+      }
+    }
+  }
+  const items = [];
+  HermesBuiltin.applyArguments(applyResult, 0);
+  return HermesBuiltin.applyWithNewTarget(items, undefined);
+
+};
       _fetch3[forResult] = true;
       _fetch2 = _fetch3;
       if (tmp20[forResult1] >= true) {

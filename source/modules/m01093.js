@@ -8,7 +8,11 @@ module.exports = function f1095(global, require, importDefault, importAll, modul
     defineProperty(exports, "__esModule", { value: true });
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F7200 */ };
+    obj.get = function get() {
+
+  return closure_0.default;
+
+};
     Object.defineProperty(exports, "StackScreen", obj);
     const _module = require(1094);
     if (!_module) {

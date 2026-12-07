@@ -1,8 +1,20 @@
 module.exports = function f958(global, require, importDefault, importAll, module, exports, dependencyMap) {
   const obj = {};
-  Object.defineProperty(obj, "StackToolbarBadge", { get: function StackToolbarBadge() { /* body not rendered: F6524 */ }, set: undefined });
-  Object.defineProperty(obj, "StackToolbarIcon", { get: function StackToolbarIcon() { /* body not rendered: F6525 */ }, set: undefined });
-  Object.defineProperty(obj, "StackToolbarLabel", { get: function StackToolbarLabel() { /* body not rendered: F6526 */ }, set: undefined });
+  Object.defineProperty(obj, "StackToolbarBadge", { get: function StackToolbarBadge() {
+
+  return closure_2;
+
+}, set: undefined });
+  Object.defineProperty(obj, "StackToolbarIcon", { get: function StackToolbarIcon() {
+
+  return closure_1;
+
+}, set: undefined });
+  Object.defineProperty(obj, "StackToolbarLabel", { get: function StackToolbarLabel() {
+
+  return closure_0;
+
+}, set: undefined });
   for (const key10017 in obj) {
     let tmp3 = key10017;
     let _Object = Object;

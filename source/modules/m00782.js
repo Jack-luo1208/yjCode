@@ -1,6 +1,10 @@
 module.exports = function f784(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp7;
-  const obj = { enumerable: true, get() { /* body not rendered: F5776 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(50);
   const _module1 = require(300);
@@ -15,5 +19,21 @@ module.exports = function f784(global, require, importDefault, importAll, module
   }
   closure_0 = tmp7;
   closure_1 = require(227);
-  closure_2 = function DebugContainer() { /* body not rendered: F5777 */ };
+  closure_2 = function DebugContainer() {
+  var arg0;
+
+  let contentStyle;
+  let style;
+  ({ contentStyle, style } = arg0);
+  const obj = { style: null };
+  const items = [, ];
+  items[0] = style;
+  items[1] = contentStyle;
+  obj.style = items;
+  const jsx = closure_1.jsx;
+  const _default = closure_0.default;
+  HermesBuiltin.arraySpread(obj, HermesBuiltin.arraySpread({}, arg0, Object.assign({ contentStyle: 0, style: 0 })));
+  return jsx(_default, obj);
+
+};
 }

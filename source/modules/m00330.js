@@ -3,7 +3,11 @@ module.exports = function f332(global, require, importDefault, importAll, module
   let tmp4;
   let tmp6;
   let tmp9;
-  const obj = { enumerable: true, get() { /* body not rendered: F3559 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_3;
+
+} };
   Object.defineProperty(exports, "default", obj);
   exports.flushValue = function flushValue() { /* body not rendered: F3558 */ };
   const _module = require(323);
@@ -23,7 +27,24 @@ module.exports = function f332(global, require, importDefault, importAll, module
     if (_module1) {
       const _Object = Object;
       const keys = Object.keys(_module1);
-      const item = keys.forEach(function() { /* body not rendered: F8153 */ });
+      const item = keys.forEach(function() {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10325 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj6.default = _module1;
     tmp6 = obj6;
@@ -84,7 +105,12 @@ module.exports = function f332(global, require, importDefault, importAll, module
       closure_129_0 = this;
       if (this.__isNative) {
         tmp = closure_1_2;
-        value = closure_1_2.getValue(self.__getNativeTag(), () => { /* body not rendered: F8156 */ });
+        value = closure_1_2.getValue(self.__getNativeTag(), () => {
+  var arg0;
+
+  closure_0._value = arg0 - closure_0._offset;
+
+});
       }
       stopAnimationResult = self.stopAnimation();
       __detachResult = super_.__detach();
@@ -208,7 +234,12 @@ module.exports = function f332(global, require, importDefault, importAll, module
         stopResult = _animation2.stop();
       }
       self._animation = global;
-      startResult = global.start(self._value, () => { /* body not rendered: F8157 */ }, () => { /* body not rendered: F8158 */ }, _animation, self);
+      startResult = global.start(self._value, () => {
+  var arg0;
+
+  closure_1._updateValue(arg0, true);
+
+}, () => { /* body not rendered: F8158 */ }, _animation, self);
       return;
     }
     stopTracking() {
@@ -244,7 +275,17 @@ module.exports = function f332(global, require, importDefault, importAll, module
         tmp9 = require;
         this._value = global;
         if (require) {
-          findAnimatedStyles = function findAnimatedStyles() { /* body not rendered: F8154 */ };
+          findAnimatedStyles = function findAnimatedStyles() {
+  var arg0;
+
+  if (typeof arg0.update === "function") {
+    closure_0.add(arg0);
+  } else {
+    const __getChildrenResult = arg0.__getChildren();
+    const item = __getChildrenResult.forEach(closure_1);
+  }
+
+};
           closure_1 = findAnimatedStyles;
           tmp = globalThis;
           _Set = Set;

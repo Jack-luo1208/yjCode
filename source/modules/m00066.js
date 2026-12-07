@@ -8,7 +8,11 @@ module.exports = function f68(global, require, importDefault, importAll, module,
     defineProperty(exports, "__esModule", { value: true });
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F1735 */ };
+    obj.get = function get() {
+
+  return closure_0;
+
+};
     Object.defineProperty(exports, "default", obj);
   }
 }

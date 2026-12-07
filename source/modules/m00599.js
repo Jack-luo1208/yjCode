@@ -8,7 +8,23 @@ module.exports = function f601(global, require, importDefault, importAll, module
     closure_1 = exports;
     const _Object2 = Object;
     const keys = Object.keys(_module1);
-    const item = keys.forEach(function() { /* body not rendered: F8608 */ });
+    const item = keys.forEach(function() {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    const call = hasOwnProperty.call;
+    const tmp3 = closure_1;
+    if (!(tmp == call ? hasOwnProperty(arg0) : call(tmp3, arg0))) {
+      const _Object2 = Object;
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10494 */ };
+      Object.defineProperty(tmp3, arg0, obj);
+    }
+  }
+
+});
     const _module2 = require(1115);
     closure_129_0 = _module2;
     closure_129_1 = exports;

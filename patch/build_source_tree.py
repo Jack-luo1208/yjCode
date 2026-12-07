@@ -26,6 +26,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from inline_closures import _retry as inline_body  # noqa: E402
+
 AnyCall = re.compile(r"__d\(")
 SIGNATURE = re.compile(r"^function (f\d+)\((.*?)\)\s*\{", re.MULTILINE)
 DEP_USE = re.compile(r"dependencyMap\[(\d+)\]")
@@ -210,6 +213,10 @@ def main() -> None:
     parser.add_argument("decompiled", type=Path, help="the decompiled/ tree")
     parser.add_argument("--target", type=Path, default=Path("source"))
     parser.add_argument("--limit", type=int, default=0, help="emit only N modules")
+    parser.add_argument("--inline-closures", action="store_true",
+                        help="inline stub bodies whose closure reads are direct-parent")
+    parser.add_argument("--tool", type=Path, help="hermes-decomp.exe, for closure eligibility")
+    parser.add_argument("--bundle", type=Path, help="the .hbc bundle, for disassembly")
     options = parser.parse_args()
 
     registry = options.decompiled / "f00000-00499" / "f00000.js"
@@ -253,6 +260,34 @@ def main() -> None:
     (root / "registry.json").write_text(
         json.dumps({str(item["id"]): item for item in manifest}, indent=1), encoding="utf-8")
     (root / "require.js").write_text(LOADER, encoding="utf-8")
+    if options.inline_closures:
+        (root / "modules" / ".baseline").mkdir(exist_ok=True)
+        for path in (root / "modules").glob("m*.js"):
+            shutil.copyfile(path, root / "modules" / ".baseline" / path.name)
+        before = verify(root)
+        cache: dict[int, bool] = {}
+        inlined = 0
+        for path in sorted((root / "modules").glob("m*.js")):
+            original = path.read_text(encoding="utf-8")
+            rewritten, count, _ = inline_body(original, options.decompiled, set(),
+                                              eligible_cache=cache, tool=options.tool,
+                                              bundle=options.bundle)
+            inlined += count
+            if rewritten != original:
+                path.write_text(rewritten, encoding="utf-8")
+        after = verify(root)
+        gained = [m for m, s in after.items() if s == "ok" and before.get(m) != "ok"]
+        lost = [m for m, s in after.items() if s != "ok" and before.get(m) == "ok"]
+        # A rewrite that costs a module is a rewrite that was wrong, so the
+        # original comes back. The factory-level check cannot see behaviour a
+        # lazy path only reaches at call time, so a net-zero result is the most
+        # this oracle can prove.
+        for module in lost:
+            saved = root / "modules" / ".baseline" / f"m{module:05d}.js"
+            if saved.is_file():
+                shutil.copyfile(saved, root / "modules" / f"m{module:05d}.js")
+        print(f"inline:    {inlined} stubs resolved, {len(gained)} gained, {len(lost)} reverted")
+
     verdict = verify(root)
     (root / "VERIFY.json").write_text(json.dumps(verdict, indent=1), encoding="utf-8")
     (root / "MODULES.md").write_text(render_modules(manifest, table, verdict), encoding="utf-8")

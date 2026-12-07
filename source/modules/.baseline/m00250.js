@@ -1,0 +1,9 @@
+module.exports = function f252(global, require, importDefault, importAll, module, exports, dependencyMap) {
+  closure_0 = require;
+  closure_1 = dependencyMap;
+  closure_4 = function setUpResizeObserver() { /* body not rendered: F3034 */ };
+  const obj = { enumerable: true, get() { /* body not rendered: F3035 */ } };
+  Object.defineProperty(exports, "default", obj);
+  closure_2 = require(8);
+  closure_3 = false;
+}

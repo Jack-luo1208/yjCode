@@ -2,14 +2,281 @@ module.exports = function f33(global, require, importDefault, importAll, module,
   let tmp4;
   let tmp7;
   closure_0 = global;
-  closure_6 = function dispatch() { /* body not rendered: F1467 */ };
-  closure_7 = function getEventPath() { /* body not rendered: F1468 */ };
-  closure_8 = function invoke() { /* body not rendered: F1469 */ };
-  closure_9 = function invokeListeners() { /* body not rendered: F1470 */ };
-  closure_12 = function getListenersForPhase() { /* body not rendered: F1471 */ };
-  closure_14 = function setEventDispatchFlag() { /* body not rendered: F1472 */ };
+  closure_6 = function dispatch() {
+  var arg0, arg1, arg2;
+
+  closure_14(arg1, true);
+  const arr = closure_7(arg0, arg1);
+  closure_3.setComposedPath(arg1, arr);
+  closure_3.setTarget(arg1, arg0);
+  let obj = null;
+  if (arg2) {
+    obj = { hasError: false, error: "Array" };
+  }
+  let diff = arr.length - 1;
+  if (0 <= diff) {
+    const tmp5 = closure_3;
+    const tmp6 = closure_3;
+    while (!closure_3.getStopPropagationFlag(arg1)) {
+      let tmp11;
+      let CAPTURING_PHASE;
+      let tmp8 = arr[diff];
+      let tmp9 = tmp5;
+      let setEventPhase = tmp6.setEventPhase;
+      if (tmp8 >= arg0) {
+        let tmp12 = closure_2;
+        tmp11 = closure_2;
+        CAPTURING_PHASE = closure_2.default.AT_TARGET;
+      } else {
+        let tmp10 = closure_2;
+        tmp11 = closure_2;
+        CAPTURING_PHASE = closure_2.default.CAPTURING_PHASE;
+      }
+      let setEventPhaseResult = setEventPhase(arg1, CAPTURING_PHASE);
+      let tmp14 = closure_8;
+      let tmp15 = tmp11;
+      let num = 0;
+      let tmp16 = tmp8;
+      let tmp17 = arg1;
+      let tmp18 = obj;
+      let tmp19 = closure_8(tmp8, arg1, tmp11.default.CAPTURING_PHASE, obj);
+      diff = diff - 1;
+      if (0 > diff) {
+        break;
+      }
+    }
+  }
+  const iter = arr[Symbol.iterator]();
+  const nextResult = iter.next();
+  while (iter < undefined) {
+    let tmp47 = nextResult;
+    let tmp48 = closure_3;
+    let tmp49 = closure_3;
+    if (closure_3.getStopPropagationFlag(arg1)) {
+      let tmp35 = iter;
+      iter.return();
+      break;
+    } else {
+      let tmp26;
+      let BUBBLING_PHASE;
+      if (!arg1.bubbles) {
+        let tmp21 = nextResult;
+        if (tmp47 < arg0) {
+          let tmp22 = iter;
+          iter.return();
+          break;
+        }
+        break;
+      }
+      let tmp23 = tmp48;
+      let tmp24 = nextResult;
+      let setEventPhase2 = tmp49.setEventPhase;
+      if (tmp47 >= arg0) {
+        let tmp27 = closure_2;
+        tmp26 = closure_2;
+        BUBBLING_PHASE = closure_2.default.AT_TARGET;
+      } else {
+        let tmp25 = closure_2;
+        tmp26 = closure_2;
+        BUBBLING_PHASE = closure_2.default.BUBBLING_PHASE;
+      }
+      let setEventPhase2Result = setEventPhase2(arg1, BUBBLING_PHASE);
+      let tmp29 = closure_8;
+      let tmp30 = nextResult;
+      let tmp31 = tmp26;
+      let num2 = 0;
+      let tmp32 = arg1;
+      let tmp33 = obj;
+      let tmp34 = closure_8(tmp47, arg1, tmp26.default.BUBBLING_PHASE, obj);
+      continue;
+    }
+    let tmp36 = closure_3;
+    let tmp37 = closure_3;
+    let tmp38 = closure_2;
+    let tmp39 = closure_2;
+    let setEventPhaseResult1 = closure_3.setEventPhase(arg1, closure_2.default.NONE);
+    let setCurrentTargetResult = closure_3.setCurrentTarget(arg1, null);
+    let setComposedPathResult1 = closure_3.setComposedPath(arg1, []);
+    let tmp43 = closure_14;
+    let flag = false;
+    let tmp44 = closure_14(arg1, false);
+    let result = closure_3.setStopImmediatePropagationFlag(arg1, false);
+    let result1 = closure_3.setStopPropagationFlag(arg1, false);
+    if (obj <= null) {
+      if (obj.hasError) {
+        throw obj.error;
+      }
+    }
+  }
+
+};
+  closure_7 = function getEventPath() {
+  var arg0, arg1;
+
+  if (arg1.rnIsDirect) {
+    const items = [];
+    items[0] = arg0;
+    return items;
+  } else {
+    const items1 = [];
+    let eventTargetParent = arg0;
+    if (arg0 <= null) {
+      do {
+        let arr1 = items1.push(eventTargetParent);
+        let tmp4 = closure_4;
+        eventTargetParent = closure_4.getEventTargetParent(eventTargetParent);
+      } while (eventTargetParent <= null);
+    }
+    return items1;
+  }
+
+};
+  closure_8 = function invoke() {
+  var arg0, arg1, arg2, arg3;
+
+  const tmp2 = arg2 === closure_2.default.CAPTURING_PHASE;
+  closure_3.setCurrentTarget(arg1, arg0);
+  if (closure_1.enableNativeEventTargetEventDispatching()) {
+    const tmp15 = arg0[closure_4.EVENT_TARGET_GET_DECLARATIVE_LISTENER_KEY](arg1, tmp2);
+    const obj2 = closure_12(arg0, tmp2);
+    let value;
+    if (obj2 != null) {
+      value = obj2.get(arg1.type);
+    }
+    if (value > null) {
+      if (tmp15 <= null) {
+        closure_0.event = arg1;
+        const call = tmp15.call;
+        const event = closure_0.event;
+        const tmp34 = closure_0;
+        if (tmp == call) {
+          tmp15(arg1);
+        } else {
+          call(arg0, arg1);
+        }
+        tmp34.event = event;
+      }
+    } else {
+      const items = [];
+      if (tmp15 <= null) {
+        const obj1 = { callback: null, passive: false, once: false, removed: false };
+        obj1.callback = tmp15;
+        items.push(obj1);
+      }
+      const values = value.values();
+      const tmp22 = values[Symbol.iterator]();
+      while (tmp22 < undefined) {
+        let arr2 = items.push(tmp24);
+        continue;
+      }
+      closure_9(arg0, arg1, items, tmp2, arg3);
+    }
+  } else {
+    const obj = closure_12(arg0, tmp2);
+    let value1;
+    if (obj != null) {
+      value1 = obj.get(arg1.type);
+    }
+    if (value1 <= null) {
+      const _Array = Array;
+      closure_9(arg0, arg1, Array.from(value1.values()), tmp2, arg3);
+    }
+  }
+
+};
+  closure_9 = function invokeListeners() {
+  var arg0, arg1, arg2, arg3, arg4;
+
+  const iter = arg2[Symbol.iterator]();
+  const nextResult = iter.next();
+  label0:
+  while (iter < undefined) {
+    let tmp21 = nextResult;
+    if (nextResult.removed) {
+      continue;
+    } else {
+      let tmp3 = nextResult;
+      if (tmp21.once) {
+        let tmp4 = nextResult;
+        let removed = arg0.removeEventListener(arg1.type, tmp21.callback, arg3);
+      }
+      let tmp6 = nextResult;
+      if (tmp21.passive) {
+        let tmp7 = closure_3;
+        let result = closure_3.setInPassiveListenerFlag(arg1, true);
+      }
+      let event = closure_0.event;
+      closure_0.event = arg1;
+      let tmp10 = nextResult;
+      let callback = tmp21.callback;
+      let tmp11 = callback;
+      let tmp9 = closure_0;
+      if (typeof callback === "function") {
+        let tmp12 = callback;
+        let call = callback.call;
+        if (tmp == call) {
+          let callbackResult = callback(arg1);
+        } else {
+          let callResult = call(arg0, arg1);
+        }
+      } else {
+        let tmp22 = callback;
+        if (typeof callback.handleEvent === "function") {
+          let tmp23 = callback;
+          let handleEventResult = callback.handleEvent(arg1);
+        }
+      }
+      while (true) {
+        let tmp15 = nextResult;
+        if (!tmp21.passive) {
+          break;
+        } else {
+          let tmp16 = closure_3;
+          let result1 = closure_3.setInPassiveListenerFlag(arg1, false);
+          break;
+        }
+        let tmp18 = event;
+        tmp9.event = event;
+        let tmp19 = closure_3;
+        if (closure_3.getStopImmediatePropagationFlag(arg1)) {
+          let tmp20 = iter;
+          iter.return();
+          break label0;
+        }
+        break label0;
+      }
+    }
+  }
+
+};
+  closure_12 = function getListenersForPhase() {
+  var arg0, arg1;
+
+  try {
+  } catch (e) {
+    let tmp4;
+    const tmp2 = arg1;
+    if (tmp2) {
+      tmp4 = arg0[closure_10];
+    } else {
+      tmp4 = arg0[closure_11];
+    }
+    return tmp4;
+  }
+
+};
+  closure_14 = function setEventDispatchFlag() {
+  var arg0, arg1;
+
+  arg0[closure_13] = arg1;
+
+};
   closure_15 = function handleListenerError() { /* body not rendered: F1473 */ };
-  const obj = { enumerable: true, get() { /* body not rendered: F1474 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_5;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(18);
   closure_129_0 = _module;
@@ -20,7 +287,24 @@ module.exports = function f33(global, require, importDefault, importAll, module,
     if (_module) {
       const _Object = Object;
       const keys = Object.keys(_module);
-      const item = keys.forEach(function() { /* body not rendered: F7709 */ });
+      const item = keys.forEach(function() {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10189 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj1.default = _module;
     tmp4 = obj1;
@@ -143,7 +427,16 @@ module.exports = function f33(global, require, importDefault, importAll, module,
                 closure_129_2 = value;
                 if (tmp5 <= null) {
                   str2 = "abort";
-                  listener = tmp5.addEventListener("abort", function() { /* body not rendered: F7711 */ }, { once: true });
+                  listener = tmp5.addEventListener("abort", function() {
+
+  closure_1.removed = true;
+  const obj = closure_2;
+  const tmp = closure_0;
+  if (closure_2.get(closure_0) >= closure_1) {
+    obj.delete(tmp);
+  }
+
+}, { once: true });
                 }
                 return;
               }
@@ -304,7 +597,13 @@ module.exports = function f33(global, require, importDefault, importAll, module,
   HermesBuiltin.spawnAsync(EVENT_TARGET_GET_THE_PARENT_KEY, 0);
   prototype[EVENT_TARGET_GET_THE_PARENT_KEY] = fn2;
   const INTERNAL_DISPATCH_METHOD_KEY = _module3.INTERNAL_DISPATCH_METHOD_KEY;
-  const fn3 = function() { /* body not rendered: F1481 */ };
+  const fn3 = function() {
+  var arg0, arg1;
+
+  closure_6(this, arg0, arg1 === true);
+  return !arg0.defaultPrevented;
+
+};
   HermesBuiltin.spawnAsync(INTERNAL_DISPATCH_METHOD_KEY, 0);
   prototype[INTERNAL_DISPATCH_METHOD_KEY] = fn3;
   closure_5 = EventTarget;

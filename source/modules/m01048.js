@@ -1,10 +1,29 @@
 module.exports = function f1050(global, require, importDefault, importAll, module, exports, dependencyMap) {
   closure_0 = require;
   closure_1 = dependencyMap;
-  closure_2 = function _react() { /* body not rendered: F6985 */ };
+  closure_2 = function _react() {
+
+  const tmp = closure_0(closure_1[0]);
+  closure_129_0 = tmp;
+  closure_2 = function _react() {
+
+  return closure_0;
+
+};
+  return tmp;
+
+};
   const obj = {};
-  Object.defineProperty(obj, "ZoomTransitionSourceContext", { get: function ZoomTransitionSourceContext() { /* body not rendered: F6986 */ }, set: undefined });
-  Object.defineProperty(obj, "ZoomTransitionTargetContext", { get: function ZoomTransitionTargetContext() { /* body not rendered: F6987 */ }, set: undefined });
+  Object.defineProperty(obj, "ZoomTransitionSourceContext", { get: function ZoomTransitionSourceContext() {
+
+  return closure_3;
+
+}, set: undefined });
+  Object.defineProperty(obj, "ZoomTransitionTargetContext", { get: function ZoomTransitionTargetContext() {
+
+  return closure_4;
+
+}, set: undefined });
   for (const key10018 in obj) {
     let tmp2 = key10018;
     let _Object = Object;

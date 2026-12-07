@@ -6,7 +6,11 @@ module.exports = function f394(global, require, importDefault, importAll, module
   let tmp4;
   let tmp6;
   let tmp8;
-  const obj = { enumerable: true, get() { /* body not rendered: F4055 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_10;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(393);
   if (!_module) {
@@ -73,7 +77,62 @@ module.exports = function f394(global, require, importDefault, importAll, module
   closure_5 = tmp16;
   closure_6 = require(50);
   closure_7 = require(227);
-  closure_8 = function AnimatedScrollViewWithInvertedRefreshControl() { /* body not rendered: F4057 */ };
+  closure_8 = function AnimatedScrollViewWithInvertedRefreshControl() {
+  var arg0;
+
+  let tmp11;
+  let tmp12;
+  let tmp6;
+  let tmp7;
+  const ref = arg0.ref;
+  const arraySpreadResult = HermesBuiltin.arraySpread({}, arg0, Object.assign({ ref: 0 }));
+  closure_0 = arraySpreadResult;
+  const items = [];
+  items[0] = arraySpreadResult;
+  const memo = closure_6.useMemo(() => { /* body not rendered: F8310 */ }, items);
+  const intermediatePropsForScrollView = memo.intermediatePropsForScrollView;
+  [tmp6, tmp7] = closure_5.default(memo.intermediatePropsForRefreshControl);
+  const obj1 = {};
+  const cloneElement = closure_6.cloneElement;
+  const refreshControl = arraySpreadResult.refreshControl;
+  const defaultResult = closure_5.default(memo.intermediatePropsForRefreshControl);
+  HermesBuiltin.arraySpread(obj1, tmp6);
+  obj1.ref = tmp7;
+  const cloneElementResult = cloneElement(refreshControl, obj1);
+  [tmp11, tmp12] = closure_5.default(intermediatePropsForScrollView);
+  const obj4 = {};
+  const defaultResult1 = closure_5.default(intermediatePropsForScrollView);
+  const jsx = closure_7.jsx;
+  const _default = closure_0.default;
+  const defaultResult2 = closure_4.default(tmp12, ref);
+  HermesBuiltin.arraySpread(obj4, tmp11);
+  obj4.ref = defaultResult2;
+  obj4.refreshControl = cloneElementResult;
+  const _default2 = closure_3.default;
+  obj4.style = _default2.compose(tmp11.style, tmp6.style);
+  return jsx(_default, obj4);
+
+};
   closure_9 = obj7.default(tmp4.default);
-  closure_10 = function AnimatedScrollViewWithOrWithoutInvertedRefreshControl() { /* body not rendered: F4056 */ };
+  closure_10 = function AnimatedScrollViewWithOrWithoutInvertedRefreshControl() {
+  var arg0;
+
+  const arraySpreadResult = HermesBuiltin.arraySpread({}, arg0, Object.assign({ ref: 0 }));
+  if (arraySpreadResult.refreshControl <= null) {
+    if (arraySpreadResult.style <= null) {
+      const obj1 = { scrollEventThrottle: 0.0001 };
+      const jsx2 = closure_7.jsx;
+      HermesBuiltin.arraySpread(obj1, arraySpreadResult);
+      obj1.ref = arg0.ref;
+      obj1.refreshControl = arraySpreadResult.refreshControl;
+      return jsx2(closure_8, obj1);
+    }
+  }
+  const obj = { scrollEventThrottle: 0.0001 };
+  const jsx = closure_7.jsx;
+  HermesBuiltin.arraySpread(obj, arraySpreadResult);
+  obj.ref = arg0.ref;
+  return jsx(closure_9, obj);
+
+};
 }

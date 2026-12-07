@@ -1,32 +1,140 @@
 module.exports = function f639(global, require, importDefault, importAll, module, exports, dependencyMap) {
   const obj = {};
-  Object.defineProperty(obj, "CurrentRenderContext", { get: function CurrentRenderContext() { /* body not rendered: F5016 */ }, set: undefined });
-  Object.defineProperty(obj, "NavigationContainerRefContext", { get: function NavigationContainerRefContext() { /* body not rendered: F5017 */ }, set: undefined });
-  Object.defineProperty(obj, "NavigationContext", { get: function NavigationContext() { /* body not rendered: F5018 */ }, set: undefined });
-  Object.defineProperty(obj, "NavigationHelpersContext", { get: function NavigationHelpersContext() { /* body not rendered: F5019 */ }, set: undefined });
-  Object.defineProperty(obj, "NavigationMetaContext", { get: function NavigationMetaContext() { /* body not rendered: F5020 */ }, set: undefined });
-  Object.defineProperty(obj, "NavigationProvider", { get: function NavigationProvider() { /* body not rendered: F5021 */ }, set: undefined });
-  Object.defineProperty(obj, "NavigationRouteContext", { get: function NavigationRouteContext() { /* body not rendered: F5022 */ }, set: undefined });
-  Object.defineProperty(obj, "NavigatorTypeContext", { get: function NavigatorTypeContext() { /* body not rendered: F5023 */ }, set: undefined });
-  Object.defineProperty(obj, "ThemeContext", { get: function ThemeContext() { /* body not rendered: F5024 */ }, set: undefined });
-  Object.defineProperty(obj, "ThemeProvider", { get: function ThemeProvider() { /* body not rendered: F5025 */ }, set: undefined });
-  Object.defineProperty(obj, "createNavigationContainerRef", { get: function createNavigationContainerRef() { /* body not rendered: F5026 */ }, set: undefined });
-  Object.defineProperty(obj, "createNavigatorFactory", { get: function createNavigatorFactory() { /* body not rendered: F5027 */ }, set: undefined });
-  Object.defineProperty(obj, "findFocusedRoute", { get: function findFocusedRoute() { /* body not rendered: F5028 */ }, set: undefined });
-  Object.defineProperty(obj, "getFocusedRouteNameFromRoute", { get: function getFocusedRouteNameFromRoute() { /* body not rendered: F5029 */ }, set: undefined });
-  Object.defineProperty(obj, "getPathFromState", { get: function getPathFromState() { /* body not rendered: F5030 */ }, set: undefined });
-  Object.defineProperty(obj, "getStateFromPath", { get: function getStateFromPath() { /* body not rendered: F5031 */ }, set: undefined });
-  Object.defineProperty(obj, "useFocusEffect", { get: function useFocusEffect() { /* body not rendered: F5032 */ }, set: undefined });
-  Object.defineProperty(obj, "useIsFocused", { get: function useIsFocused() { /* body not rendered: F5033 */ }, set: undefined });
-  Object.defineProperty(obj, "useNavigation", { get: function useNavigation() { /* body not rendered: F5034 */ }, set: undefined });
-  Object.defineProperty(obj, "useNavigationBuilder", { get: function useNavigationBuilder() { /* body not rendered: F5035 */ }, set: undefined });
-  Object.defineProperty(obj, "useNavigationContainerRef", { get: function useNavigationContainerRef() { /* body not rendered: F5036 */ }, set: undefined });
-  Object.defineProperty(obj, "useNavigationState", { get: function useNavigationState() { /* body not rendered: F5037 */ }, set: undefined });
-  Object.defineProperty(obj, "usePreventRemove", { get: function usePreventRemove() { /* body not rendered: F5038 */ }, set: undefined });
-  Object.defineProperty(obj, "useRoute", { get: function useRoute() { /* body not rendered: F5039 */ }, set: undefined });
-  Object.defineProperty(obj, "useStateForPath", { get: function useStateForPath() { /* body not rendered: F5040 */ }, set: undefined });
-  Object.defineProperty(obj, "useTheme", { get: function useTheme() { /* body not rendered: F5041 */ }, set: undefined });
-  Object.defineProperty(obj, "validatePathConfig", { get: function validatePathConfig() { /* body not rendered: F5042 */ }, set: undefined });
+  Object.defineProperty(obj, "CurrentRenderContext", { get: function CurrentRenderContext() {
+
+  return closure_2.CurrentRenderContext;
+
+}, set: undefined });
+  Object.defineProperty(obj, "NavigationContainerRefContext", { get: function NavigationContainerRefContext() {
+
+  return closure_7.NavigationContainerRefContext;
+
+}, set: undefined });
+  Object.defineProperty(obj, "NavigationContext", { get: function NavigationContext() {
+
+  return closure_8.NavigationContext;
+
+}, set: undefined });
+  Object.defineProperty(obj, "NavigationHelpersContext", { get: function NavigationHelpersContext() {
+
+  return closure_9.NavigationHelpersContext;
+
+}, set: undefined });
+  Object.defineProperty(obj, "NavigationMetaContext", { get: function NavigationMetaContext() {
+
+  return closure_10.NavigationMetaContext;
+
+}, set: undefined });
+  Object.defineProperty(obj, "NavigationProvider", { get: function NavigationProvider() {
+
+  return closure_12.NavigationProvider;
+
+}, set: undefined });
+  Object.defineProperty(obj, "NavigationRouteContext", { get: function NavigationRouteContext() {
+
+  return closure_12.NavigationRouteContext;
+
+}, set: undefined });
+  Object.defineProperty(obj, "NavigatorTypeContext", { get: function NavigatorTypeContext() {
+
+  return closure_11.NavigatorTypeContext;
+
+}, set: undefined });
+  Object.defineProperty(obj, "ThemeContext", { get: function ThemeContext() {
+
+  return closure_13.ThemeContext;
+
+}, set: undefined });
+  Object.defineProperty(obj, "ThemeProvider", { get: function ThemeProvider() {
+
+  return closure_14.ThemeProvider;
+
+}, set: undefined });
+  Object.defineProperty(obj, "createNavigationContainerRef", { get: function createNavigationContainerRef() {
+
+  return closure_0.createNavigationContainerRef;
+
+}, set: undefined });
+  Object.defineProperty(obj, "createNavigatorFactory", { get: function createNavigatorFactory() {
+
+  return closure_1.createNavigatorFactory;
+
+}, set: undefined });
+  Object.defineProperty(obj, "findFocusedRoute", { get: function findFocusedRoute() {
+
+  return closure_3.findFocusedRoute;
+
+}, set: undefined });
+  Object.defineProperty(obj, "getFocusedRouteNameFromRoute", { get: function getFocusedRouteNameFromRoute() {
+
+  return closure_4.getFocusedRouteNameFromRoute;
+
+}, set: undefined });
+  Object.defineProperty(obj, "getPathFromState", { get: function getPathFromState() {
+
+  return closure_5.getPathFromState;
+
+}, set: undefined });
+  Object.defineProperty(obj, "getStateFromPath", { get: function getStateFromPath() {
+
+  return closure_6.getStateFromPath;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useFocusEffect", { get: function useFocusEffect() {
+
+  return closure_16.useFocusEffect;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useIsFocused", { get: function useIsFocused() {
+
+  return closure_17.useIsFocused;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useNavigation", { get: function useNavigation() {
+
+  return closure_18.useNavigation;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useNavigationBuilder", { get: function useNavigationBuilder() {
+
+  return closure_19.useNavigationBuilder;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useNavigationContainerRef", { get: function useNavigationContainerRef() {
+
+  return closure_20.useNavigationContainerRef;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useNavigationState", { get: function useNavigationState() {
+
+  return closure_21.useNavigationState;
+
+}, set: undefined });
+  Object.defineProperty(obj, "usePreventRemove", { get: function usePreventRemove() {
+
+  return closure_22.usePreventRemove;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useRoute", { get: function useRoute() {
+
+  return closure_23.useRoute;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useStateForPath", { get: function useStateForPath() {
+
+  return closure_24.useStateForPath;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useTheme", { get: function useTheme() {
+
+  return closure_15.useTheme;
+
+}, set: undefined });
+  Object.defineProperty(obj, "validatePathConfig", { get: function validatePathConfig() {
+
+  return closure_25.validatePathConfig;
+
+}, set: undefined });
   for (const key10065 in obj) {
     let tmp6 = key10065;
     let _Object = Object;
@@ -56,7 +164,32 @@ module.exports = function f639(global, require, importDefault, importAll, module
   closure_129_0 = _module;
   closure_129_1 = exports;
   const keys = Object.keys(_module);
-  const item = keys.forEach(function() { /* body not rendered: F8692 */ });
+  const item = keys.forEach(function() {
+  var arg0;
+
+  try {
+  } catch (e) {
+    closure_0 = arg0;
+    if (arg0 < "default") {
+      let hasOwnPropertyResult;
+      const _Object = Object;
+      const call = hasOwnProperty.call;
+      const tmp4 = closure_1;
+      if (tmp == call) {
+        hasOwnPropertyResult = hasOwnProperty(arg0);
+      } else {
+        hasOwnPropertyResult = call(tmp4, arg0);
+      }
+      if (!hasOwnPropertyResult) {
+        const _Object2 = Object;
+        const obj = { enumerable: true, get: null };
+        obj.get = function get() { /* body not rendered: F10516 */ };
+        Object.defineProperty(tmp4, arg0, obj);
+      }
+    }
+  }
+
+});
   closure_16 = require(684);
   closure_17 = require(679);
   closure_18 = require(685);

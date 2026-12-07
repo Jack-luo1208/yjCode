@@ -1,6 +1,10 @@
 module.exports = function f761(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
-  const obj = { enumerable: true, get() { /* body not rendered: F5671 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_3;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(50);
   if (!_module) {
@@ -24,7 +28,20 @@ module.exports = function f761(global, require, importDefault, importAll, module
       _default2 = tmp.default;
       items = [];
       items[0] = freeze;
-      effect = _default2.useEffect(function() { /* body not rendered: F9011 */ }, items);
+      effect = _default2.useEffect(function() {
+
+  closure_0 = setTimeout(function() {
+
+  closure_1(closure_0);
+
+}, 0);
+  return () => {
+
+  clearTimeout(closure_0);
+
+};
+
+}, items);
       freeze1 = false;
       jsx = closure_1_2.jsx;
       Freeze = closure_1_1.Freeze;

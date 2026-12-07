@@ -28,9 +28,9 @@ arg4 module, arg5 exports, arg6 dependencyMap
 |---|---|
 | 模块注册数 | 1,178 |
 | 生成文件 | 1,177（1 个工厂函数反编译失败） |
-| **Node 下真实加载成功** | **916 / 1,178（77.8%）** |
+| **Node 下真实加载成功** | **918 / 1,178（77.9%）** |
 | 未解析的 dependencyMap 引用 | 3 处 |
-| 总体积 | 2.2 MB |
+| 总体积 | 4.8 MB |
 
 ```
 source/
@@ -45,28 +45,56 @@ source/
 node -e "const {load}=require('./source/require.js'); const m=load(594); console.log(Object.keys(m))"
 ```
 
+## 闭包解析（closure_N_M → closure_M）
+
+存根 `/* body not rendered: F1217 */` 指向一个已单独反编译的函数，其函数体里的
+`closure_1_M` 需要知道指向谁。反汇编给出确定答案：
+
+```
+GetParentEnvironment r1, 0      -- r1 = 直接父环境
+LoadFromEnvironment r0, r1, 2   -- r0 = r1[2]，渲染为 closure_1_2
+```
+
+而父模块体里 `closure_0 = require`、`closure_1 = dependencyMap`、`closure_2 = false`
+正是这些槽位。所以规则是：**前缀 1 = 直接父环境 = 模块工厂自己的环境，`closure_1_M` → `closure_M`**。
+前缀 2 及以上通向 Metro 运行时环境，`closure_129_M` 这类是反编译器伪迹，都不动。
+
+### 资格审查：不是所有存根都能安全内联
+
+同样的拼写 `closure_1_M`，在一个函数里指父槽位，在另一个函数里可能指**它自己**的环境槽
+（那种函数有自己的 `NewEnvironment`）。盲目内联会静默抓错变量。
+
+所以每个目标先过反汇编三道检查，只有全部通过才内联：
+
+| 条件 | 拒绝数 |
+|---|---|
+| 有自己的环境（`NewEnvironment`/`CreateEnvironment`/`GetEnvironment`） | 16 |
+| 走到了直接父环境之上（`GetParentEnvironment r, N≥1`） | 90 |
+| 完全没有环境操作（833 个，内联也无意义） | 833 |
+| **通过** | **4,943 / 5,882（84%）** |
+
+### 无闸门 vs 有闸门
+
+| | 解决的存根 | 加载数变化 | 结论 |
+|---|---|---|---|
+| 无资格审查 | 8,740 | 916 → **906**（-10） | 净负，规则太宽 |
+| 有资格审查 | 6,123 | 916 → **918**（+2），0 回退 | 净正 |
+
+第一版把 29 个模块弄坏了，根因是内联体引用了目标函数的参数却没声明
+（`arg0 is not defined`）——按目标参数个数补 `var argN` 后降到 22 个；
+上表之后加了资格审查，才回到净正。
+
+### 测量盲区（必须说明）
+
+加载器只能验证**工厂执行期**的错误。有一类失败它看不见：`m0008`/`m0009` 加载成功，
+但 `polyfillGlobal` 在调用时才走进 `defineLazyObjectProperty`，那里被内联改坏了。
+`load()` 返回 ok，线上却会抛。
+
+所以「0 回退、+2」只证明**可见的那类错误**没有增加。惰性路径的行为需要真实
+React Native 运行时才能验证，本机没有。剩下 624 个含存根的文件不是遗漏，是资格
+审查判定为不安全或无从判定的部分。
+
 ## 为什么不是 100%
-
-**95% 的模块（1,121 个）含未内联闭包存根**——`/* body not rendered: F1216 */`，共
-6,012 处。这些存根指向已单独反编译的函数，但函数体用的是 `closure_1_N` 这类跨函数闭包槽位，
-只有"全局闭包上下文"分析才能知道槽位指向谁。`hermes-decomp` 的 `--resolve-closures` 与
-`--deep` 本来干这件事，但它们**只在全包路径上生效，而全包路径在本 bundle 上 panic**
-（见 `docs/DECOMPILATION.md`）。
-
-后果按存根出现在哪而分级：
-
-| 现象 | 模块数 | 原因 |
-|---|---|---|
-| `Cannot read properties of undefined` | 95 | 懒导出的 getter 体是存根，取到 undefined |
-| `Class extends value undefined` | 26 | 父类模块导出是 undefined |
-| `objN.get is not a function` | 18+15+13 | RN 旧版热重载 `require` 助手在存根里 |
-| `HermesBuiltin` 缺失 | 0 | 已提供 6 个方法的垫片 |
-
-已加的垫片只解决真实缺口，不掩盖缺口：`HermesBuiltin` 6 个方法
-（`arraySpread` / `apply` / `applyArguments` / `applyWithNewTarget` / `getMethod` /
-`spawnAsync`）是 Hermes 字节码里没有 JS 对应写法的内建调用；另有 `window` / `self` /
-`global` / `expo` 四个 RN 全局。`VERIFY.json` 逐条记录，没有把失败算成成功。
-
 ## 与原版的差距
 
 | 拿到了 | 拿不到 |
@@ -79,5 +107,8 @@ node -e "const {load}=require('./source/require.js'); const m=load(594); console
 ## 复现
 
 ```bash
-python -B patch/build_source_tree.py decompiled --target source
+python -B patch/build_source_tree.py decompiled --target source \
+    --inline-closures \
+    --tool tools/hermes-decomp/bin/hermes-decomp.exe \
+    --bundle js-tmp/bundle.bin
 ```

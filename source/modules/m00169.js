@@ -9,7 +9,12 @@ module.exports = function f171(global, require, importDefault, importAll, module
       break;
     } else {
       let str = "regeneratorRuntime";
-      let polyfillGlobalResult = polyfillGlobal("regeneratorRuntime", function() { /* body not rendered: F2589 */ });
+      let polyfillGlobalResult = polyfillGlobal("regeneratorRuntime", function() {
+
+  delete closure_0["regeneratorRuntime"];
+  return closure_1(closure_2[2]);
+
+});
       break;
     }
   }

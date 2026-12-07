@@ -4,7 +4,11 @@ module.exports = function f323(global, require, importDefault, importAll, module
   let tmp9;
   closure_0 = require;
   closure_1 = dependencyMap;
-  const obj = { enumerable: true, get() { /* body not rendered: F3480 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(47);
   if (!_module) {
@@ -32,12 +36,36 @@ module.exports = function f323(global, require, importDefault, importAll, module
   }
   const obj8 = {};
   const tmp10 = tmp5.default.isDisableAnimations ? tmp9.default : tmp7.default;
-  Object.defineProperty(obj8, "FlatList", { get: function FlatList() { /* body not rendered: F3481 */ }, set: undefined });
-  Object.defineProperty(obj8, "Image", { get: function Image() { /* body not rendered: F3482 */ }, set: undefined });
-  Object.defineProperty(obj8, "ScrollView", { get: function ScrollView() { /* body not rendered: F3483 */ }, set: undefined });
-  Object.defineProperty(obj8, "SectionList", { get: function SectionList() { /* body not rendered: F3484 */ }, set: undefined });
-  Object.defineProperty(obj8, "Text", { get: function Text() { /* body not rendered: F3485 */ }, set: undefined });
-  Object.defineProperty(obj8, "View", { get: function View() { /* body not rendered: F3486 */ }, set: undefined });
+  Object.defineProperty(obj8, "FlatList", { get: function FlatList() {
+
+  return closure_0(closure_1[3]).default;
+
+}, set: undefined });
+  Object.defineProperty(obj8, "Image", { get: function Image() {
+
+  return closure_0(closure_1[4]).default;
+
+}, set: undefined });
+  Object.defineProperty(obj8, "ScrollView", { get: function ScrollView() {
+
+  return closure_0(closure_1[5]).default;
+
+}, set: undefined });
+  Object.defineProperty(obj8, "SectionList", { get: function SectionList() {
+
+  return closure_0(closure_1[6]).default;
+
+}, set: undefined });
+  Object.defineProperty(obj8, "Text", { get: function Text() {
+
+  return closure_0(closure_1[7]).default;
+
+}, set: undefined });
+  Object.defineProperty(obj8, "View", { get: function View() {
+
+  return closure_0(closure_1[8]).default;
+
+}, set: undefined });
   HermesBuiltin.arraySpread(obj8, tmp10);
   closure_2 = obj8;
 }

@@ -1,9 +1,17 @@
 module.exports = function f401(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp6;
   let tmp8;
-  const obj = { enumerable: true, get() { /* body not rendered: F4084 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "VScrollViewNativeComponent", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F4085 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "VScrollContentViewNativeComponent", obj1);
   const _module = require(396);
   const _module1 = require(397);

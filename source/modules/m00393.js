@@ -24,7 +24,11 @@ module.exports = function f395(global, require, importDefault, importAll, module
     const _Object = Object;
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F4058 */ };
+    obj.get = function get() {
+
+  return closure_29;
+
+};
     Object.defineProperty(exports, "default", obj);
     closure_1 = require(394);
     closure_2 = require(399);
@@ -203,7 +207,24 @@ module.exports = function f395(global, require, importDefault, importAll, module
       if (_module19) {
         const _Object3 = Object;
         const keys = Object.keys(_module19);
-        const item = keys.forEach(() => { /* body not rendered: F8311 */ });
+        const item = keys.forEach(() => {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10382 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
       }
       obj39.default = _module19;
       tmp46 = obj39;
@@ -237,53 +258,210 @@ module.exports = function f395(global, require, importDefault, importAll, module
         tmp1._subscriptionKeyboardDidShow = null;
         tmp1._subscriptionKeyboardDidHide = null;
         tmp1.state = { layoutHeight: null };
-        tmp1.getScrollResponder = function getScrollResponder() { /* body not rendered: F8313 */ };
+        tmp1.getScrollResponder = function getScrollResponder() {
+
+  return closure_0;
+
+};
         tmp1.getScrollableNode = function getScrollableNode() { /* body not rendered: F8314 */ };
         tmp1.getInnerViewNode = function getInnerViewNode() { /* body not rendered: F8315 */ };
-        tmp1.getInnerViewRef = function getInnerViewRef() { /* body not rendered: F8316 */ };
-        tmp1.getNativeScrollRef = function getNativeScrollRef() { /* body not rendered: F8317 */ };
+        tmp1.getInnerViewRef = function getInnerViewRef() {
+
+  return closure_0._innerView.nativeInstance;
+
+};
+        tmp1.getNativeScrollRef = function getNativeScrollRef() {
+
+  return closure_0._scrollView.nativeInstance;
+
+};
         tmp1.scrollTo = function scrollTo() { /* body not rendered: F8318 */ };
         tmp1.scrollToEnd = function scrollToEnd() { /* body not rendered: F8319 */ };
         tmp1.flashScrollIndicators = function flashScrollIndicators() { /* body not rendered: F8320 */ };
         tmp1.scrollResponderScrollNativeHandleToKeyboard = function scrollResponderScrollNativeHandleToKeyboard() { /* body not rendered: F8321 */ };
         tmp1.scrollResponderZoomTo = function scrollResponderZoomTo() { /* body not rendered: F8322 */ };
         tmp1._inputMeasureAndScrollToKeyboard = function _inputMeasureAndScrollToKeyboard() { /* body not rendered: F8323 */ };
-        tmp1._handleScroll = function _handleScroll() { /* body not rendered: F8324 */ };
-        tmp1._handleLayout = function _handleLayout() { /* body not rendered: F8325 */ };
-        tmp1._handleContentOnLayout = function _handleContentOnLayout() { /* body not rendered: F8326 */ };
+        tmp1._handleScroll = function _handleScroll() {
+  var arg0;
+
+  let tmp;
+  try {
+    tmp = closure_0;
+    closure_0._observedScrollSinceBecomingResponder = true;
+  } catch (e) {
+    if (tmp.props.onScroll) {
+      const props = tmp.props;
+      props.onScroll(arg0);
+    }
+  }
+
+};
+        tmp1._handleLayout = function _handleLayout() {
+  var arg0;
+
+  let obj;
+  let props;
+  try {
+    obj = closure_0;
+    props = closure_0.props;
+  } catch (e) {
+    if (props.invertStickyHeaders >= true) {
+      const obj1 = { layoutHeight: null };
+      obj1.layoutHeight = arg0.nativeEvent.layout.height;
+      obj.setState(obj1);
+    }
+    if (obj.props.onLayout) {
+      const props2 = obj.props;
+      props2.onLayout(arg0);
+    }
+  }
+
+};
+        tmp1._handleContentOnLayout = function _handleContentOnLayout() {
+  var arg0;
+
+  if (closure_0.props.onContentSizeChange) {
+    const props = closure_0.props;
+    props.onContentSizeChange(tmp, tmp2);
+  }
+
+};
         closure_129_0 = function() { /* body not rendered: F8327 */ };
         closure_129_1 = undefined;
         obj = { getForwardingRef: closure_21.default(() => { /* body not rendered: F8312 */ }), nativeInstance: null, publicInstance: null };
         closure_129_1 = obj;
         tmp1._innerView = obj;
-        closure_130_0 = () => { /* body not rendered: F8328 */ };
+        closure_130_0 = () => {
+  var arg0;
+
+  const obj = { getScrollResponder: closure_0.getScrollResponder, getScrollableNode: closure_0.getScrollableNode, getInnerViewNode: closure_0.getInnerViewNode, getInnerViewRef: closure_0.getInnerViewRef, getNativeScrollRef: closure_0.getNativeScrollRef, scrollTo: closure_0.scrollTo, scrollToEnd: closure_0.scrollToEnd, flashScrollIndicators: closure_0.flashScrollIndicators, scrollResponderZoomTo: closure_0.scrollResponderZoomTo, scrollResponderScrollNativeHandleToKeyboard: closure_0.scrollResponderScrollNativeHandleToKeyboard };
+  return Object.assign(arg0, obj);
+
+};
         closure_130_1 = undefined;
         obj1 = { getForwardingRef: closure_21.default(() => { /* body not rendered: F8312 */ }), nativeInstance: null, publicInstance: null };
         closure_130_1 = obj1;
         tmp1._scrollView = obj1;
-        tmp1.scrollResponderKeyboardWillShow = function scrollResponderKeyboardWillShow() { /* body not rendered: F8329 */ };
-        tmp1.scrollResponderKeyboardWillHide = function scrollResponderKeyboardWillHide() { /* body not rendered: F8330 */ };
-        tmp1.scrollResponderKeyboardDidShow = function scrollResponderKeyboardDidShow() { /* body not rendered: F8331 */ };
-        tmp1.scrollResponderKeyboardDidHide = function scrollResponderKeyboardDidHide() { /* body not rendered: F8332 */ };
+        tmp1.scrollResponderKeyboardWillShow = function scrollResponderKeyboardWillShow() {
+  var arg0;
+
+  closure_0._keyboardMetrics = arg0.endCoordinates;
+  if (closure_0.props.onKeyboardWillShow) {
+    const props = closure_0.props;
+    props.onKeyboardWillShow(arg0);
+  }
+
+};
+        tmp1.scrollResponderKeyboardWillHide = function scrollResponderKeyboardWillHide() {
+  var arg0;
+
+  closure_0._keyboardMetrics = null;
+  if (closure_0.props.onKeyboardWillHide) {
+    const props = tmp.props;
+    props.onKeyboardWillHide(arg0);
+  }
+
+};
+        tmp1.scrollResponderKeyboardDidShow = function scrollResponderKeyboardDidShow() {
+  var arg0;
+
+  closure_0._keyboardMetrics = arg0.endCoordinates;
+  if (closure_0.props.onKeyboardDidShow) {
+    const props = closure_0.props;
+    props.onKeyboardDidShow(arg0);
+  }
+
+};
+        tmp1.scrollResponderKeyboardDidHide = function scrollResponderKeyboardDidHide() {
+  var arg0;
+
+  closure_0._keyboardMetrics = null;
+  if (closure_0.props.onKeyboardDidHide) {
+    const props = tmp.props;
+    props.onKeyboardDidHide(arg0);
+  }
+
+};
         tmp1._handleMomentumScrollBegin = function _handleMomentumScrollBegin() { /* body not rendered: F8333 */ };
         tmp1._handleMomentumScrollEnd = function _handleMomentumScrollEnd() { /* body not rendered: F8334 */ };
         tmp1._handleScrollBeginDrag = function _handleScrollBeginDrag() { /* body not rendered: F8335 */ };
         tmp1._handleScrollEndDrag = function _handleScrollEndDrag() { /* body not rendered: F8336 */ };
         tmp1._isAnimating = function _isAnimating() { /* body not rendered: F8337 */ };
-        tmp1._handleResponderGrant = function _handleResponderGrant() { /* body not rendered: F8338 */ };
+        tmp1._handleResponderGrant = function _handleResponderGrant() {
+  var arg0;
+
+  const obj = closure_0;
+  closure_0._observedScrollSinceBecomingResponder = false;
+  if (closure_0.props.onResponderGrant) {
+    const props = obj.props;
+    props.onResponderGrant(arg0);
+  }
+  obj._becameResponderWhileAnimating = obj._isAnimating();
+
+};
         tmp1._handleResponderReject = function _handleResponderReject() { /* body not rendered: F8339 */ };
         tmp1._handleResponderRelease = function _handleResponderRelease() { /* body not rendered: F8340 */ };
-        tmp1._handleResponderTerminationRequest = function _handleResponderTerminationRequest() { /* body not rendered: F8341 */ };
-        tmp1._handleScrollShouldSetResponder = function _handleScrollShouldSetResponder() { /* body not rendered: F8342 */ };
+        tmp1._handleResponderTerminationRequest = function _handleResponderTerminationRequest() {
+
+  return !closure_0._observedScrollSinceBecomingResponder;
+
+};
+        tmp1._handleScrollShouldSetResponder = function _handleScrollShouldSetResponder() {
+
+  if (closure_0.props.disableScrollViewPanResponder >= true) {
+    return false;
+  } else {
+    return tmp._isTouching;
+  }
+
+};
         tmp1._handleStartShouldSetResponder = function _handleStartShouldSetResponder() { /* body not rendered: F8343 */ };
         tmp1._handleStartShouldSetResponderCapture = function _handleStartShouldSetResponderCapture() { /* body not rendered: F8344 */ };
         tmp1._keyboardIsDismissible = function _keyboardIsDismissible() { /* body not rendered: F8345 */ };
-        tmp1._softKeyboardIsDetached = function _softKeyboardIsDetached() { /* body not rendered: F8346 */ };
-        tmp1._keyboardEventsAreUnreliable = function _keyboardEventsAreUnreliable() { /* body not rendered: F8347 */ };
+        tmp1._softKeyboardIsDetached = function _softKeyboardIsDetached() {
+
+  let tmp = closure_0._keyboardMetrics != null;
+  if (tmp) {
+    tmp = closure_0._keyboardMetrics.height === 0;
+  }
+  return tmp;
+
+};
+        tmp1._keyboardEventsAreUnreliable = function _keyboardEventsAreUnreliable() {
+
+  return closure_12.default.Version < 30;
+
+};
         tmp1._handleTouchEnd = function _handleTouchEnd() { /* body not rendered: F8348 */ };
-        tmp1._handleTouchCancel = function _handleTouchCancel() { /* body not rendered: F8349 */ };
-        tmp1._handleTouchStart = function _handleTouchStart() { /* body not rendered: F8350 */ };
-        tmp1._handleTouchMove = function _handleTouchMove() { /* body not rendered: F8351 */ };
+        tmp1._handleTouchCancel = function _handleTouchCancel() {
+  var arg0;
+
+  closure_0._isTouching = false;
+  if (closure_0.props.onTouchCancel) {
+    const props = tmp.props;
+    props.onTouchCancel(arg0);
+  }
+
+};
+        tmp1._handleTouchStart = function _handleTouchStart() {
+  var arg0;
+
+  closure_0._isTouching = true;
+  if (closure_0.props.onTouchStart) {
+    const props = tmp.props;
+    props.onTouchStart(arg0);
+  }
+
+};
+        tmp1._handleTouchMove = function _handleTouchMove() {
+  var arg0;
+
+  if (closure_0.props.onTouchMove) {
+    const props = tmp.props;
+    props.onTouchMove(arg0);
+  }
+
+};
         contentOffset = tmp1.props.contentOffset;
         num = undefined;
         Value = closure_3.default.Value;

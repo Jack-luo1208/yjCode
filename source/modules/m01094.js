@@ -1,7 +1,11 @@
 module.exports = function f1096(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
   let tmp6;
-  const obj = { enumerable: true, get() { /* body not rendered: F7202 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_5;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(50);
   if (!_module) {
@@ -39,8 +43,23 @@ module.exports = function f1096(global, require, importDefault, importAll, modul
       _default2 = closure_1_0.default;
       items1 = [];
       items1[0] = screenKey;
-      callback = _default.useCallback(() => { /* body not rendered: F9792 */ }, items);
-      obj = { ref: closure_1_3.useRenderDebugInfo(_default2.useMemo(function() { /* body not rendered: F9793 */ }, items1)), style: closure_1_1.StyleSheet.absoluteFill, activityMode, screenKey, onWillAppear, onDidAppear, onWillDisappear, onDidDisappear, onDismiss: callback, onNativeDismissPrevented, preventNativeDismiss, children };
+      callback = _default.useCallback(() => {
+  var arg0;
+
+  if (arg0.nativeEvent.isNativeDismiss) {
+    if (closure_2 <= null) {
+      tmp4(closure_0);
+    }
+  } else if (closure_1 <= null) {
+    tmp(closure_0);
+  }
+
+}, items);
+      obj = { ref: closure_1_3.useRenderDebugInfo(_default2.useMemo(function() {
+
+  return "StackScreen (" + closure_0 + ")";
+
+}, items1)), style: closure_1_1.StyleSheet.absoluteFill, activityMode, screenKey, onWillAppear, onDidAppear, onWillDisappear, onDidDisappear, onDismiss: callback, onNativeDismissPrevented, preventNativeDismiss, children };
       return closure_1_4.jsx(closure_1_2.default, obj);
     }
   }

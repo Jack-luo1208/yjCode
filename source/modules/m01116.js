@@ -1,8 +1,16 @@
 module.exports = function f1118(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp3;
   const obj = {};
-  Object.defineProperty(obj, "Stack", { get: function Stack() { /* body not rendered: F7253 */ }, set: undefined });
-  Object.defineProperty(obj, "default", { get: function default_() { /* body not rendered: F7254 */ }, set: undefined });
+  Object.defineProperty(obj, "Stack", { get: function Stack() {
+
+  return closure_0.default;
+
+}, set: undefined });
+  Object.defineProperty(obj, "default", { get: function default_() {
+
+  return closure_1;
+
+}, set: undefined });
   for (const key10015 in obj) {
     let tmp5 = key10015;
     let _Object = Object;

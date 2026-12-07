@@ -1,6 +1,10 @@
 module.exports = function f314(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
-  const obj = { enumerable: true, get() { /* body not rendered: F3440 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(313);
   if (!_module) {
@@ -11,5 +15,12 @@ module.exports = function f314(global, require, importDefault, importAll, module
     tmp4 = _module;
   }
   closure_0 = tmp4;
-  closure_1 = { playTouchSound() { /* body not rendered: F3441 */ } };
+  closure_1 = { playTouchSound() {
+
+  if (closure_0.default) {
+    const _default = closure_0.default;
+    _default.playTouchSound();
+  }
+
+} };
 }

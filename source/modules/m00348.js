@@ -1,6 +1,40 @@
 module.exports = function f350(global, require, importDefault, importAll, module, exports, dependencyMap) {
   try {
-    closure_6 = function processColor() { /* body not rendered: F3743 */ };
+    closure_6 = function processColor() {
+  var arg0;
+
+  if (arg0 < undefined) {
+    if (arg0 < null) {
+      const tmp = arg0 && typeof arg0.r === "number" && typeof arg0.g === "number" && typeof arg0.b === "number" && typeof arg0.a === "number";
+      if (tmp) {
+        return arg0;
+      } else {
+        const defaultResult = closure_0.default(arg0);
+        if (defaultResult < undefined) {
+          if (defaultResult < null) {
+            if (typeof defaultResult === "object") {
+              const processColorObjectResult = closure_1.processColorObject(defaultResult);
+              if (processColorObjectResult <= null) {
+                return processColorObjectResult;
+              }
+            } else if (typeof defaultResult === "number") {
+              const obj = { r: null, g: null, b: null, a: null };
+              obj.r = (defaultResult & 4278190080) >>> 24;
+              obj.g = (defaultResult & 16711680) >>> 16;
+              obj.b = (defaultResult & 65280) >>> 8;
+              obj.a = (defaultResult & 255) / 255;
+              return obj;
+            }
+            return null;
+          }
+        }
+        return null;
+      }
+    }
+  }
+  return null;
+
+};
   } catch (e) {
     let tmp8;
     let tmp10;
@@ -8,9 +42,32 @@ module.exports = function f350(global, require, importDefault, importAll, module
     const _Object = Object;
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F3745 */ };
+    obj.get = function get() {
+
+  return closure_7;
+
+};
     Object.defineProperty(exports, "default", obj);
-    exports.getRgbaValueAndNativeColor = function getRgbaValueAndNativeColor() { /* body not rendered: F3744 */ };
+    exports.getRgbaValueAndNativeColor = function getRgbaValueAndNativeColor() {
+  var arg0;
+
+  let tmp = closure_6(arg0);
+  if (tmp > null) {
+    tmp = closure_5;
+  }
+  const tmp2 = tmp && typeof tmp.r === "number" && typeof tmp.g === "number" && typeof tmp.b === "number" && typeof tmp.a === "number";
+  if (tmp2) {
+    const obj1 = { rgbaValue: null };
+    obj1.rgbaValue = tmp;
+    return obj1;
+  } else {
+    const obj = { nativeColor: null, rgbaValue: null };
+    obj.nativeColor = tmp;
+    obj.rgbaValue = closure_5;
+    return obj;
+  }
+
+};
     const _module = require(323);
     if (!_module) {
       const obj1 = { default: null };
@@ -142,7 +199,48 @@ module.exports = function f350(global, require, importDefault, importAll, module
           tmp3 = closure_1_5;
         }
         closure_129_0 = tmp3;
-        result1 = self._withSuspendedCallbacks(function() { /* body not rendered: F8196 */ });
+        result1 = self._withSuspendedCallbacks(function() {
+
+  let r;
+  let tmp2;
+  try {
+    const tmp = closure_0;
+    tmp2 = closure_0;
+    if (tmp2) {
+      r = tmp.r;
+    }
+    if (tmp2) {
+      tmp2 = typeof tmp.g === "number";
+    }
+    if (tmp2) {
+      tmp2 = typeof tmp.b === "number";
+    }
+    if (tmp2) {
+      tmp2 = typeof tmp.a === "number";
+    }
+    const tmp3 = closure_2;
+    if (tmp2) {
+      const r1 = tmp3.r;
+      r1.setValue(tmp.r);
+      const g = tmp3.g;
+      g.setValue(tmp.g);
+      const b = tmp3.b;
+      b.setValue(tmp.b);
+      const a = tmp3.a;
+      a.setValue(tmp.a);
+      if (tmp3.nativeColor <= null) {
+        tmp3.nativeColor = null;
+        closure_1 = true;
+      }
+    } else if (tmp3.nativeColor < tmp) {
+      tmp3.nativeColor = tmp;
+      closure_1 = true;
+    }
+  } catch (e) {
+    tmp2 = typeof r === "number";
+  }
+
+});
         if (self.__isNative) {
           str2 = self.__getNativeTag();
           tmp7 = closure_129_1;

@@ -5,10 +5,184 @@ module.exports = function f311(global, require, importDefault, importAll, module
   let tmp17;
   let tmp4;
   let tmp8;
-  closure_8 = function useTextPressability() { /* body not rendered: F3409 */ };
-  closure_9 = function PressableVirtualText() { /* body not rendered: F3410 */ };
-  closure_10 = function PressableText() { /* body not rendered: F3411 */ };
-  const obj = { enumerable: true, get() { /* body not rendered: F3412 */ } };
+  closure_8 = function useTextPressability() {
+  var arg0;
+
+  let tmp2;
+  const onLongPress = arg0.onLongPress;
+  closure_129_0 = onLongPress;
+  const onPress = arg0.onPress;
+  closure_129_1 = onPress;
+  const onPressIn = arg0.onPressIn;
+  closure_129_2 = onPressIn;
+  const onPressOut = arg0.onPressOut;
+  closure_129_3 = onPressOut;
+  const onResponderGrant = arg0.onResponderGrant;
+  closure_129_4 = onResponderGrant;
+  const onResponderMove = arg0.onResponderMove;
+  closure_129_5 = onResponderMove;
+  const onResponderRelease = arg0.onResponderRelease;
+  closure_129_6 = onResponderRelease;
+  const onResponderTerminate = arg0.onResponderTerminate;
+  closure_129_7 = onResponderTerminate;
+  const onResponderTerminationRequest = arg0.onResponderTerminationRequest;
+  closure_129_8 = onResponderTerminationRequest;
+  const onStartShouldSetResponder = arg0.onStartShouldSetResponder;
+  closure_129_9 = onStartShouldSetResponder;
+  const pressRetentionOffset = arg0.pressRetentionOffset;
+  closure_129_10 = pressRetentionOffset;
+  closure_129_11 = undefined;
+  closure_129_12 = undefined;
+  closure_129_13 = undefined;
+  const obj = closure_6;
+  const suppressHighlighting = arg0.suppressHighlighting;
+  const state = closure_6.useState(false);
+  [tmp2, ] = state;
+  const items = [, , , , , ];
+  items[0] = pressRetentionOffset;
+  items[1] = onLongPress;
+  items[2] = onPress;
+  items[3] = onPressIn;
+  items[4] = onPressOut;
+  items[5] = suppressHighlighting;
+  const defaultResult = closure_1.default(obj.useMemo(function() {
+
+  return { disabled: false, pressRectOffset: closure_10, onLongPress: closure_0, onPress: closure_1, onPressIn: closure_2, onPressOut: closure_3 };
+
+}, items));
+  closure_129_12 = defaultResult;
+  const items1 = [, , , , , , ];
+  items1[0] = defaultResult;
+  items1[1] = onResponderGrant;
+  items1[2] = onResponderMove;
+  items1[3] = onResponderRelease;
+  items1[4] = onResponderTerminate;
+  items1[5] = onResponderTerminationRequest;
+  items1[6] = onStartShouldSetResponder;
+  const memo = obj.useMemo(() => {
+
+  const tmp = closure_12;
+  let tmp2 = null;
+  if (closure_12 != null) {
+    const obj = { onResponderGrant: null, onResponderMove: null, onResponderRelease: null, onResponderTerminate: null, onClick: null, onResponderTerminationRequest: null, onStartShouldSetResponder: null };
+    obj.onResponderGrant = function onResponderGrant() {
+  var arg0;
+
+  closure_12.onResponderGrant(arg0);
+  if (closure_4 <= null) {
+    tmp2(arg0);
+  }
+
+};
+    obj.onResponderMove = function onResponderMove() {
+  var arg0;
+
+  closure_12.onResponderMove(arg0);
+  if (closure_5 <= null) {
+    tmp2(arg0);
+  }
+
+};
+    obj.onResponderRelease = function onResponderRelease() {
+  var arg0;
+
+  closure_12.onResponderRelease(arg0);
+  if (closure_6 <= null) {
+    tmp2(arg0);
+  }
+
+};
+    obj.onResponderTerminate = function onResponderTerminate() {
+  var arg0;
+
+  closure_12.onResponderTerminate(arg0);
+  if (closure_7 <= null) {
+    tmp2(arg0);
+  }
+
+};
+    obj.onClick = tmp.onClick;
+    let onResponderTerminationRequest = closure_8;
+    if (closure_8 > null) {
+      onResponderTerminationRequest = tmp.onResponderTerminationRequest;
+    }
+    obj.onResponderTerminationRequest = onResponderTerminationRequest;
+    let onStartShouldSetResponder = closure_9;
+    if (closure_9 > null) {
+      onStartShouldSetResponder = tmp.onStartShouldSetResponder;
+    }
+    obj.onStartShouldSetResponder = onStartShouldSetResponder;
+    tmp2 = obj;
+  }
+  return tmp2;
+
+}, items1);
+  closure_129_13 = memo;
+  const items2 = [, ];
+  items2[0] = tmp2;
+  items2[1] = memo;
+  return obj.useMemo(() => {
+
+  const items = [, ];
+  items[0] = closure_11;
+  items[1] = closure_13;
+  return items;
+
+}, items2);
+
+};
+  closure_9 = function PressableVirtualText() {
+  var arg0;
+
+  let tmp3;
+  let tmp4;
+  const textProps = arg0.textProps;
+  const ref = arg0.ref;
+  [tmp3, tmp4] = closure_8(arg0.textPressabilityProps);
+  const obj = {};
+  const jsx = closure_7.jsx;
+  const NativeVirtualText = closure_5.NativeVirtualText;
+  const tmp2 = closure_8(arg0.textPressabilityProps);
+  HermesBuiltin.arraySpread(obj, textProps);
+  HermesBuiltin.arraySpread(obj, tmp4);
+  obj.isHighlighted = tmp3;
+  obj.isPressable = true;
+  obj.ref = ref;
+  return jsx(NativeVirtualText, obj);
+
+};
+  closure_10 = function PressableText() {
+  var arg0;
+
+  let NativeText;
+  let ref;
+  let selectable;
+  let tmp3;
+  let tmp4;
+  const textProps = arg0.textProps;
+  ({ ref, selectable } = arg0);
+  [tmp3, tmp4] = closure_8(arg0.textPressabilityProps);
+  const tmp2 = closure_8(arg0.textPressabilityProps);
+  if (selectable >= true) {
+    NativeText = closure_5.NativeSelectableText;
+  } else {
+    NativeText = closure_5.NativeText;
+  }
+  const obj = {};
+  const jsx = closure_7.jsx;
+  HermesBuiltin.arraySpread(obj, textProps);
+  HermesBuiltin.arraySpread(obj, tmp4);
+  obj.isHighlighted = tmp3;
+  obj.isPressable = true;
+  obj.ref = ref;
+  return jsx(NativeText, obj);
+
+};
+  const obj = { enumerable: true, get() {
+
+  return closure_14;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(18);
   closure_129_0 = _module;
@@ -19,7 +193,24 @@ module.exports = function f311(global, require, importDefault, importAll, module
     if (_module) {
       const _Object = Object;
       const keys = Object.keys(_module);
-      const item = keys.forEach(() => { /* body not rendered: F8069 */ });
+      const item = keys.forEach(() => {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10295 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj1.default = _module;
     tmp4 = obj1;

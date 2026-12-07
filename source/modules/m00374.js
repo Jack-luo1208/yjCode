@@ -1,6 +1,10 @@
 module.exports = function f376(global, require, importDefault, importAll, module, exports, dependencyMap) {
   closure_0 = global;
-  const obj = { enumerable: true, get() { /* body not rendered: F3962 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_5;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(375);
   closure_1 = function Info() { /* body not rendered: F3963 */ };
@@ -82,7 +86,12 @@ module.exports = function f376(global, require, importDefault, importAll, module
             obj.total_time_spent = diff;
             closure_129_0 = obj;
             tmp7 = closure_1_2;
-            item = closure_1_2.forEach(function() { /* body not rendered: F8262 */ });
+            item = closure_1_2.forEach(function() {
+  var arg0;
+
+  return arg0(closure_0);
+
+});
             _resetDataResult1 = self._resetData();
             return;
           }

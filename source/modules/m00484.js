@@ -8,7 +8,11 @@ module.exports = function f486(global, require, importDefault, importAll, module
     defineProperty(exports, "__esModule", { value: true });
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F4369 */ };
+    obj.get = function get() {
+
+  return closure_1;
+
+};
     Object.defineProperty(exports, "default", obj);
     const _module = require(485);
     if (!_module) {
@@ -20,8 +24,23 @@ module.exports = function f486(global, require, importDefault, importAll, module
     }
     closure_0 = tmp8;
     const obj4 = { getString: null, setString: null };
-    obj4.getString = function getString() { /* body not rendered: F4370 */ };
-    obj4.setString = function setString() { /* body not rendered: F4371 */ };
+    obj4.getString = function getString() {
+
+  const _default = closure_0.default;
+  return _default.getString();
+
+};
+    obj4.setString = function setString() {
+  var arg0;
+
+  let setString;
+  try {
+    setString = closure_0.default.setString;
+  } catch (e) {
+    setString(arg0);
+  }
+
+};
     closure_1 = obj4;
   }
 }

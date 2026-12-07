@@ -1,9 +1,25 @@
 module.exports = function f991(global, require, importDefault, importAll, module, exports, dependencyMap) {
   const obj = {};
-  Object.defineProperty(obj, "StackScreenBackButton", { get: function StackScreenBackButton() { /* body not rendered: F6662 */ }, set: undefined });
-  Object.defineProperty(obj, "StackScreenTitle", { get: function StackScreenTitle() { /* body not rendered: F6663 */ }, set: undefined });
-  Object.defineProperty(obj, "appendStackScreenBackButtonPropsToOptions", { get: function appendStackScreenBackButtonPropsToOptions() { /* body not rendered: F6664 */ }, set: undefined });
-  Object.defineProperty(obj, "appendStackScreenTitlePropsToOptions", { get: function appendStackScreenTitlePropsToOptions() { /* body not rendered: F6665 */ }, set: undefined });
+  Object.defineProperty(obj, "StackScreenBackButton", { get: function StackScreenBackButton() {
+
+  return closure_1.StackScreenBackButton;
+
+}, set: undefined });
+  Object.defineProperty(obj, "StackScreenTitle", { get: function StackScreenTitle() {
+
+  return closure_0.StackScreenTitle;
+
+}, set: undefined });
+  Object.defineProperty(obj, "appendStackScreenBackButtonPropsToOptions", { get: function appendStackScreenBackButtonPropsToOptions() {
+
+  return closure_1.appendStackScreenBackButtonPropsToOptions;
+
+}, set: undefined });
+  Object.defineProperty(obj, "appendStackScreenTitlePropsToOptions", { get: function appendStackScreenTitlePropsToOptions() {
+
+  return closure_0.appendStackScreenTitlePropsToOptions;
+
+}, set: undefined });
   for (const key10019 in obj) {
     let tmp2 = key10019;
     let _Object = Object;

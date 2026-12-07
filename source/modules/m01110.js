@@ -1,7 +1,15 @@
 module.exports = function f1112(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F7239 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "default", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F7240 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "__INTERNAL_VIEW_CONFIG", obj1);
   const _module = require(300);
   const _module1 = require(59);
@@ -12,5 +20,9 @@ module.exports = function f1112(global, require, importDefault, importAll, modul
   HermesBuiltin.arraySpread(obj7, ConditionallyIgnoredEventHandlers({ onWillAppear: true, onDidAppear: true, onWillDisappear: true, onDidDisappear: true, onDismiss: true, onNativeDismiss: true, onNativeDismissPrevented: true, onDetentChanged: true, onSyncFlush: true }));
   obj6.validAttributes = obj7;
   closure_0 = obj6;
-  closure_1 = _module1.get("RNSFormSheetHost", () => { /* body not rendered: F7241 */ });
+  closure_1 = _module1.get("RNSFormSheetHost", () => {
+
+  return closure_0;
+
+});
 }

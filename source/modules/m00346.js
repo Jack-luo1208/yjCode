@@ -2,7 +2,11 @@ module.exports = function f348(global, require, importDefault, importAll, module
   let tmp4;
   let tmp7;
   let tmp9;
-  const obj = { enumerable: true, get() { /* body not rendered: F3726 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(323);
   if (!_module) {
@@ -103,9 +107,18 @@ module.exports = function f348(global, require, importDefault, importAll, module
     __getValueWithStaticTransforms(global) {
       closure_129_0 = [];
       _transforms = this._transforms;
-      closure_0 = () => { /* body not rendered: F8191 */ };
+      closure_0 = () => {
+  var arg0;
+
+  closure_0.push(arg0.__getValue());
+
+};
       mapped = _transforms.map(() => { /* body not rendered: F8189 */ });
-      closure_130_0 = () => { /* body not rendered: F8192 */ };
+      closure_130_0 = () => {
+
+  return closure_0.shift();
+
+};
       return global.map(() => { /* body not rendered: F8189 */ });
     }
     __getAnimatedValue() {

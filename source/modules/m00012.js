@@ -1,5 +1,9 @@
 module.exports = function f14(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F1241 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "default", obj);
   closure_1 = undefined;
   closure_2 = _x;
@@ -155,16 +159,83 @@ module.exports = function f14(global, require, importDefault, importAll, module,
   }
   const prototype = DOMRectReadOnly.prototype;
   const _module = require(11);
-  Object.defineProperty(prototype, "x", { get: function x() { /* body not rendered: F1243 */ }, set: undefined });
-  Object.defineProperty(prototype, "y", { get: function y() { /* body not rendered: F1244 */ }, set: undefined });
-  Object.defineProperty(prototype, "width", { get: function width() { /* body not rendered: F1245 */ }, set: undefined });
-  Object.defineProperty(prototype, "height", { get: function height() { /* body not rendered: F1246 */ }, set: undefined });
-  Object.defineProperty(prototype, "top", { get: function top() { /* body not rendered: F1247 */ }, set: undefined });
-  Object.defineProperty(prototype, "right", { get: function right() { /* body not rendered: F1248 */ }, set: undefined });
-  Object.defineProperty(prototype, "bottom", { get: function bottom() { /* body not rendered: F1249 */ }, set: undefined });
-  Object.defineProperty(prototype, "left", { get: function left() { /* body not rendered: F1250 */ }, set: undefined });
+  Object.defineProperty(prototype, "x", { get: function x() {
+
+  return this[closure_2];
+
+}, set: undefined });
+  Object.defineProperty(prototype, "y", { get: function y() {
+
+  return this[closure_3];
+
+}, set: undefined });
+  Object.defineProperty(prototype, "width", { get: function width() {
+
+  return this[closure_4];
+
+}, set: undefined });
+  Object.defineProperty(prototype, "height", { get: function height() {
+
+  return this[closure_5];
+
+}, set: undefined });
+  Object.defineProperty(prototype, "top", { get: function top() {
+
+  const tmp = this[closure_5];
+  const tmp2 = this[closure_3];
+  return tmp < 0 ? tmp2 + tmp : tmp2;
+
+}, set: undefined });
+  Object.defineProperty(prototype, "right", { get: function right() {
+
+  const tmp = this[closure_4];
+  const tmp2 = this[closure_2];
+  return tmp < 0 ? tmp2 : tmp2 + tmp;
+
+}, set: undefined });
+  Object.defineProperty(prototype, "bottom", { get: function bottom() {
+
+  const tmp = this[closure_5];
+  const tmp2 = this[closure_3];
+  return tmp < 0 ? tmp2 : tmp2 + tmp;
+
+}, set: undefined });
+  Object.defineProperty(prototype, "left", { get: function left() {
+
+  const tmp = this[closure_4];
+  const tmp2 = this[closure_2];
+  return tmp < 0 ? tmp2 + tmp : tmp2;
+
+}, set: undefined });
   closure_1 = DOMRectReadOnly;
   closure_0 = DOMRectReadOnly;
-  const obj1 = { clone() { /* body not rendered: F1261 */ } };
+  const obj1 = { clone() {
+  var arg0;
+
+  let height;
+  let width;
+  let x;
+  let y;
+  ({ x, y, width, height } = arg0);
+  const tmp = closure_0;
+  if (typeof closure_0 !== "function") {
+    const merged = Object.assign();
+  }
+  const obj = Object.create(tmp.prototype);
+  if (closure_2 in obj) {
+    const merged1 = Object.assign();
+  } else {
+    obj[undefined] = tmp2;
+    obj[undefined] = closure_3;
+    obj[undefined] = closure_4;
+    obj[undefined] = closure_5;
+    obj.__setInternalX(x);
+    obj.__setInternalY(y);
+    obj.__setInternalWidth(width);
+    obj.__setInternalHeight(height);
+    return obj;
+  }
+
+} };
   _module.setPlatformObject(DOMRectReadOnly, obj1);
 }

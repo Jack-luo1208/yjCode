@@ -1,9 +1,21 @@
 module.exports = function f457(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F4279 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "default", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F4280 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "__INTERNAL_VIEW_CONFIG", obj1);
-  const obj8 = { enumerable: true, get() { /* body not rendered: F4281 */ } };
+  const obj8 = { enumerable: true, get() {
+
+  return closure_3;
+
+} };
   Object.defineProperty(exports, "Commands", obj8);
   const _module = require(111);
   const _module1 = require(305);
@@ -18,6 +30,23 @@ module.exports = function f457(global, require, importDefault, importAll, module
   HermesBuiltin.arraySpread(obj11, ConditionallyIgnoredEventHandlers({ onChange: true }));
   obj9.validAttributes = obj11;
   closure_1 = obj9;
-  closure_2 = _module3.get("AndroidSwitch", function() { /* body not rendered: F4282 */ });
-  closure_3 = { setNativeValue() { /* body not rendered: F4283 */ } };
+  closure_2 = _module3.get("AndroidSwitch", function() {
+
+  return closure_1;
+
+});
+  closure_3 = { setNativeValue() {
+  var arg0, arg1;
+
+  let items;
+  let tmp;
+  try {
+    items = [];
+    items[0] = arg1;
+    tmp = closure_0;
+  } catch (e) {
+    tmp(arg0, "setNativeValue", items);
+  }
+
+} };
 }

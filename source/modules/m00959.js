@@ -1,14 +1,49 @@
 module.exports = function f961(global, require, importDefault, importAll, module, exports, dependencyMap) {
   closure_0 = require;
   closure_1 = dependencyMap;
-  closure_2 = function _react() { /* body not rendered: F6534 */ };
-  closure_4 = function useToolbarPlacement() { /* body not rendered: F6535 */ };
-  closure_6 = function useToolbarColors() { /* body not rendered: F6536 */ };
+  closure_2 = function _react() {
+
+  const tmp = closure_0(closure_1[0]);
+  closure_129_0 = tmp;
+  closure_2 = function _react() {
+
+  return closure_0;
+
+};
+  return tmp;
+
+};
+  closure_4 = function useToolbarPlacement() {
+
+  return closure_2().useContext(closure_3);
+
+};
+  closure_6 = function useToolbarColors() {
+
+  return closure_2().useContext(closure_5);
+
+};
   const obj = {};
-  Object.defineProperty(obj, "ToolbarColorContext", { get: function ToolbarColorContext() { /* body not rendered: F6537 */ }, set: undefined });
-  Object.defineProperty(obj, "ToolbarPlacementContext", { get: function ToolbarPlacementContext() { /* body not rendered: F6538 */ }, set: undefined });
-  Object.defineProperty(obj, "useToolbarColors", { get: function useToolbarColors() { /* body not rendered: F6539 */ }, set: undefined });
-  Object.defineProperty(obj, "useToolbarPlacement", { get: function useToolbarPlacement() { /* body not rendered: F6540 */ }, set: undefined });
+  Object.defineProperty(obj, "ToolbarColorContext", { get: function ToolbarColorContext() {
+
+  return closure_5;
+
+}, set: undefined });
+  Object.defineProperty(obj, "ToolbarPlacementContext", { get: function ToolbarPlacementContext() {
+
+  return closure_3;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useToolbarColors", { get: function useToolbarColors() {
+
+  return closure_6;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useToolbarPlacement", { get: function useToolbarPlacement() {
+
+  return closure_4;
+
+}, set: undefined });
   for (const key10024 in obj) {
     let tmp3 = key10024;
     let obj1 = { enumerable: true, get: null };

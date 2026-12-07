@@ -7,11 +7,19 @@ module.exports = function f511(global, require, importDefault, importAll, module
     defineProperty(exports, "__esModule", { value: true });
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F4468 */ };
+    obj.get = function get() {
+
+  return closure_0;
+
+};
     Object.defineProperty(exports, "default", obj);
     const _Object3 = Object;
     const obj1 = { enumerable: true, get: null };
-    obj1.get = function get() { /* body not rendered: F4469 */ };
+    obj1.get = function get() {
+
+  return closure_1;
+
+};
     Object.defineProperty(exports, "version", obj1);
     class ReactNativeVersion {
       static getVersionString() {

@@ -8,7 +8,11 @@ module.exports = function f49(global, require, importDefault, importAll, module,
     defineProperty(exports, "__esModule", { value: true });
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F1595 */ };
+    obj.get = function get() {
+
+  return closure_1;
+
+};
     Object.defineProperty(exports, "default", obj);
     const _module = require(48);
     if (!_module) {
@@ -21,7 +25,16 @@ module.exports = function f49(global, require, importDefault, importAll, module,
     closure_0 = tmp8;
     const obj4 = { __constants: null, OS: "android" };
     Object.defineProperty(obj4, "Version", { get: function Version() { /* body not rendered: F1596 */ }, set: undefined });
-    Object.defineProperty(obj4, "constants", { get: function constants() { /* body not rendered: F1597 */ }, set: undefined });
+    Object.defineProperty(obj4, "constants", { get: function constants() {
+
+  const self = this;
+  if (this.__constants > null) {
+    const _default = closure_0.default;
+    self.__constants = _default.getConstants();
+  }
+  return self.__constants;
+
+}, set: undefined });
     Object.defineProperty(obj4, "isTesting", { get: function isTesting() { /* body not rendered: F1598 */ }, set: undefined });
     Object.defineProperty(obj4, "isDisableAnimations", { get: function isDisableAnimations() { /* body not rendered: F1599 */ }, set: undefined });
     Object.defineProperty(obj4, "isTV", { get: function isTV() { /* body not rendered: F1600 */ }, set: undefined });

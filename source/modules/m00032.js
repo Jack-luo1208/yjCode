@@ -1,5 +1,9 @@
 module.exports = function f34(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F1482 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(11);
   const _module1 = require(33);
@@ -143,15 +147,44 @@ module.exports = function f34(global, require, importDefault, importAll, module,
   closure_10 = _module1.TARGET_KEY;
   Object.defineProperty(prototype, "bubbles", { get: function bubbles() { /* body not rendered: F1484 */ }, set: undefined });
   Object.defineProperty(prototype, "cancelable", { get: function cancelable() { /* body not rendered: F1485 */ }, set: undefined });
-  Object.defineProperty(prototype, "cancelBubble", { get: function cancelBubble() { /* body not rendered: F1486 */ }, set: undefined });
-  Object.defineProperty(prototype, "cancelBubble", { get: undefined, set: function cancelBubble() { /* body not rendered: F1487 */ } });
+  Object.defineProperty(prototype, "cancelBubble", { get: function cancelBubble() {
+
+  return closure_0.getStopPropagationFlag(this);
+
+}, set: undefined });
+  Object.defineProperty(prototype, "cancelBubble", { get: undefined, set: function cancelBubble() {
+  var arg0;
+
+  const tmp = arg0;
+  if (tmp) {
+    const self = this;
+    const result = closure_0.setStopPropagationFlag(this, true);
+  }
+
+} });
   Object.defineProperty(prototype, "composed", { get: function composed() { /* body not rendered: F1488 */ }, set: undefined });
   Object.defineProperty(prototype, "rnIsDirect", { get: function rnIsDirect() { /* body not rendered: F1489 */ }, set: undefined });
-  Object.defineProperty(prototype, "currentTarget", { get: function currentTarget() { /* body not rendered: F1490 */ }, set: undefined });
+  Object.defineProperty(prototype, "currentTarget", { get: function currentTarget() {
+
+  return closure_0.getCurrentTarget(this);
+
+}, set: undefined });
   Object.defineProperty(prototype, "defaultPrevented", { get: function defaultPrevented() { /* body not rendered: F1491 */ }, set: undefined });
-  Object.defineProperty(prototype, "eventPhase", { get: function eventPhase() { /* body not rendered: F1492 */ }, set: undefined });
-  Object.defineProperty(prototype, "isTrusted", { get: function isTrusted() { /* body not rendered: F1493 */ }, set: undefined });
-  Object.defineProperty(prototype, "target", { get: function target() { /* body not rendered: F1494 */ }, set: undefined });
+  Object.defineProperty(prototype, "eventPhase", { get: function eventPhase() {
+
+  return closure_0.getEventPhase(this);
+
+}, set: undefined });
+  Object.defineProperty(prototype, "isTrusted", { get: function isTrusted() {
+
+  return closure_0.getIsTrusted(this);
+
+}, set: undefined });
+  Object.defineProperty(prototype, "target", { get: function target() {
+
+  return closure_0.getTarget(this);
+
+}, set: undefined });
   Object.defineProperty(prototype, "timeStamp", { get: function timeStamp() { /* body not rendered: F1495 */ }, set: undefined });
   Object.defineProperty(prototype, "type", { get: function type() { /* body not rendered: F1496 */ }, set: undefined });
   closure_2 = Event;

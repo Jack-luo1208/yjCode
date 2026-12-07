@@ -1,6 +1,10 @@
 module.exports = function f88(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
-  const obj = { enumerable: true, get() { /* body not rendered: F1828 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "default", obj);
   closure_0 = require(26);
   const _module = require(87);
@@ -20,7 +24,11 @@ module.exports = function f88(global, require, importDefault, importAll, module,
       closure_2 = this;
       closure_1 = global;
       closure_0 = HermesBuiltin.apply(1);
-      traceResult = closure_0.trace(() => { /* body not rendered: F7753 */ }, () => { /* body not rendered: F7754 */ });
+      traceResult = closure_0.trace(() => {
+
+  return "RCTDeviceEventEmitter.emit#" + closure_1;
+
+}, () => { /* body not rendered: F7754 */ });
       return;
     }
   }

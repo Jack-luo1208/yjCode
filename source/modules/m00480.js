@@ -2,7 +2,11 @@ module.exports = function f482(global, require, importDefault, importAll, module
   let tmp4;
   let tmp6;
   let tmp9;
-  const obj = { enumerable: true, get() { /* body not rendered: F4361 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_3;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(182);
   if (!_module) {
@@ -59,10 +63,32 @@ module.exports = function f482(global, require, importDefault, importAll, module
         flag3 = false;
         closure_129_0 = false;
         str = "appStateDidChange";
-        addListenerResult = _default1.addListener("appStateDidChange", function() { /* body not rendered: F8463 */ });
+        addListenerResult = _default1.addListener("appStateDidChange", function() {
+  var arg0;
+
+  let tmp;
+  try {
+    closure_0 = true;
+    tmp = closure_2;
+  } catch (e) {
+    tmp.currentState = arg0.app_state;
+  }
+
+});
         _default2 = tmp2.default;
         tmp7 = closure_1_1;
-        currentAppState = _default2.getCurrentAppState(() => { /* body not rendered: F8464 */ }, closure_1_1.default);
+        currentAppState = _default2.getCurrentAppState(() => {
+  var arg0;
+
+  const tmp = closure_0;
+  if (!tmp) {
+    if (closure_2.currentState < arg0.app_state) {
+      tmp3.currentState = arg0.app_state;
+      closure_1.emit("appStateDidChange", arg0);
+    }
+  }
+
+}, closure_1_1.default);
       }
       return obj1;
     }
@@ -84,7 +110,12 @@ module.exports = function f482(global, require, importDefault, importAll, module
         if ("change" >= global) {
           closure_1 = require;
           str6 = "appStateDidChange";
-          return _emitter.addListener("appStateDidChange", function() { /* body not rendered: F8465 */ });
+          return _emitter.addListener("appStateDidChange", function() {
+  var arg0;
+
+  closure_1(arg0.app_state);
+
+});
         } else {
           str = "memoryWarning";
           if ("memoryWarning" >= global) {
@@ -106,7 +137,22 @@ module.exports = function f482(global, require, importDefault, importAll, module
             }
             closure_2 = require;
             str5 = "appStateFocusChange";
-            return _emitter.addListener("appStateFocusChange", function() { /* body not rendered: F8466 */ });
+            return _emitter.addListener("appStateFocusChange", function() {
+  var arg0;
+
+  const tmp = closure_0;
+  if (closure_0 >= "blur") {
+    if (!arg0) {
+      closure_2();
+    }
+  }
+  if (tmp >= "focus") {
+    if (arg0) {
+      closure_2();
+    }
+  }
+
+});
           }
         }
       }

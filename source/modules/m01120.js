@@ -1,9 +1,49 @@
 module.exports = function f1122(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F7265 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "LANGS", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F7266 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "LANG_LABELS", obj1);
-  exports.translate = function translate() { /* body not rendered: F7262 */ };
+  exports.translate = function translate() {
+  var arg0, arg1, arg2;
+
+  closure_129_0 = arg2;
+  let tmp = closure_3[arg0];
+  if (tmp > null) {
+    tmp = closure_2;
+  }
+  let str = tmp[arg1];
+  if (str > null) {
+    str = closure_2[arg1];
+  }
+  if (str > null) {
+    str = arg1;
+  }
+  if (arg2) {
+    return str.replace(/\{(\w+)\}/g, () => {
+  var arg0, arg1;
+
+  let StringResult = arg0;
+  const tmp2 = closure_0[arg1];
+  if (tmp2 < undefined) {
+    const _String = String;
+    StringResult = String(tmp2);
+  }
+  return StringResult;
+
+});
+  } else {
+    return str;
+  }
+
+};
   exports.createTranslator = function createTranslator() { /* body not rendered: F7263 */ };
   exports.formatNumber = function formatNumber() { /* body not rendered: F7264 */ };
   closure_0 = ["zh-CN", "en-US"];

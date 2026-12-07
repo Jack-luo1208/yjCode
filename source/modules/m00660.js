@@ -4,7 +4,11 @@ module.exports = function f662(global, require, importDefault, importAll, module
   } catch (e) {
     const _Object = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F5149 */ };
+    obj.get = function get() {
+
+  return closure_0;
+
+};
     Object.defineProperty(exports, "findFocusedRoute", obj);
   }
 }

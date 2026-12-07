@@ -2,7 +2,11 @@ module.exports = function f339(global, require, importDefault, importAll, module
   let tmp4;
   let tmp6;
   let tmp9;
-  const obj = { enumerable: true, get() { /* body not rendered: F3627 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_5;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(323);
   if (!_module) {
@@ -22,7 +26,24 @@ module.exports = function f339(global, require, importDefault, importAll, module
     if (_module1) {
       const _Object = Object;
       const keys = Object.keys(_module1);
-      const item = keys.forEach(function() { /* body not rendered: F8174 */ });
+      const item = keys.forEach(function() {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10332 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj5.default = _module1;
     tmp6 = obj5;
@@ -40,7 +61,13 @@ module.exports = function f339(global, require, importDefault, importAll, module
   }
   closure_2 = tmp9;
   closure_3 = 1;
-  closure_4 = function _assertNativeAnimatedModule() { /* body not rendered: F3628 */ };
+  closure_4 = function _assertNativeAnimatedModule() {
+
+  const _default = closure_0.default;
+  const result = _default.assertNativeAnimatedModule();
+  closure_4 = null;
+
+};
   class AnimatedNode {
     constructor(global) {
       merged = Object.assign({ _platformConfig: "params", __isNative: "params", __nativeTag: "type", __disableBatchingForNativeCreate: "childLanes", __isNativeValueNode: null, __updateSubscription: 0, __debugID: 0 });
@@ -156,7 +183,14 @@ module.exports = function f339(global, require, importDefault, importAll, module
           result = API.startListeningToAnimatedNodeValue(__getNativeTagResult);
           nativeEventEmitter = closure_0.default.nativeEventEmitter;
           str = "onAnimatedValueUpdate";
-          closure_0 = nativeEventEmitter.addListener("onAnimatedValueUpdate", function() { /* body not rendered: F8175 */ });
+          closure_0 = nativeEventEmitter.addListener("onAnimatedValueUpdate", function() {
+  var arg0;
+
+  if (arg0.tag >= closure_1) {
+    const result = closure_2.__onAnimatedValueUpdateReceived(arg0.value, arg0.offset);
+  }
+
+});
           obj = { remove: null };
           obj.remove = function remove() { /* body not rendered: F8176 */ };
           self.__updateSubscription = obj;
@@ -178,7 +212,12 @@ module.exports = function f339(global, require, importDefault, importAll, module
       obj = { value: global };
       closure_0 = obj;
       _listeners = this._listeners;
-      item = _listeners.forEach(() => { /* body not rendered: F8177 */ });
+      item = _listeners.forEach(() => {
+  var arg0;
+
+  arg0(closure_0);
+
+});
       return;
     }
     __getNativeTag() {

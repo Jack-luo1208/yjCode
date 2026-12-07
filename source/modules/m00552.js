@@ -1,6 +1,10 @@
 module.exports = function f554(global, require, importDefault, importAll, module, exports, dependencyMap) {
   const _Object = Object;
-  const obj = { enumerable: true, get() { /* body not rendered: F4583 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   _Object.defineProperty(exports, "UnavailabilityError", obj);
   const _module = require(538);
   const CodedError = require(298).CodedError;

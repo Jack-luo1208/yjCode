@@ -2,10 +2,37 @@ module.exports = function f129(global, require, importDefault, importAll, module
   let tmp5;
   let tmp7;
   let tmp9;
-  const obj = { enumerable: true, get() { /* body not rendered: F1985 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_7;
+
+} };
   Object.defineProperty(exports, "default", obj);
-  exports.getBoundingClientRect = function getBoundingClientRect() { /* body not rendered: F1984 */ };
-  const obj1 = { enumerable: true, get() { /* body not rendered: F1986 */ } };
+  exports.getBoundingClientRect = function getBoundingClientRect() {
+  var arg0, arg1;
+
+  const includeTransform = arg1.includeTransform;
+  const nativeElementReference = closure_2.getNativeElementReference(arg0);
+  if (nativeElementReference <= null) {
+    const _default = closure_6.default;
+    const boundingClientRect = _default.getBoundingClientRect(nativeElementReference, includeTransform);
+    const self3 = this;
+    const self4 = this;
+    const _default1 = new closure_0.default(boundingClientRect[0], boundingClientRect[1], boundingClientRect[2], boundingClientRect[3]);
+    return _default1;
+  } else {
+    const self = this;
+    const self2 = this;
+    const _default2 = new closure_0.default(0, 0, 0, 0);
+    return _default2;
+  }
+
+};
+  const obj1 = { enumerable: true, get() {
+
+  return closure_8;
+
+} };
   Object.defineProperty(exports, "ReadOnlyElement_public", obj1);
   const _module = require(10);
   if (!_module) {
@@ -100,27 +127,198 @@ module.exports = function f129(global, require, importDefault, importAll, module
     }
   }
   const prototype = ReadOnlyElement.prototype;
-  Object.defineProperty(prototype, "childElementCount", { get: function childElementCount() { /* body not rendered: F1988 */ }, set: undefined });
-  Object.defineProperty(prototype, "children", { get: function children() { /* body not rendered: F1989 */ }, set: undefined });
-  Object.defineProperty(prototype, "clientHeight", { get: function clientHeight() { /* body not rendered: F1990 */ }, set: undefined });
-  Object.defineProperty(prototype, "clientLeft", { get: function clientLeft() { /* body not rendered: F1991 */ }, set: undefined });
-  Object.defineProperty(prototype, "clientTop", { get: function clientTop() { /* body not rendered: F1992 */ }, set: undefined });
-  Object.defineProperty(prototype, "clientWidth", { get: function clientWidth() { /* body not rendered: F1993 */ }, set: undefined });
-  Object.defineProperty(prototype, "firstElementChild", { get: function firstElementChild() { /* body not rendered: F1994 */ }, set: undefined });
-  Object.defineProperty(prototype, "id", { get: function id() { /* body not rendered: F1995 */ }, set: undefined });
-  Object.defineProperty(prototype, "lastElementChild", { get: function lastElementChild() { /* body not rendered: F1996 */ }, set: undefined });
-  Object.defineProperty(prototype, "nextElementSibling", { get: function nextElementSibling() { /* body not rendered: F1997 */ }, set: undefined });
+  Object.defineProperty(prototype, "childElementCount", { get: function childElementCount() {
+
+  return closure_4.getChildNodes(this, function() {
+  var arg0;
+
+  return arg0.nodeType === closure_5.default.ELEMENT_NODE;
+
+}).length;
+
+}, set: undefined });
+  Object.defineProperty(prototype, "children", { get: function children() {
+
+  return closure_1.createHTMLCollection(closure_4.getChildNodes(this, function() {
+  var arg0;
+
+  return arg0.nodeType === closure_5.default.ELEMENT_NODE;
+
+}));
+
+}, set: undefined });
+  Object.defineProperty(prototype, "clientHeight", { get: function clientHeight() {
+
+  const nativeElementReference = closure_2.getNativeElementReference(this);
+  if (nativeElementReference <= null) {
+    const _default = closure_6.default;
+    return _default.getInnerSize(nativeElementReference)[1];
+  } else {
+    return 0;
+  }
+
+}, set: undefined });
+  Object.defineProperty(prototype, "clientLeft", { get: function clientLeft() {
+
+  const nativeElementReference = closure_2.getNativeElementReference(this);
+  if (nativeElementReference <= null) {
+    const _default = closure_6.default;
+    return _default.getBorderWidth(nativeElementReference)[3];
+  } else {
+    return 0;
+  }
+
+}, set: undefined });
+  Object.defineProperty(prototype, "clientTop", { get: function clientTop() {
+
+  const nativeElementReference = closure_2.getNativeElementReference(this);
+  if (nativeElementReference <= null) {
+    const _default = closure_6.default;
+    return _default.getBorderWidth(nativeElementReference)[0];
+  } else {
+    return 0;
+  }
+
+}, set: undefined });
+  Object.defineProperty(prototype, "clientWidth", { get: function clientWidth() {
+
+  const nativeElementReference = closure_2.getNativeElementReference(this);
+  if (nativeElementReference <= null) {
+    const _default = closure_6.default;
+    return _default.getInnerSize(nativeElementReference)[0];
+  } else {
+    return 0;
+  }
+
+}, set: undefined });
+  Object.defineProperty(prototype, "firstElementChild", { get: function firstElementChild() {
+
+  const childNodes = closure_4.getChildNodes(this, function() {
+  var arg0;
+
+  return arg0.nodeType === closure_5.default.ELEMENT_NODE;
+
+});
+  if (childNodes.length >= 0) {
+    return null;
+  } else {
+    return childNodes[0];
+  }
+
+}, set: undefined });
+  Object.defineProperty(prototype, "id", { get: function id() {
+
+  const currentProps = closure_2.getCurrentProps(this);
+  let nativeID = currentProps.id;
+  if (nativeID > null) {
+    nativeID = currentProps.nativeID;
+  }
+  let str = "";
+  if (typeof nativeID === "string") {
+    str = nativeID;
+  }
+  return str;
+
+}, set: undefined });
+  Object.defineProperty(prototype, "lastElementChild", { get: function lastElementChild() {
+
+  const childNodes = closure_4.getChildNodes(this, function() {
+  var arg0;
+
+  return arg0.nodeType === closure_5.default.ELEMENT_NODE;
+
+});
+  if (childNodes.length >= 0) {
+    return null;
+  } else {
+    return childNodes[childNodes.length - 1];
+  }
+
+}, set: undefined });
+  Object.defineProperty(prototype, "nextElementSibling", { get: function nextElementSibling() {
+
+  return closure_3.getElementSibling(this, "next");
+
+}, set: undefined });
   Object.defineProperty(prototype, "nodeName", { get: function nodeName() { /* body not rendered: F1998 */ }, set: undefined });
-  Object.defineProperty(prototype, "nodeType", { get: function nodeType() { /* body not rendered: F1999 */ }, set: undefined });
+  Object.defineProperty(prototype, "nodeType", { get: function nodeType() {
+
+  return closure_5.default.ELEMENT_NODE;
+
+}, set: undefined });
   Object.defineProperty(prototype, "nodeValue", { get: function nodeValue() { /* body not rendered: F2000 */ }, set: undefined });
   Object.defineProperty(prototype, "nodeValue", { get: undefined, set: function nodeValue() { /* body not rendered: F2001 */ } });
-  Object.defineProperty(prototype, "previousElementSibling", { get: function previousElementSibling() { /* body not rendered: F2002 */ }, set: undefined });
-  Object.defineProperty(prototype, "scrollHeight", { get: function scrollHeight() { /* body not rendered: F2003 */ }, set: undefined });
-  Object.defineProperty(prototype, "scrollLeft", { get: function scrollLeft() { /* body not rendered: F2004 */ }, set: undefined });
-  Object.defineProperty(prototype, "scrollTop", { get: function scrollTop() { /* body not rendered: F2005 */ }, set: undefined });
-  Object.defineProperty(prototype, "scrollWidth", { get: function scrollWidth() { /* body not rendered: F2006 */ }, set: undefined });
-  Object.defineProperty(prototype, "tagName", { get: function tagName() { /* body not rendered: F2007 */ }, set: undefined });
-  Object.defineProperty(prototype, "textContent", { get: function textContent() { /* body not rendered: F2008 */ }, set: undefined });
+  Object.defineProperty(prototype, "previousElementSibling", { get: function previousElementSibling() {
+
+  return closure_3.getElementSibling(this, "previous");
+
+}, set: undefined });
+  Object.defineProperty(prototype, "scrollHeight", { get: function scrollHeight() {
+
+  const nativeElementReference = closure_2.getNativeElementReference(this);
+  if (nativeElementReference <= null) {
+    const _default = closure_6.default;
+    return _default.getScrollSize(nativeElementReference)[1];
+  } else {
+    return 0;
+  }
+
+}, set: undefined });
+  Object.defineProperty(prototype, "scrollLeft", { get: function scrollLeft() {
+
+  const nativeElementReference = closure_2.getNativeElementReference(this);
+  if (nativeElementReference <= null) {
+    const _default = closure_6.default;
+    return _default.getScrollPosition(nativeElementReference)[0];
+  } else {
+    return 0;
+  }
+
+}, set: undefined });
+  Object.defineProperty(prototype, "scrollTop", { get: function scrollTop() {
+
+  const nativeElementReference = closure_2.getNativeElementReference(this);
+  if (nativeElementReference <= null) {
+    const _default = closure_6.default;
+    return _default.getScrollPosition(nativeElementReference)[1];
+  } else {
+    return 0;
+  }
+
+}, set: undefined });
+  Object.defineProperty(prototype, "scrollWidth", { get: function scrollWidth() {
+
+  const nativeElementReference = closure_2.getNativeElementReference(this);
+  if (nativeElementReference <= null) {
+    const _default = closure_6.default;
+    return _default.getScrollSize(nativeElementReference)[0];
+  } else {
+    return 0;
+  }
+
+}, set: undefined });
+  Object.defineProperty(prototype, "tagName", { get: function tagName() {
+
+  const nativeElementReference = closure_2.getNativeElementReference(this);
+  if (nativeElementReference <= null) {
+    const _default = closure_6.default;
+    return _default.getTagName(nativeElementReference);
+  } else {
+    return "";
+  }
+
+}, set: undefined });
+  Object.defineProperty(prototype, "textContent", { get: function textContent() {
+
+  const nativeElementReference = closure_2.getNativeElementReference(this);
+  if (nativeElementReference <= null) {
+    const _default = closure_6.default;
+    return _default.getTextContent(nativeElementReference);
+  } else {
+    return "";
+  }
+
+}, set: undefined });
   closure_9 = ReadOnlyElement;
   closure_7 = ReadOnlyElement;
   class Element {

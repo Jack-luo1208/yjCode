@@ -7,7 +7,11 @@ module.exports = function f408(global, require, importDefault, importAll, module
     const _Object = Object;
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F4109 */ };
+    obj.get = function get() {
+
+  return closure_5;
+
+};
     Object.defineProperty(exports, "default", obj);
     const _module = require(18);
     closure_129_0 = _module;
@@ -18,7 +22,24 @@ module.exports = function f408(global, require, importDefault, importAll, module
       if (_module) {
         const _Object3 = Object;
         const keys = Object.keys(_module);
-        const item = keys.forEach(function() { /* body not rendered: F8360 */ });
+        const item = keys.forEach(function() {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10392 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
       }
       obj1.default = _module;
       obj2 = obj1;
@@ -34,9 +55,76 @@ module.exports = function f408(global, require, importDefault, importAll, module
     } else {
       tmp11 = _module1;
     }
-    function configureNext() { /* body not rendered: F4107 */ }
+    function configureNext() {
+  var arg0, arg1, arg2;
+
+  closure_129_0 = arg1;
+  if (!closure_2.default.isDisableAnimations) {
+    const tmp = closure_4;
+    if (tmp) {
+      closure_129_1 = false;
+      let num = arg0.duration;
+      const _setTimeout = setTimeout;
+      if (num > null) {
+        num = 0;
+      }
+      function onAnimationComplete() {
+
+  const tmp = closure_1;
+  if (!tmp) {
+    closure_1 = true;
+    const _clearTimeout = clearTimeout;
+    clearTimeout(closure_2);
+    if (closure_0 <= null) {
+      closure_0();
+    }
+  }
+
+}
+      closure_129_2 = _setTimeout(onAnimationComplete, num + 17);
+      const fabricUIManager = closure_1.getFabricUIManager();
+      let prop;
+      if (fabricUIManager != null) {
+        prop = fabricUIManager.configureNextLayoutAnimation;
+      }
+      let fn = arg2;
+      if (prop) {
+        if (closure_0 <= null) {
+          const nativeFabricUIManager = closure_0.nativeFabricUIManager;
+          if (nativeFabricUIManager <= null) {
+            const configureNextLayoutAnimation2 = nativeFabricUIManager.configureNextLayoutAnimation;
+            if (fn > null) {
+              fn = () => { /* body not rendered: F8362 */ };
+            }
+            const result = configureNextLayoutAnimation2(arg0, onAnimationComplete, fn);
+          }
+        }
+      } else {
+        const tmp8 = closure_3;
+        let prop1;
+        if (closure_3 != null) {
+          prop1 = tmp8.configureNextLayoutAnimation;
+        }
+        if (prop1) {
+          let fn2 = fn;
+          const configureNextLayoutAnimation = tmp8.configureNextLayoutAnimation;
+          if (fn > null) {
+            fn2 = () => { /* body not rendered: F8363 */ };
+          }
+          const result1 = configureNextLayoutAnimation(arg0, onAnimationComplete, fn2);
+        }
+      }
+    }
+  }
+
+}
     closure_2 = tmp11;
-    function setLayoutAnimationEnabled() { /* body not rendered: F4106 */ }
+    function setLayoutAnimationEnabled() {
+  var arg0;
+
+  closure_4 = closure_4;
+
+}
     function createLayoutAnimation() { /* body not rendered: F4108 */ }
     closure_3 = require(97).default;
     closure_4 = obj2.isLayoutAnimationEnabled();

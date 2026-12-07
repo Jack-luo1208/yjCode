@@ -2,7 +2,11 @@ module.exports = function f779(global, require, importDefault, importAll, module
   let tmp4;
   let tmp6;
   let tmp8;
-  const obj = { enumerable: true, get() { /* body not rendered: F5763 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_7;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(50);
   if (!_module) {
@@ -68,7 +72,12 @@ module.exports = function f779(global, require, importDefault, importAll, module
         ref2 = _default4.useRef(obj1);
         closure_129_1 = ref2;
         _default5 = tmp6.default;
-        effect = _default5.useEffect(() => { /* body not rendered: F9026 */ });
+        effect = _default5.useEffect(() => {
+
+  const current = closure_1.current;
+  const result = current.stackUseEffectCallback(closure_0);
+
+});
         tmp13 = closure_1_5;
         if (typeof closure_1_5 === "function") {
         } else {

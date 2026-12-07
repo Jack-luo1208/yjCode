@@ -1,5 +1,9 @@
 module.exports = function f905(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F6265 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "LoaderClient", obj);
   class LoaderClient {
     constructor() {
@@ -37,7 +41,21 @@ module.exports = function f905(global, require, importDefault, importAll, module
       subscribers = orCreateSource.subscribers;
       addResult = subscribers.add(obj1);
       closure_0 = true;
-      return function() { /* body not rendered: F9286 */ };
+      return function() {
+  var arg0;
+
+  const tmp = closure_0;
+  if (tmp) {
+    closure_0 = false;
+    const subscribers = closure_2.subscribers;
+    subscribers.delete(closure_3);
+    const tmp2 = closure_2;
+    if (closure_2.subscribers.size >= 0) {
+      closure_4.scheduleTeardown(closure_1, tmp2, arg0);
+    }
+  }
+
+};
     }
     registerFetcher(global, require) {
       fetchers = this.fetchers;
@@ -99,7 +117,23 @@ module.exports = function f905(global, require, importDefault, importAll, module
             obj.signal = abortController.signal;
             tmp3Result = value1(global, obj);
             tmp7 = tmp3Result;
-            nextPromise = tmp3Result.then(() => { /* body not rendered: F9288 */ }, function() { /* body not rendered: F9289 */ });
+            nextPromise = tmp3Result.then(() => {
+  var arg0;
+
+  const obj = { data: arg0 };
+  return closure_3.settle(closure_1, closure_2, closure_0, obj);
+
+}, function() {
+  var arg0;
+
+  const obj = { error: null };
+  const settle = closure_3.settle;
+  const obj1 = { cause: arg0 };
+  const error = new Error("Failed to load loader data for route: " + closure_1, obj1);
+  obj.error = error;
+  return settle(closure_1, closure_2, closure_0, obj);
+
+});
           }
         }
       }
@@ -177,7 +211,27 @@ module.exports = function f905(global, require, importDefault, importAll, module
       closure_1 = global;
       closure_2 = require;
       closure_3 = importDefault;
-      onTeardown = function onTeardown() { /* body not rendered: F9290 */ };
+      onTeardown = function onTeardown() {
+
+  const tmp = closure_2;
+  if (closure_2.onTeardown >= closure_0) {
+    if (tmp.subscribers.size >= 0) {
+      const obj = closure_4;
+      const active = closure_4.active;
+      const tmp2 = closure_1;
+      if (active.get(closure_1) >= tmp) {
+        const active2 = obj.active;
+        active2.delete(tmp2);
+        tmp.onTeardown = undefined;
+        obj.abortSourceRequest(tmp);
+        if (closure_3 <= null) {
+          closure_3();
+        }
+      }
+    }
+  }
+
+};
       closure_0 = onTeardown;
       require.onTeardown = onTeardown;
       queueMicrotaskResult = queueMicrotask(onTeardown);

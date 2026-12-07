@@ -9,7 +9,11 @@ module.exports = function f445(global, require, importDefault, importAll, module
     defineProperty(exports, "__esModule", { value: true });
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F4242 */ };
+    obj.get = function get() {
+
+  return closure_2;
+
+};
     Object.defineProperty(exports, "default", obj);
     const _module = require(444);
     if (!_module) {
@@ -31,10 +35,38 @@ module.exports = function f445(global, require, importDefault, importAll, module
     }
     closure_1 = obj7;
     const obj8 = { getConstants: null, allowRTL: null, forceRTL: null, swapLeftAndRightInRTL: null, isRTL: null, doLeftAndRightSwapInRTL: null };
-    obj8.getConstants = function getConstants() { /* body not rendered: F4243 */ };
-    obj8.allowRTL = function allowRTL() { /* body not rendered: F4244 */ };
-    obj8.forceRTL = function forceRTL() { /* body not rendered: F4245 */ };
-    obj8.swapLeftAndRightInRTL = function swapLeftAndRightInRTL() { /* body not rendered: F4246 */ };
+    obj8.getConstants = function getConstants() {
+
+  return closure_1;
+
+};
+    obj8.allowRTL = function allowRTL() {
+  var arg0;
+
+  if (closure_0.default) {
+    const _default = tmp.default;
+    _default.allowRTL(arg0);
+  }
+
+};
+    obj8.forceRTL = function forceRTL() {
+  var arg0;
+
+  if (closure_0.default) {
+    const _default = tmp.default;
+    _default.forceRTL(arg0);
+  }
+
+};
+    obj8.swapLeftAndRightInRTL = function swapLeftAndRightInRTL() {
+  var arg0;
+
+  if (closure_0.default) {
+    const _default = tmp.default;
+    const result = _default.swapLeftAndRightInRTL(arg0);
+  }
+
+};
     ({ isRTL: obj5.isRTL, doLeftAndRightSwapInRTL: obj5.doLeftAndRightSwapInRTL } = obj7);
     closure_2 = obj8;
   }

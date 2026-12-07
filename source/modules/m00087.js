@@ -7,7 +7,11 @@ module.exports = function f89(global, require, importDefault, importAll, module,
     defineProperty(exports, "__esModule", { value: true });
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F1831 */ };
+    obj.get = function get() {
+
+  return closure_0;
+
+};
     Object.defineProperty(exports, "default", obj);
     closure_1 = _registry;
     class EventEmitter {
@@ -59,7 +63,11 @@ module.exports = function f89(global, require, importDefault, importAll, module,
           obj1 = { context: null, listener: null, remove: null };
           obj1.context = importDefault;
           obj1.listener = require;
-          obj1.remove = function remove() { /* body not rendered: F7755 */ };
+          obj1.remove = function remove() {
+
+  closure_0.delete(closure_1);
+
+};
           closure_129_1 = obj1;
           addResult = obj.add(obj1);
           return obj1;

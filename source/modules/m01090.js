@@ -1,6 +1,10 @@
 module.exports = function f1092(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
-  const obj = { enumerable: true, get() { /* body not rendered: F7194 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0.default;
+
+} };
   Object.defineProperty(exports, "StackHost", obj);
   const _module = require(1091);
   if (!_module) {

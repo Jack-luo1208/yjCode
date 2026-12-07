@@ -3,7 +3,11 @@ module.exports = function f349(global, require, importDefault, importAll, module
   let tmp5;
   let tmp8;
   closure_0 = global;
-  const obj = { enumerable: true, get() { /* body not rendered: F3736 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_4;
+
+} };
   Object.defineProperty(exports, "default", obj);
   closure_1 = require(340);
   const _module = require(348);
@@ -16,7 +20,24 @@ module.exports = function f349(global, require, importDefault, importAll, module
     if (_module1) {
       const _Object = Object;
       const keys = Object.keys(_module1);
-      const item = keys.forEach(() => { /* body not rendered: F8194 */ });
+      const item = keys.forEach(() => {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10338 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj1.default = _module1;
     tmp5 = obj1;
@@ -201,7 +222,14 @@ module.exports = function f349(global, require, importDefault, importAll, module
       if (self._delay) {
         tmp4 = globalThis;
         _setTimeout = setTimeout;
-        self._timeout = setTimeout(function start() { /* body not rendered: F8195 */ }, self._delay);
+        self._timeout = setTimeout(function start() {
+
+  const obj = closure_1;
+  if (!closure_1.__startAnimationIfNative(closure_0)) {
+    obj.onUpdate();
+  }
+
+}, self._delay);
       } else if (!self.__startAnimationIfNative(module)) {
         onUpdateResult = self.onUpdate();
       }

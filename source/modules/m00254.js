@@ -1,7 +1,15 @@
 module.exports = function f256(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F3061 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "default", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F3062 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "ResizeObserverSize_public", obj1);
   class ResizeObserverSize {
     constructor(global, require) {

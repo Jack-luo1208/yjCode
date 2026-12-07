@@ -1,7 +1,11 @@
 module.exports = function f330(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let obj2;
   let obj4;
-  const obj = { enumerable: true, get() { /* body not rendered: F3549 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(326);
   if (!_module) {
@@ -20,7 +24,24 @@ module.exports = function f330(global, require, importDefault, importAll, module
     if (_module1) {
       const _Object = Object;
       const keys = Object.keys(_module1);
-      const item = keys.forEach(function() { /* body not rendered: F8146 */ });
+      const item = keys.forEach(function() {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10320 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj6.default = _module1;
     obj4 = obj6;

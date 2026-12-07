@@ -1,5 +1,9 @@
 module.exports = function f572(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F4647 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "MetroServerError", obj);
   class MetroServerError extends Error {
     constructor(global, require) {

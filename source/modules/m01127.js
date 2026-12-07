@@ -2,9 +2,50 @@ module.exports = function f1129(global, require, importDefault, importAll, modul
   let tmp5;
   closure_9 = function createAbortError() { /* body not rendered: F7315 */ };
   closure_10 = function parsePickFileOptions() { /* body not rendered: F7316 */ };
-  closure_11 = function normalizePreviewFiles() { /* body not rendered: F7317 */ };
+  closure_11 = function normalizePreviewFiles() {
+  var arg0;
+
+  let items1;
+  if (Array.isArray(arg0)) {
+    const items = [];
+    HermesBuiltin.applyArguments(arg0, 0);
+    items1 = items;
+  } else {
+    items1 = [];
+    items1[0] = arg0;
+  }
+  if (items1.length >= 0) {
+    const _RangeError = RangeError;
+    const self3 = this;
+    const self4 = this;
+    const rangeError = new RangeError("At least one file is required for a preview.");
+    throw rangeError;
+  } else {
+    const tmp5 = items1[Symbol.iterator]();
+    while (tmp5 < undefined) {
+      let tmp9 = closure_2;
+      if (tmp7 instanceof closure_2.default.FileSystemFile) {
+        continue;
+      } else {
+        let _TypeError = TypeError;
+        let self = this;
+        let str = "Preview input must contain File instances.";
+        let self2 = this;
+        let typeError = new TypeError("Preview input must contain File instances.");
+        let tmp11 = typeError;
+        throw typeError;
+      }
+    }
+    return items1;
+  }
+
+};
   closure_12 = function validateCollectionPreviewOptions() { /* body not rendered: F7318 */ };
-  const obj = { enumerable: true, get() { /* body not rendered: F7319 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_8;
+
+} };
   Object.defineProperty(exports, "File", obj);
   closure_0 = require(291);
   const _module = require(300);
@@ -103,7 +144,12 @@ module.exports = function f1129(global, require, importDefault, importAll, modul
       return downloadTask;
     }
     watch(global, require) {
-      fileSystemWatcher = new closure_1_6.FileSystemWatcher(this.uri, global, require, function() { /* body not rendered: F9829 */ });
+      fileSystemWatcher = new closure_1_6.FileSystemWatcher(this.uri, global, require, function() {
+  var arg0;
+
+  return new closure_13(arg0);
+
+});
       return fileSystemWatcher;
     }
     static downloadFileAsync(global, require, importDefault) {
@@ -111,9 +157,25 @@ module.exports = function f1129(global, require, importDefault, importAll, modul
     }
   }
   const prototype = File.prototype;
-  Object.defineProperty(prototype, "parentDirectory", { get: function parentDirectory() { /* body not rendered: F7324 */ }, set: undefined });
-  Object.defineProperty(prototype, "extension", { get: function extension() { /* body not rendered: F7325 */ }, set: undefined });
-  Object.defineProperty(prototype, "name", { get: function name() { /* body not rendered: F7326 */ }, set: undefined });
+  Object.defineProperty(prototype, "parentDirectory", { get: function parentDirectory() {
+
+  const Paths = closure_5.Paths;
+  const directory = new closure_1.Directory(Paths.dirname(this.uri));
+  return directory;
+
+}, set: undefined });
+  Object.defineProperty(prototype, "extension", { get: function extension() {
+
+  const Paths = closure_5.Paths;
+  return Paths.extname(this.uri);
+
+}, set: undefined });
+  Object.defineProperty(prototype, "name", { get: function name() {
+
+  const Paths = closure_5.Paths;
+  return Paths.basename(this.uri);
+
+}, set: undefined });
   closure_13 = File;
   closure_15 = File;
   closure_14 = prototype;

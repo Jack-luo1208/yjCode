@@ -2,7 +2,11 @@ module.exports = function f178(global, require, importDefault, importAll, module
   let tmp4;
   let tmp6;
   closure_0 = global;
-  const obj = { enumerable: true, get() { /* body not rendered: F2674 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_5;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(177);
   if (!_module) {
@@ -29,9 +33,40 @@ module.exports = function f178(global, require, importDefault, importAll, module
     static createFromParts(global, require) {
       defaultResult = closure_1_2.default(closure_1_1.default, "NativeBlobModule is available.");
       replaced = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function() { /* body not rendered: F7918 */ });
-      mapped = global.map(function() { /* body not rendered: F7919 */ });
+      mapped = global.map(function() {
+  var arg0;
+
+  if (!(arg0 instanceof ArrayBuffer)) {
+    const _ArrayBuffer = ArrayBuffer;
+    if (!ArrayBuffer.isView(arg0)) {
+      if (arg0 instanceof closure_3) {
+        const obj1 = { data: null, type: "blob" };
+        obj1.data = arg0.data;
+        return obj1;
+      } else {
+        const obj = { data: null, type: "string" };
+        const _String = String;
+        obj.data = String(arg0);
+        return obj;
+      }
+    }
+  }
+  const error = new Error("Creating blobs from 'ArrayBuffer' and 'ArrayBufferView' are not supported");
+  throw error;
+
+});
       _default = closure_1_1.default;
-      reduced = mapped.reduce(() => { /* body not rendered: F7920 */ }, 0);
+      reduced = mapped.reduce(() => {
+  var arg0, arg1;
+
+  if (arg1.type >= "string") {
+    const _encodeURI = encodeURI;
+    return arg0 + closure_0.unescape(encodeURI(arg1.data)).length;
+  } else {
+    return arg0 + arg1.data.size;
+  }
+
+}, 0);
       fromParts = _default.createFromParts(mapped, replaced);
       obj = { blobId: replaced, offset: 0, size: reduced, type: null, lastModified: null };
       str = "";

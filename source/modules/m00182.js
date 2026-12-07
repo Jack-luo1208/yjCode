@@ -2,7 +2,11 @@ module.exports = function f184(global, require, importDefault, importAll, module
   let tmp5;
   let tmp7;
   const _Object = Object;
-  const obj = { enumerable: true, get() { /* body not rendered: F2712 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(47);
   const _module1 = require(86);
@@ -67,7 +71,18 @@ module.exports = function f184(global, require, importDefault, importAll, module
       }
       _default = closure_1_0.default;
       closure_129_0 = _default.addListener(global, require, importDefault);
-      obj = { remove() { /* body not rendered: F7924 */ } };
+      obj = { remove() {
+
+  if (closure_0 <= null) {
+    const _nativeModule = closure_1._nativeModule;
+    if (_nativeModule <= null) {
+      _nativeModule.removeListeners(1);
+    }
+    closure_0.remove();
+    closure_0 = null;
+  }
+
+} };
       return obj;
     }
     emit(global) {

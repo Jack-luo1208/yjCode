@@ -4,11 +4,19 @@ module.exports = function f805(global, require, importDefault, importAll, module
   } catch (e) {
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F5820 */ };
+    obj.get = function get() {
+
+  return closure_1;
+
+};
     Object.defineProperty(exports, "default", obj);
     const _Object3 = Object;
     const obj1 = { enumerable: true, get: null };
-    obj1.get = function get() { /* body not rendered: F5821 */ };
+    obj1.get = function get() {
+
+  return closure_0;
+
+};
     Object.defineProperty(exports, "__INTERNAL_VIEW_CONFIG", obj1);
     const _module = require(300);
     const _module1 = require(59);
@@ -40,6 +48,10 @@ module.exports = function f805(global, require, importDefault, importAll, module
     HermesBuiltin.arraySpread(obj11, ConditionallyIgnoredEventHandlers({ onWillAppear: true, onDidAppear: true, onWillDisappear: true, onDidDisappear: true }));
     obj9.validAttributes = obj11;
     closure_0 = obj9;
-    closure_1 = _module1.get("RNSTabsScreenAndroid", function() { /* body not rendered: F5822 */ });
+    closure_1 = _module1.get("RNSTabsScreenAndroid", function() {
+
+  return closure_0;
+
+});
   }
 }

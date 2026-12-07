@@ -1,19 +1,96 @@
 module.exports = function f641(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let value;
-  closure_8 = function _getRequireWildcardCache() { /* body not rendered: F5046 */ };
+  closure_8 = function _getRequireWildcardCache() {
+  var arg0;
+
+  if (typeof WeakMap !== "function") {
+    return null;
+  } else {
+    const _WeakMap = WeakMap;
+    const self = this;
+    const self2 = this;
+    const weakMap = new WeakMap();
+    let tmp3 = weakMap;
+    closure_129_0 = weakMap;
+    const _WeakMap2 = WeakMap;
+    const self3 = this;
+    const self4 = this;
+    const weakMap1 = new WeakMap();
+    closure_129_1 = weakMap1;
+    closure_8 = function _getRequireWildcardCache() {
+  var arg0;
+
+  return arg0 ? closure_1 : closure_0;
+
+};
+    if (arg0) {
+      tmp3 = weakMap1;
+    }
+    return tmp3;
+  }
+
+};
   const obj = {};
-  Object.defineProperty(obj, "BaseRouter", { get: function BaseRouter() { /* body not rendered: F5047 */ }, set: undefined });
-  Object.defineProperty(obj, "CommonActions", { get: function CommonActions() { /* body not rendered: F5048 */ }, set: undefined });
-  Object.defineProperty(obj, "DrawerActions", { get: function DrawerActions() { /* body not rendered: F5049 */ }, set: undefined });
-  Object.defineProperty(obj, "DrawerRouter", { get: function DrawerRouter() { /* body not rendered: F5050 */ }, set: undefined });
-  Object.defineProperty(obj, "StackActions", { get: function StackActions() { /* body not rendered: F5051 */ }, set: undefined });
-  Object.defineProperty(obj, "StackRouter", { get: function StackRouter() { /* body not rendered: F5052 */ }, set: undefined });
-  Object.defineProperty(obj, "TabActions", { get: function TabActions() { /* body not rendered: F5053 */ }, set: undefined });
-  Object.defineProperty(obj, "TabRouter", { get: function TabRouter() { /* body not rendered: F5054 */ }, set: undefined });
-  Object.defineProperty(obj, "attachRouteState", { get: function attachRouteState() { /* body not rendered: F5055 */ }, set: undefined });
-  Object.defineProperty(obj, "extendRouter", { get: function extendRouter() { /* body not rendered: F5056 */ }, set: undefined });
-  Object.defineProperty(obj, "extendRouterActions", { get: function extendRouterActions() { /* body not rendered: F5057 */ }, set: undefined });
-  Object.defineProperty(obj, "isActionHandled", { get: function isActionHandled() { /* body not rendered: F5058 */ }, set: undefined });
+  Object.defineProperty(obj, "BaseRouter", { get: function BaseRouter() {
+
+  return closure_1.BaseRouter;
+
+}, set: undefined });
+  Object.defineProperty(obj, "CommonActions", { get: function CommonActions() {
+
+  return closure_0;
+
+}, set: undefined });
+  Object.defineProperty(obj, "DrawerActions", { get: function DrawerActions() {
+
+  return closure_3.DrawerActions;
+
+}, set: undefined });
+  Object.defineProperty(obj, "DrawerRouter", { get: function DrawerRouter() {
+
+  return closure_3.DrawerRouter;
+
+}, set: undefined });
+  Object.defineProperty(obj, "StackActions", { get: function StackActions() {
+
+  return closure_5.StackActions;
+
+}, set: undefined });
+  Object.defineProperty(obj, "StackRouter", { get: function StackRouter() {
+
+  return closure_5.StackRouter;
+
+}, set: undefined });
+  Object.defineProperty(obj, "TabActions", { get: function TabActions() {
+
+  return closure_6.TabActions;
+
+}, set: undefined });
+  Object.defineProperty(obj, "TabRouter", { get: function TabRouter() {
+
+  return closure_6.TabRouter;
+
+}, set: undefined });
+  Object.defineProperty(obj, "attachRouteState", { get: function attachRouteState() {
+
+  return closure_2.attachRouteState;
+
+}, set: undefined });
+  Object.defineProperty(obj, "extendRouter", { get: function extendRouter() {
+
+  return closure_4.extendRouter;
+
+}, set: undefined });
+  Object.defineProperty(obj, "extendRouterActions", { get: function extendRouterActions() {
+
+  return closure_4.extendRouterActions;
+
+}, set: undefined });
+  Object.defineProperty(obj, "isActionHandled", { get: function isActionHandled() {
+
+  return closure_7.isActionHandled;
+
+}, set: undefined });
   for (const key10036 in obj) {
     let tmp15 = key10036;
     let _Object6 = Object;
@@ -98,6 +175,22 @@ module.exports = function f641(global, require, importDefault, importAll, module
   closure_129_0 = _module1;
   closure_129_1 = exports;
   const keys = Object.keys(_module1);
-  const item = keys.forEach(function() { /* body not rendered: F8698 */ });
+  const item = keys.forEach(function() {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    const call = hasOwnProperty.call;
+    const tmp3 = closure_1;
+    if (!(tmp == call ? hasOwnProperty(arg0) : call(tmp3, arg0))) {
+      const _Object2 = Object;
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10520 */ };
+      Object.defineProperty(tmp3, arg0, obj);
+    }
+  }
+
+});
   closure_7 = require(647);
 }

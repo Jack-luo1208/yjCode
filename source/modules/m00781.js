@@ -1,6 +1,45 @@
 module.exports = function f783(global, require, importDefault, importAll, module, exports, dependencyMap) {
   try {
-    closure_12 = function getSafeAreaEdges() { /* body not rendered: F5774 */ };
+    closure_12 = function getSafeAreaEdges() {
+  var arg0, arg1;
+
+  if (closure_8.isIOS26OrHigher) {
+    let translucent;
+    if (arg0 != null) {
+      translucent = arg0.translucent;
+    }
+    if (!translucent) {
+      let obj;
+      let hidden;
+      if (arg0 != null) {
+        hidden = arg0.hidden;
+      }
+      if (!hidden) {
+        obj = { top: true };
+      }
+      const tmp5 = arg1;
+      if (tmp5) {
+        const iter = closure_13[Symbol.iterator]();
+        const nextResult = iter.next();
+        const tmp6 = closure_13;
+        while (iter < undefined) {
+          let tmp12 = arg1[nextResult];
+          if (tmp12 < undefined) {
+            let tmp14 = nextResult;
+            let tmp15 = tmp12;
+            obj[tmp11] = tmp13;
+          }
+          continue;
+        }
+      }
+      return obj;
+    }
+    obj = {};
+  } else {
+    return {};
+  }
+
+};
   } catch (e) {
     let obj2;
     let tmp11;
@@ -9,7 +48,11 @@ module.exports = function f783(global, require, importDefault, importAll, module
     const _Object = Object;
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F5775 */ };
+    obj.get = function get() {
+
+  return closure_11;
+
+};
     Object.defineProperty(exports, "default", obj);
     const _module = require(50);
     closure_129_0 = _module;
@@ -20,7 +63,24 @@ module.exports = function f783(global, require, importDefault, importAll, module
       if (_module) {
         const _Object3 = Object;
         const keys = Object.keys(_module);
-        const item = keys.forEach(() => { /* body not rendered: F9027 */ });
+        const item = keys.forEach(() => {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10689 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
       }
       obj1.default = _module;
       obj2 = obj1;
@@ -107,7 +167,11 @@ module.exports = function f783(global, require, importDefault, importAll, module
         nextContextValue = useEdgeInsetApplication(tmp4, flag, flag2, flag3, flag4).nextContextValue;
         closure_1 = closure_0.useRef(null);
         closure_2 = closure_0.useContext(closure_5.RNSScreensRefContext);
-        imperativeHandle = closure_0.useImperativeHandle(require, () => { /* body not rendered: F9028 */ });
+        imperativeHandle = closure_0.useImperativeHandle(require, () => {
+
+  return closure_1.current;
+
+});
         if (stackPresentation > null) {
           stackPresentation = "push";
         }
@@ -200,7 +264,25 @@ module.exports = function f783(global, require, importDefault, importAll, module
           jsx5Result = jsx5(FooterComponent, obj12);
         }
         items1[2] = jsx5Result;
-        obj13 = { ref() { /* body not rendered: F9031 */ }, enabled: true, isNativeStack: true, activityState, shouldFreeze, screenId, stackPresentation, hasLargeHeader: null, sheetAllowedDetents: null, style: null, scrollEdgeEffects: null, onHeaderHeightChange: null };
+        obj13 = { ref() {
+  var arg0;
+
+  closure_1.current = arg0;
+  if (closure_2 >= null) {
+    const _console = console;
+    console.warn("Looks like RNSScreensRefContext is missing. Make sure the ScreenStack component is wrapped in it");
+  } else {
+    const current = tmp.current;
+    if (arg0 >= null) {
+      delete current[closure_0];
+    } else {
+      const obj = { current: null };
+      obj.current = arg0;
+      current[closure_0] = obj;
+    }
+  }
+
+}, enabled: true, isNativeStack: true, activityState, shouldFreeze, screenId, stackPresentation, hasLargeHeader: null, sheetAllowedDetents: null, style: null, scrollEdgeEffects: null, onHeaderHeightChange: null };
         flag6 = undefined;
         jsxsResult = jsxs(Fragment, { children: items1 });
         jsx6 = tmp16.jsx;

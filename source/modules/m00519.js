@@ -1,7 +1,23 @@
 module.exports = function f521(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
-  closure_2 = function useAnimatedValueXY() { /* body not rendered: F4493 */ };
-  const obj = { enumerable: true, get() { /* body not rendered: F4494 */ } };
+  closure_2 = function useAnimatedValueXY() {
+  var arg0, arg1;
+
+  const ref = closure_1.useRef(null);
+  if (ref.current > null) {
+    const self = this;
+    const self2 = this;
+    const valueXY = new closure_0.default.ValueXY(arg0, arg1);
+    ref.current = valueXY;
+  }
+  return ref.current;
+
+};
+  const obj = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(320);
   if (!_module) {

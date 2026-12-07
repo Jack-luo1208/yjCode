@@ -4,7 +4,11 @@ module.exports = function f434(global, require, importDefault, importAll, module
   let tmp14;
   let tmp4;
   let tmp6;
-  const obj = { enumerable: true, get() { /* body not rendered: F4195 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_6;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(406);
   if (!_module) {
@@ -54,7 +58,24 @@ module.exports = function f434(global, require, importDefault, importAll, module
     if (_module6) {
       const _Object = Object;
       const keys = Object.keys(_module6);
-      const item = keys.forEach(() => { /* body not rendered: F8397 */ });
+      const item = keys.forEach(() => {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10406 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj10.default = _module6;
     tmp14 = obj10;
@@ -72,11 +93,47 @@ module.exports = function f434(global, require, importDefault, importAll, module
       tmp21._subscriptions = [];
       tmp21._initialFrameHeight = 0;
       tmp21._bottom = 0;
-      tmp21._onKeyboardChange = function _onKeyboardChange() { /* body not rendered: F8398 */ };
-      tmp21._onKeyboardHide = function _onKeyboardHide() { /* body not rendered: F8399 */ };
-      tmp21._onLayout = function _onLayout() { /* body not rendered: F8400 */ };
-      tmp21._setBottom = function _setBottom() { /* body not rendered: F8401 */ };
-      tmp21._updateBottomIfNecessary = function _updateBottomIfNecessary() { /* body not rendered: F8402 */ };
+      tmp21._onKeyboardChange = function _onKeyboardChange() {
+  var arg0;
+
+  closure_0._keyboardEvent = arg0;
+  const result = closure_0._updateBottomIfNecessary();
+
+};
+      tmp21._onKeyboardHide = function _onKeyboardHide() {
+  var arg0;
+
+  closure_0._keyboardEvent = null;
+  const result = closure_0._updateBottomIfNecessary();
+
+};
+      tmp21._onLayout = function _onLayout() {
+  var arg0;
+
+  return BUILTIN_58(function anon_0__onLayout() { /* body not rendered: F10407 */ }, this, arguments);
+
+};
+      tmp21._setBottom = function _setBottom() {
+  var arg0;
+
+  const obj = closure_0;
+  let flag = closure_0.props.enabled;
+  if (flag > null) {
+    flag = true;
+  }
+  obj._bottom = arg0;
+  if (flag) {
+    const obj1 = { bottom: null };
+    obj1.bottom = arg0;
+    obj.setState(obj1);
+  }
+
+};
+      tmp21._updateBottomIfNecessary = function _updateBottomIfNecessary() {
+
+  return BUILTIN_58(function anon_0__updateBottomIfNecessary() { /* body not rendered: F10408 */ }, this, arguments);
+
+};
       tmp21.state = { bottom: 0 };
       tmp21.viewRef = closure_4.createRef();
       return tmp21;

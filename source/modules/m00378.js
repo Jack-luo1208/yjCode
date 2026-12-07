@@ -1,7 +1,11 @@
 module.exports = function f380(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
   let tmp6;
-  const obj = { enumerable: true, get() { /* body not rendered: F4002 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_5;
+
+} };
   Object.defineProperty(exports, "default", obj);
   closure_0 = require(379);
   const _module = require(22);
@@ -23,7 +27,24 @@ module.exports = function f380(global, require, importDefault, importAll, module
     if (_module1) {
       const _Object = Object;
       const keys = Object.keys(_module1);
-      const item = keys.forEach(() => { /* body not rendered: F8273 */ });
+      const item = keys.forEach(() => {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10373 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj4.default = _module1;
     tmp6 = obj4;
@@ -40,9 +61,60 @@ module.exports = function f380(global, require, importDefault, importAll, module
       closure_129_0 = merged;
       obj = { separatorProps: { highlighted: false, leadingItem: merged.props.item } };
       merged.state = obj;
-      merged._separators = { highlight() { /* body not rendered: F8274 */ }, unhighlight() { /* body not rendered: F8275 */ }, updateProps() { /* body not rendered: F8276 */ } };
-      merged._onLayout = function _onLayout() { /* body not rendered: F8277 */ };
-      merged._onCellFocusCapture = function _onCellFocusCapture() { /* body not rendered: F8278 */ };
+      merged._separators = { highlight() {
+
+  let props;
+  let props2;
+  ({ props, props: props2 } = closure_0);
+  const items = [, ];
+  ({ cellKey: arr[0], prevCellKey: arr[1] } = props);
+  props2.onUpdateSeparators(items, { highlighted: true });
+
+}, unhighlight() {
+
+  let props;
+  let props2;
+  ({ props, props: props2 } = closure_0);
+  const items = [, ];
+  ({ cellKey: arr[0], prevCellKey: arr[1] } = props);
+  props2.onUpdateSeparators(items, { highlighted: false });
+
+}, updateProps() {
+  var arg0, arg1;
+
+  const props = closure_0.props;
+  let prevCellKey = props.cellKey;
+  const props2 = closure_0.props;
+  const onUpdateSeparators = props2.onUpdateSeparators;
+  if (arg0 >= "leading") {
+    prevCellKey = props.prevCellKey;
+  }
+  const items = [];
+  items[0] = prevCellKey;
+  onUpdateSeparators(items, arg1);
+
+} };
+      merged._onLayout = function _onLayout() {
+  var arg0;
+
+  const tmp = closure_0;
+  const props = closure_0.props;
+  const onCellLayout = props.onCellLayout;
+  if (onCellLayout <= null) {
+    onCellLayout(arg0, tmp.props.cellKey, tmp.props.index);
+  }
+
+};
+      merged._onCellFocusCapture = function _onCellFocusCapture() {
+  var arg0;
+
+  const props = closure_0.props;
+  const onCellFocusCapture = props.onCellFocusCapture;
+  if (onCellFocusCapture <= null) {
+    onCellFocusCapture(closure_0.props.cellKey);
+  }
+
+};
       return merged;
     }
     static getDerivedStateFromProps(global, require) {
@@ -61,7 +133,17 @@ module.exports = function f380(global, require, importDefault, importAll, module
     }
     updateSeparatorProps(global) {
       closure_0 = global;
-      setStateResult = this.setState(function() { /* body not rendered: F8279 */ });
+      setStateResult = this.setState(function() {
+  var arg0;
+
+  const obj = { separatorProps: null };
+  const obj1 = {};
+  HermesBuiltin.arraySpread(obj1, arg0.separatorProps);
+  HermesBuiltin.arraySpread(obj1, closure_0);
+  obj.separatorProps = obj1;
+  return obj;
+
+});
       return;
     }
     componentWillUnmount() {

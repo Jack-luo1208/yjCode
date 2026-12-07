@@ -8,11 +8,19 @@ module.exports = function f611(global, require, importDefault, importAll, module
     defineProperty(exports, "__esModule", { value: true });
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F4838 */ };
+    obj.get = function get() {
+
+  return closure_0;
+
+};
     Object.defineProperty(exports, "initialWindowMetrics", obj);
     const _Object3 = Object;
     const obj1 = { enumerable: true, get: null };
-    obj1.get = function get() { /* body not rendered: F4839 */ };
+    obj1.get = function get() {
+
+  return closure_1;
+
+};
     Object.defineProperty(exports, "initialWindowSafeAreaInsets", obj1);
     const _module = require(610);
     if (!_module) {

@@ -5,9 +5,26 @@ module.exports = function f112(global, require, importDefault, importAll, module
     defineProperty = Object.defineProperty;
   } catch (e) {
     defineProperty(exports, "__esModule", { value: true });
-    exports.DynamicallyInjectedByGestureHandler = function DynamicallyInjectedByGestureHandler() { /* body not rendered: F1908 */ };
+    exports.DynamicallyInjectedByGestureHandler = function DynamicallyInjectedByGestureHandler() {
+  var arg0;
+
+  closure_0.add(arg0);
+  return arg0;
+
+};
     exports.ConditionallyIgnoredEventHandlers = function ConditionallyIgnoredEventHandlers() { /* body not rendered: F1909 */ };
-    exports.isIgnored = function isIgnored() { /* body not rendered: F1910 */ };
+    exports.isIgnored = function isIgnored() {
+  var arg0;
+
+  try {
+    return false;
+  } catch (e) {
+    if (arg0 <= null) {
+      return closure_0.has(arg0);
+    }
+  }
+
+};
     const _module = require(47);
     const _WeakSet = WeakSet;
     const self = this;

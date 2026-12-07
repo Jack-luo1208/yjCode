@@ -5,7 +5,16 @@ module.exports = function f390(global, require, importDefault, importAll, module
     defineProperty = Object.defineProperty;
   } catch (e) {
     defineProperty(exports, "__esModule", { value: true });
-    exports.convertObjectFitToResizeMode = function convertObjectFitToResizeMode() { /* body not rendered: F4047 */ };
+    exports.convertObjectFitToResizeMode = function convertObjectFitToResizeMode() {
+  var arg0;
+
+  let tmp;
+  if (arg0 != null) {
+    tmp = closure_0[arg0];
+  }
+  return tmp;
+
+};
     closure_0 = { contain: "contain", cover: "cover", fill: "stretch", "scale-down": "contain", none: "none" };
   }
 }

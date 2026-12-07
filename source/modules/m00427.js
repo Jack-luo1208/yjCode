@@ -1,7 +1,11 @@
 module.exports = function f429(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp5;
   let tmp8;
-  const obj = { enumerable: true, get() { /* body not rendered: F4185 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(428);
   const _module1 = require(229);
@@ -27,5 +31,12 @@ module.exports = function f429(global, require, importDefault, importAll, module
   const _module6 = require(227);
   const _default = tmp5.default;
   _default.create({ container: { position: "absolute" }, safeAreaView: { flex: 1 } });
-  closure_1 = function InputAccessoryView() { /* body not rendered: F4186 */ };
+  closure_1 = function InputAccessoryView() {
+  var arg0;
+
+  const width = closure_0.default().width;
+  console.warn("<InputAccessoryView> is only supported on iOS.");
+  return null;
+
+};
 }

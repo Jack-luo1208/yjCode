@@ -1,9 +1,17 @@
 module.exports = function f202(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp5;
   const _Object = Object;
-  const obj = { enumerable: true, get() { /* body not rendered: F2801 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0.URLSearchParams;
+
+} };
   Object.defineProperty(exports, "URLSearchParams", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F2802 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "URL", obj1);
   const _module = require(177);
   if (!_module) {

@@ -1,10 +1,22 @@
 module.exports = function f152(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp7;
-  const obj = { enumerable: true, get() { /* body not rendered: F2492 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "PerformanceMark", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F2493 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "PerformanceMeasure", obj1);
-  const obj5 = { enumerable: true, get() { /* body not rendered: F2494 */ } };
+  const obj5 = { enumerable: true, get() {
+
+  return closure_3;
+
+} };
   Object.defineProperty(exports, "PerformanceMeasure_public", obj5);
   const _module = require(145);
   const _module1 = require(146);

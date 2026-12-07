@@ -1,8 +1,16 @@
 module.exports = function f399(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let obj3;
-  const obj = { enumerable: true, get() { /* body not rendered: F4078 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "default", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F4079 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "__INTERNAL_VIEW_CONFIG", obj1);
   const _module = require(59);
   closure_129_0 = _module;
@@ -13,7 +21,24 @@ module.exports = function f399(global, require, importDefault, importAll, module
     if (_module) {
       const _Object = Object;
       const keys = Object.keys(_module);
-      const item = keys.forEach(() => { /* body not rendered: F8355 */ });
+      const item = keys.forEach(() => {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10390 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj8.default = _module;
     obj3 = obj8;
@@ -30,5 +55,9 @@ module.exports = function f399(global, require, importDefault, importAll, module
   obj9.validAttributes = obj10;
   closure_0 = obj9;
   const obj11 = { diff: require(96).default };
-  closure_1 = obj3.get("RCTScrollView", () => { /* body not rendered: F4080 */ });
+  closure_1 = obj3.get("RCTScrollView", () => {
+
+  return closure_0;
+
+});
 }

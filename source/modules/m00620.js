@@ -2,13 +2,29 @@ module.exports = function f622(global, require, importDefault, importAll, module
   let tmp7;
   let tmp9;
   const _Object = Object;
-  const obj = { enumerable: true, get() { /* body not rendered: F4932 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0.default;
+
+} };
   _Object.defineProperty(exports, "GlassView", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F4933 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_1.default;
+
+} };
   Object.defineProperty(exports, "GlassContainer", obj1);
-  const obj7 = { enumerable: true, get() { /* body not rendered: F4934 */ } };
+  const obj7 = { enumerable: true, get() {
+
+  return closure_2.isLiquidGlassAvailable;
+
+} };
   Object.defineProperty(exports, "isLiquidGlassAvailable", obj7);
-  const obj8 = { enumerable: true, get() { /* body not rendered: F4935 */ } };
+  const obj8 = { enumerable: true, get() {
+
+  return closure_3.isGlassEffectAPIAvailable;
+
+} };
   Object.defineProperty(exports, "isGlassEffectAPIAvailable", obj8);
   const _module = require(621);
   if (!_module) {

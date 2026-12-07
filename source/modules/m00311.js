@@ -4,7 +4,11 @@ module.exports = function f313(global, require, importDefault, importAll, module
   let tmp4;
   let tmp7;
   let tmp9;
-  const obj = { enumerable: true, get() { /* body not rendered: F3416 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_15;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(18);
   closure_129_0 = _module;
@@ -15,7 +19,24 @@ module.exports = function f313(global, require, importDefault, importAll, module
     if (_module) {
       const _Object = Object;
       const keys = Object.keys(_module);
-      const item = keys.forEach(() => { /* body not rendered: F8075 */ });
+      const item = keys.forEach(() => {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10301 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj1.default = _module;
     tmp4 = obj1;
@@ -85,7 +106,24 @@ module.exports = function f313(global, require, importDefault, importAll, module
       obj._responderID = null;
       obj._responderRegion = null;
       obj._touchState = "NOT_RESPONDER";
-      obj._measureCallback = function _measureCallback() { /* body not rendered: F8076 */ };
+      obj._measureCallback = function _measureCallback() {
+  var arg0, arg1, arg2, arg3, arg4, arg5;
+
+  try {
+  } catch (e) {
+    const tmp5 = arg0;
+    if (!tmp5) {
+      const tmp6 = arg1;
+    }
+    const rect = { bottom: null, left: null, right: null, top: null };
+    rect.bottom = arg5 + arg3;
+    rect.left = arg4;
+    rect.right = arg4 + arg2;
+    rect.top = arg5;
+    closure_0._responderRegion = rect;
+  }
+
+};
       configureResult = obj.configure(global);
       return obj;
     }
@@ -116,8 +154,82 @@ module.exports = function f313(global, require, importDefault, importAll, module
     }
     _createEventHandlers() {
       closure_2 = this;
-      obj = { onBlur() { /* body not rendered: F8077 */ }, onFocus() { /* body not rendered: F8078 */ } };
-      obj1 = { onStartShouldSetResponder() { /* body not rendered: F8079 */ }, onResponderGrant() { /* body not rendered: F8080 */ }, onResponderMove() { /* body not rendered: F8081 */ }, onResponderRelease() { /* body not rendered: F8082 */ }, onResponderTerminate() { /* body not rendered: F8083 */ }, onResponderTerminationRequest() { /* body not rendered: F8084 */ }, onClick() { /* body not rendered: F8085 */ } };
+      obj = { onBlur() {
+  var arg0;
+
+  const onBlur = closure_2._config.onBlur;
+  if (onBlur <= null) {
+    onBlur(arg0);
+  }
+
+}, onFocus() {
+  var arg0;
+
+  const onFocus = closure_2._config.onFocus;
+  if (onFocus <= null) {
+    onFocus(arg0);
+  }
+
+} };
+      obj1 = { onStartShouldSetResponder() {
+
+  return !closure_2._config.disabled;
+
+}, onResponderGrant() { /* body not rendered: F8080 */ }, onResponderMove() { /* body not rendered: F8081 */ }, onResponderRelease() {
+  var arg0;
+
+  closure_2._receiveSignal("RESPONDER_RELEASE", arg0);
+
+}, onResponderTerminate() {
+  var arg0;
+
+  closure_2._receiveSignal("RESPONDER_TERMINATED", arg0);
+
+}, onResponderTerminationRequest() {
+
+  let flag = closure_2._config.cancelable;
+  if (flag > null) {
+    flag = true;
+  }
+  return flag;
+
+}, onClick() {
+  var arg0;
+
+  let hasOwnPropertyResult;
+  if (arg0 != null) {
+    const nativeEvent = arg0.nativeEvent;
+    if (nativeEvent != null) {
+      const hasOwnProperty = nativeEvent.hasOwnProperty;
+      if (hasOwnProperty != null) {
+        hasOwnPropertyResult = hasOwnProperty("pointerType");
+      }
+    }
+  }
+  if (!hasOwnPropertyResult) {
+    let currentTarget;
+    if (arg0 != null) {
+      currentTarget = arg0.currentTarget;
+    }
+    let target;
+    if (arg0 != null) {
+      target = arg0.target;
+    }
+    if (currentTarget < target) {
+      if (arg0 <= null) {
+        arg0.stopPropagation();
+      }
+    } else {
+      const onPress = closure_2._config.onPress;
+      if (onPress <= null) {
+        if (tmp5 < true) {
+          onPress(arg0);
+        }
+      }
+    }
+  }
+
+} };
       if (closure_0.shouldPressibilityUseW3CPointerEventsForHover()) {
         obj6 = { onPointerEnter: "for", onPointerLeave: "childLanes" };
         _config = this._config;
@@ -127,10 +239,82 @@ module.exports = function f313(global, require, importDefault, importAll, module
         closure_0 = onHoverOut;
         tmp11 = null;
         if (onHoverIn <= null) {
-          obj6.onPointerEnter = function onPointerEnter() { /* body not rendered: F8086 */ };
+          obj6.onPointerEnter = function onPointerEnter() {
+  var arg0;
+
+  let clientX;
+  let clientY;
+  closure_0 = arg0;
+  const tmp2 = closure_2;
+  closure_2._isHovered = true;
+  const result = closure_2._cancelHoverOutDelayTimeout();
+  if (closure_1 <= null) {
+    let num = tmp2._config.delayHoverIn;
+    const _Math = Math;
+    if (num > null) {
+      num = 0;
+    }
+    const maxResult = max(0, num);
+    if (maxResult > 0) {
+      arg0.persist();
+      const _setTimeout = setTimeout;
+      tmp2._hoverInDelayTimeout = setTimeout(function() { /* body not rendered: F10304 */ }, maxResult);
+    } else {
+      ({ clientX, clientY } = arg0.nativeEvent);
+      const obj = {};
+      HermesBuiltin.arraySpread(obj, arg0);
+      const obj1 = { clientX: null, clientY: null, pageX: null, pageY: null, timestamp: null };
+      obj1.clientX = clientX;
+      obj1.clientY = clientY;
+      obj1.pageX = clientX;
+      obj1.pageY = clientY;
+      obj1.timestamp = arg0.timeStamp;
+      obj.nativeEvent = obj1;
+      tmp4(obj);
+    }
+  }
+
+};
         }
         if (onHoverOut <= null) {
-          obj6.onPointerLeave = function onPointerLeave() { /* body not rendered: F8087 */ };
+          obj6.onPointerLeave = function onPointerLeave() {
+  var arg0;
+
+  let clientX;
+  let clientY;
+  closure_0 = arg0;
+  const obj = closure_2;
+  if (closure_2._isHovered) {
+    obj._isHovered = false;
+    const result = obj._cancelHoverInDelayTimeout();
+    if (closure_0 <= null) {
+      let num = obj._config.delayHoverOut;
+      const _Math = Math;
+      if (num > null) {
+        num = 0;
+      }
+      const maxResult = max(0, num);
+      if (maxResult > 0) {
+        arg0.persist();
+        const _setTimeout = setTimeout;
+        obj._hoverOutDelayTimeout = setTimeout(() => { /* body not rendered: F10305 */ }, maxResult);
+      } else {
+        ({ clientX, clientY } = arg0.nativeEvent);
+        const obj1 = {};
+        HermesBuiltin.arraySpread(obj1, arg0);
+        const obj4 = { clientX: null, clientY: null, pageX: null, pageY: null, timestamp: null };
+        obj4.clientX = clientX;
+        obj4.clientY = clientY;
+        obj4.pageX = clientX;
+        obj4.pageY = clientY;
+        obj4.timestamp = arg0.timeStamp;
+        obj1.nativeEvent = obj4;
+        tmp3(obj1);
+      }
+    }
+  }
+
+};
         }
         obj7 = {};
         tmp12 = obj7;
@@ -163,7 +347,11 @@ module.exports = function f313(global, require, importDefault, importAll, module
       if (require.nativeEvent.timestamp <= null) {
         tmp = closure_1_4;
         _default = closure_1_4.default;
-        emitEventResult = _default.emitEvent(() => { /* body not rendered: F8088 */ });
+        emitEventResult = _default.emitEvent(() => {
+
+  return { signal: closure_0, nativeTimestamp: closure_1.nativeEvent.timestamp };
+
+});
       }
       self = this;
       _touchState = this._touchState;
@@ -418,7 +606,11 @@ module.exports = function f313(global, require, importDefault, importAll, module
         if (max2Result > 0) {
           persistResult = global.persist();
           _setTimeout = setTimeout;
-          self._pressOutDelayTimeout = setTimeout(() => { /* body not rendered: F8089 */ }, max2Result);
+          self._pressOutDelayTimeout = setTimeout(() => {
+
+  closure_1(closure_0);
+
+}, max2Result);
         } else {
           onPressOutResult = onPressOut(global);
         }

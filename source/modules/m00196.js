@@ -1,6 +1,10 @@
 module.exports = function f198(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
-  const obj = { enumerable: true, get() { /* body not rendered: F2769 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(179);
   if (!_module) {
@@ -26,7 +30,12 @@ module.exports = function f198(global, require, importDefault, importAll, module
     }
   }
   const prototype = File.prototype;
-  Object.defineProperty(prototype, "name", { get: function name() { /* body not rendered: F2771 */ }, set: undefined });
+  Object.defineProperty(prototype, "name", { get: function name() {
+
+  closure_0(this.data.name != null, "Files must have a name set.");
+  return this.data.name;
+
+}, set: undefined });
   Object.defineProperty(prototype, "lastModified", { get: function lastModified() { /* body not rendered: F2772 */ }, set: undefined });
   closure_2 = File;
   closure_1 = File;

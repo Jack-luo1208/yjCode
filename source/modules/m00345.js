@@ -4,7 +4,11 @@ module.exports = function f347(global, require, importDefault, importAll, module
   let tmp15;
   let tmp5;
   let tmp9;
-  const obj = { enumerable: true, get() { /* body not rendered: F3714 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_4;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(332);
   const _module1 = require(18);
@@ -16,7 +20,24 @@ module.exports = function f347(global, require, importDefault, importAll, module
     if (_module1) {
       const _Object = Object;
       const keys = Object.keys(_module1);
-      const item = keys.forEach(() => { /* body not rendered: F8188 */ });
+      const item = keys.forEach(() => {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10336 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj1.default = _module1;
     tmp5 = obj1;
@@ -277,7 +298,13 @@ module.exports = function f347(global, require, importDefault, importAll, module
   closure_5 = Object.prototype.hasOwnProperty;
   let fn = Object.hasOwn;
   if (fn > null) {
-    fn = function() { /* body not rendered: F3725 */ };
+    fn = function() {
+  var arg0, arg1;
+
+  const call = closure_5.call;
+  return tmp == call ? closure_5(arg1) : call(arg0, arg1);
+
+};
   }
   closure_6 = fn;
 }

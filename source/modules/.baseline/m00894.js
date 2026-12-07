@@ -1,0 +1,51 @@
+module.exports = function f896(global, require, importDefault, importAll, module, exports, dependencyMap) {
+  closure_0 = require;
+  closure_1 = dependencyMap;
+  closure_2 = function _jsxruntime() { /* body not rendered: F6214 */ };
+  closure_3 = function _react() { /* body not rendered: F6215 */ };
+  closure_25 = function _getRequireWildcardCache() { /* body not rendered: F6216 */ };
+  closure_26 = function useSortedScreens() { /* body not rendered: F6217 */ };
+  closure_28 = function getQualifiedRouteComponent() { /* body not rendered: F6218 */ };
+  closure_29 = function AllRoutesProtectedWarning() { /* body not rendered: F6219 */ };
+  closure_30 = function AnalyticsListeners() { /* body not rendered: F6220 */ };
+  closure_31 = function screenOptionsFactory() { /* body not rendered: F6221 */ };
+  closure_32 = function routeToScreen() { /* body not rendered: F6222 */ };
+  const obj = {};
+  Object.defineProperty(obj, "getQualifiedRouteComponent", { get: function getQualifiedRouteComponent() { /* body not rendered: F6223 */ }, set: undefined });
+  Object.defineProperty(obj, "getSingularId", { get: function getSingularId() { /* body not rendered: F6224 */ }, set: undefined });
+  Object.defineProperty(obj, "routeToScreen", { get: function routeToScreen() { /* body not rendered: F6225 */ }, set: undefined });
+  Object.defineProperty(obj, "screenOptionsFactory", { get: function screenOptionsFactory() { /* body not rendered: F6226 */ }, set: undefined });
+  Object.defineProperty(obj, "useSortedScreens", { get: function useSortedScreens() { /* body not rendered: F6227 */ }, set: undefined });
+  for (const key10032 in obj) {
+    let tmp3 = key10032;
+    let _Object = Object;
+    let obj1 = { enumerable: true, get: null };
+    let _Object2 = Object;
+    obj1.get = Object.getOwnPropertyDescriptor(obj, key10032).get;
+    let definePropertyResult1 = defineProperty(exports, key10032, obj1);
+    continue;
+  }
+  closure_4 = require(612);
+  closure_5 = require(882);
+  closure_6 = require(895);
+  closure_7 = require(615);
+  closure_8 = require(897);
+  closure_9 = require(899);
+  closure_10 = require(900);
+  closure_11 = require(901);
+  closure_12 = require(907);
+  closure_13 = require(613);
+  closure_14 = require(627);
+  closure_15 = require(712);
+  closure_16 = require(885);
+  closure_17 = require(633);
+  closure_18 = require(616);
+  closure_19 = require(909);
+  closure_20 = require(908);
+  closure_21 = require(910);
+  closure_22 = require(934);
+  closure_23 = require(936);
+  closure_24 = require(937);
+  const weakMap = new WeakMap();
+  closure_27 = weakMap;
+}

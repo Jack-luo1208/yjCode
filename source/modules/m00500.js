@@ -1,7 +1,16 @@
 module.exports = function f502(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
-  closure_1 = function toExtendedError() { /* body not rendered: F4413 */ };
-  const obj = { enumerable: true, get() { /* body not rendered: F4414 */ } };
+  closure_1 = function toExtendedError() {
+  var arg0;
+
+  return closure_0.default(arg0);
+
+};
+  const obj = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(166);
   if (!_module) {

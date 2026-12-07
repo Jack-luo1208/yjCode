@@ -1,9 +1,17 @@
 module.exports = function f133(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp5;
   let tmp7;
-  const obj = { enumerable: true, get() { /* body not rendered: F2022 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_3;
+
+} };
   Object.defineProperty(exports, "default", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F2023 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_4;
+
+} };
   Object.defineProperty(exports, "ReadOnlyCharacterData_public", obj1);
   closure_0 = require(35);
   closure_1 = require(128);
@@ -65,9 +73,27 @@ module.exports = function f133(global, require, importDefault, importAll, module
     }
   }
   const prototype = ReadOnlyCharacterData.prototype;
-  Object.defineProperty(prototype, "nextElementSibling", { get: function nextElementSibling() { /* body not rendered: F2025 */ }, set: undefined });
-  Object.defineProperty(prototype, "previousElementSibling", { get: function previousElementSibling() { /* body not rendered: F2026 */ }, set: undefined });
-  Object.defineProperty(prototype, "data", { get: function data() { /* body not rendered: F2027 */ }, set: undefined });
+  Object.defineProperty(prototype, "nextElementSibling", { get: function nextElementSibling() {
+
+  return closure_1.getElementSibling(this, "next");
+
+}, set: undefined });
+  Object.defineProperty(prototype, "previousElementSibling", { get: function previousElementSibling() {
+
+  return closure_1.getElementSibling(this, "previous");
+
+}, set: undefined });
+  Object.defineProperty(prototype, "data", { get: function data() {
+
+  const nativeTextReference = closure_0.getNativeTextReference(this);
+  if (nativeTextReference <= null) {
+    const _default = closure_2.default;
+    return _default.getTextContent(nativeTextReference);
+  } else {
+    return "";
+  }
+
+}, set: undefined });
   Object.defineProperty(prototype, "length", { get: function length() { /* body not rendered: F2028 */ }, set: undefined });
   Object.defineProperty(prototype, "textContent", { get: function textContent() { /* body not rendered: F2029 */ }, set: undefined });
   Object.defineProperty(prototype, "nodeValue", { get: function nodeValue() { /* body not rendered: F2030 */ }, set: undefined });

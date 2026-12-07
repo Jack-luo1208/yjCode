@@ -1,13 +1,36 @@
 module.exports = function f932(global, require, importDefault, importAll, module, exports, dependencyMap) {
   closure_0 = require;
   closure_1 = dependencyMap;
-  closure_2 = function _react() { /* body not rendered: F6402 */ };
+  closure_2 = function _react() {
+
+  const tmp = closure_0(closure_1[0]);
+  closure_129_0 = tmp;
+  closure_2 = function _react() {
+
+  return closure_0;
+
+};
+  return tmp;
+
+};
   closure_4 = function hasBackTarget() { /* body not rendered: F6403 */ };
   closure_5 = function getFocusedCanGoBack() { /* body not rendered: F6404 */ };
   const obj = {};
-  Object.defineProperty(obj, "CanGoBackContext", { get: function CanGoBackContext() { /* body not rendered: F6405 */ }, set: undefined });
-  Object.defineProperty(obj, "getFocusedCanGoBack", { get: function getFocusedCanGoBack() { /* body not rendered: F6406 */ }, set: undefined });
-  Object.defineProperty(obj, "hasBackTarget", { get: function hasBackTarget() { /* body not rendered: F6407 */ }, set: undefined });
+  Object.defineProperty(obj, "CanGoBackContext", { get: function CanGoBackContext() {
+
+  return closure_3;
+
+}, set: undefined });
+  Object.defineProperty(obj, "getFocusedCanGoBack", { get: function getFocusedCanGoBack() {
+
+  return closure_5;
+
+}, set: undefined });
+  Object.defineProperty(obj, "hasBackTarget", { get: function hasBackTarget() {
+
+  return closure_4;
+
+}, set: undefined });
   for (const key10022 in obj) {
     let tmp2 = key10022;
     let _Object = Object;

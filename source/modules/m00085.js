@@ -3,7 +3,11 @@ module.exports = function f87(global, require, importDefault, importAll, module,
   let tmp4;
   let tmp6;
   let tmp8;
-  const obj = { enumerable: true, get() { /* body not rendered: F1822 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_5;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(86);
   if (!_module) {
@@ -88,7 +92,12 @@ module.exports = function f87(global, require, importDefault, importAll, module,
   }
   closure_4 = Dimensions;
   const _default = tmp4.default;
-  _default.addListener("didUpdateDimensions", () => { /* body not rendered: F1827 */ });
+  _default.addListener("didUpdateDimensions", () => {
+  var arg0;
+
+  const result = closure_4.set(arg0);
+
+});
   const _default2 = tmp8.default;
   const result = Dimensions.set(_default2.getConstants().Dimensions);
   closure_5 = Dimensions;

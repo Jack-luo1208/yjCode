@@ -1,9 +1,21 @@
 module.exports = function f427(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F4175 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "default", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F4176 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "__INTERNAL_VIEW_CONFIG", obj1);
-  const obj7 = { enumerable: true, get() { /* body not rendered: F4177 */ } };
+  const obj7 = { enumerable: true, get() {
+
+  return closure_3;
+
+} };
   Object.defineProperty(exports, "Commands", obj7);
   const _module = require(111);
   const _module1 = require(305);
@@ -16,6 +28,20 @@ module.exports = function f427(global, require, importDefault, importAll, module
   HermesBuiltin.arraySpread(obj9, ConditionallyIgnoredEventHandlers({ onDrawerSlide: true, onDrawerStateChanged: true, onDrawerOpen: true, onDrawerClose: true }));
   obj8.validAttributes = obj9;
   closure_1 = obj8;
-  closure_2 = _module3.get("AndroidDrawerLayout", () => { /* body not rendered: F4178 */ });
-  closure_3 = { openDrawer() { /* body not rendered: F4179 */ }, closeDrawer() { /* body not rendered: F4180 */ } };
+  closure_2 = _module3.get("AndroidDrawerLayout", () => {
+
+  return closure_1;
+
+});
+  closure_3 = { openDrawer() {
+  var arg0;
+
+  closure_0(arg0, "openDrawer", []);
+
+}, closeDrawer() {
+  var arg0;
+
+  closure_0(arg0, "closeDrawer", []);
+
+} };
 }

@@ -12,11 +12,19 @@ module.exports = function f1131(global, require, importDefault, importAll, modul
     const _Object = Object;
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F7348 */ };
+    obj.get = function get() {
+
+  return closure_8;
+
+};
     Object.defineProperty(exports, "UploadTask", obj);
     const _Object3 = Object;
     const obj1 = { enumerable: true, get: null };
-    obj1.get = function get() { /* body not rendered: F7349 */ };
+    obj1.get = function get() {
+
+  return closure_9;
+
+};
     Object.defineProperty(exports, "DownloadTask", obj1);
     const _module = require(300);
     closure_0 = require(1125);
@@ -113,7 +121,17 @@ module.exports = function f1131(global, require, importDefault, importAll, modul
           _Promise = Promise;
           _nativeTask = self._nativeTask;
           resolved = Promise.resolve(_nativeTask.pause());
-          self._pauseRequest = resolved.then(function() { /* body not rendered: F9835 */ });
+          self._pauseRequest = resolved.then(function() {
+  var arg0;
+
+  let resumeData;
+  const tmp = closure_0;
+  if (arg0 != null) {
+    resumeData = arg0.resumeData;
+  }
+  tmp._resumeData = resumeData;
+
+});
           return;
         } else {
           _Error = Error;

@@ -1,8 +1,29 @@
 module.exports = function f794(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
   let tmp7;
-  closure_2 = function useTransitionProgress() { /* body not rendered: F5799 */ };
-  const obj = { enumerable: true, get() { /* body not rendered: F5800 */ } };
+  closure_2 = function useTransitionProgress() {
+
+  let context;
+  try {
+    context = closure_0.useContext(closure_1.default);
+  } catch (e) {
+    if (context >= undefined) {
+      const _Error = Error;
+      const self = this;
+      const self2 = this;
+      const error = new Error("Couldn't find values for transition progress. Are you inside a screen in Native Stack?");
+      throw error;
+    } else {
+      return context;
+    }
+  }
+
+};
+  const obj = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(50);
   closure_129_0 = _module;
@@ -13,7 +34,25 @@ module.exports = function f794(global, require, importDefault, importAll, module
     if (_module) {
       const _Object = Object;
       const keys = Object.keys(_module);
-      const item = keys.forEach(() => { /* body not rendered: F9032 */ });
+      const item = keys.forEach(() => {
+  var arg0;
+
+  try {
+    closure_0 = arg0;
+  } catch (e) {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp5 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10690 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp5, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj1.default = _module;
     tmp4 = obj1;

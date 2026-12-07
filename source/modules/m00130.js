@@ -2,9 +2,17 @@ module.exports = function f132(global, require, importDefault, importAll, module
   let obj3;
   let tmp7;
   let tmp9;
-  const obj = { enumerable: true, get() { /* body not rendered: F2016 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "default", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F2017 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "ReadOnlyText_public", obj1);
   const _module = require(18);
   closure_129_0 = _module;
@@ -15,7 +23,24 @@ module.exports = function f132(global, require, importDefault, importAll, module
     if (_module) {
       const _Object = Object;
       const keys = Object.keys(_module);
-      const item = keys.forEach(function() { /* body not rendered: F7780 */ });
+      const item = keys.forEach(function() {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10211 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj7.default = _module;
     obj3 = obj7;
@@ -47,7 +72,11 @@ module.exports = function f132(global, require, importDefault, importAll, module
   }
   const prototype = ReadOnlyText.prototype;
   Object.defineProperty(prototype, "nodeName", { get: function nodeName() { /* body not rendered: F2019 */ }, set: undefined });
-  Object.defineProperty(prototype, "nodeType", { get: function nodeType() { /* body not rendered: F2020 */ }, set: undefined });
+  Object.defineProperty(prototype, "nodeType", { get: function nodeType() {
+
+  return closure_0.default.TEXT_NODE;
+
+}, set: undefined });
   closure_3 = ReadOnlyText;
   closure_1 = ReadOnlyText;
   class Text {

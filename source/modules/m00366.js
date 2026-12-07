@@ -4,7 +4,11 @@ module.exports = function f368(global, require, importDefault, importAll, module
   let tmp4;
   let tmp7;
   let tmp9;
-  const obj = { enumerable: true, get() { /* body not rendered: F3862 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_11;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(18);
   closure_129_0 = _module;
@@ -15,7 +19,24 @@ module.exports = function f368(global, require, importDefault, importAll, module
     if (_module) {
       const _Object = Object;
       const keys = Object.keys(_module);
-      const item = keys.forEach(() => { /* body not rendered: F8211 */ });
+      const item = keys.forEach(() => {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10354 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj1.default = _module;
     tmp4 = obj1;
@@ -82,9 +103,58 @@ module.exports = function f368(global, require, importDefault, importAll, module
       closure_0 = tmp1;
       closure_129_0 = tmp1;
       tmp1._virtualizedListPairs = [];
-      tmp1._captureRef = function _captureRef() { /* body not rendered: F8212 */ };
-      tmp1._getItem = function _getItem() { /* body not rendered: F8213 */ };
-      tmp1._getItemCount = function _getItemCount() { /* body not rendered: F8214 */ };
+      tmp1._captureRef = function _captureRef() {
+  var arg0;
+
+  closure_0._listRef = arg0;
+
+};
+      tmp1._getItem = function _getItem() {
+  var arg0, arg1;
+
+  let num = closure_0.props.numColumns;
+  if (num > null) {
+    num = 1;
+  }
+  if (num > 1) {
+    let num2;
+    const items = [];
+    for (let num2 = 0; num2 < num; num2 = num2 + 1) {
+      let sum = arg1 * num + num2;
+      let tmp2 = num2;
+      if (sum < arg0.length) {
+        let arr1 = items.push(arg0[sum]);
+      }
+    }
+    return items;
+  } else {
+    return arg0[arg1];
+  }
+
+};
+      tmp1._getItemCount = function _getItemCount() {
+  var arg0;
+
+  if (arg0 <= null) {
+    const _Object = Object;
+    if (typeof Object(arg0).length === "number") {
+      let length;
+      let num = closure_0.props.numColumns;
+      if (num > null) {
+        num = 1;
+      }
+      if (num > 1) {
+        const _Math = Math;
+        length = Math.ceil(arg0.length / num);
+      } else {
+        length = arg0.length;
+      }
+      return length;
+    }
+  }
+  return 0;
+
+};
       tmp1._keyExtractor = function _keyExtractor() { /* body not rendered: F8215 */ };
       tmp1._renderer = function _renderer() { /* body not rendered: F8216 */ };
       tmp1._memoizedRenderer = closure_2.default(tmp1._renderer);
@@ -92,7 +162,13 @@ module.exports = function f368(global, require, importDefault, importAll, module
       props = tmp1.props;
       if (tmp1.props.viewabilityConfigCallbackPairs) {
         prop = props.viewabilityConfigCallbackPairs;
-        tmp1._virtualizedListPairs = prop.map(() => { /* body not rendered: F8217 */ });
+        tmp1._virtualizedListPairs = prop.map(() => {
+  var arg0;
+
+  const obj = { viewabilityConfig: arg0.viewabilityConfig, onViewableItemsChanged: closure_0._createOnViewableItemsChanged(arg0.onViewableItemsChanged) };
+  return obj;
+
+});
       } else if (props.onViewableItemsChanged) {
         prop1 = tmp1._virtualizedListPairs;
         obj1 = { viewabilityConfig: null, onViewableItemsChanged: null };
@@ -233,7 +309,34 @@ module.exports = function f368(global, require, importDefault, importAll, module
     _createOnViewableItemsChanged(global) {
       closure_1 = this;
       closure_0 = global;
-      return () => { /* body not rendered: F8220 */ };
+      return () => {
+  var arg0;
+
+  let num = closure_1.props.numColumns;
+  if (num > null) {
+    num = 1;
+  }
+  const tmp = closure_0;
+  if (tmp) {
+    if (num > 1) {
+      const items = [];
+      closure_0 = items;
+      const items1 = [];
+      closure_1 = items1;
+      const viewableItems = arg0.viewableItems;
+      const item = viewableItems.forEach(() => { /* body not rendered: F10358 */ });
+      const changed = arg0.changed;
+      const item1 = changed.forEach(() => { /* body not rendered: F10359 */ });
+      const obj = { viewableItems: null, changed: null };
+      obj.viewableItems = items1;
+      obj.changed = items;
+      tmp(obj);
+    } else {
+      tmp(arg0);
+    }
+  }
+
+};
     }
     render() {
       self = this;

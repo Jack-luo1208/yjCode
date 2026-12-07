@@ -13,31 +13,83 @@ module.exports = function f69(global, require, importDefault, importAll, module,
   let tmp38;
   let tmp40;
   let tmp42;
-  const obj = { enumerable: true, get() { /* body not rendered: F1736 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_12;
+
+} };
   Object.defineProperty(exports, "default", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F1737 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "colorAttribute", obj1);
-  const obj42 = { enumerable: true, get() { /* body not rendered: F1738 */ } };
+  const obj42 = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "filterAttribute", obj42);
-  const obj43 = { enumerable: true, get() { /* body not rendered: F1739 */ } };
+  const obj43 = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "boxShadowAttribute", obj43);
-  const obj44 = { enumerable: true, get() { /* body not rendered: F1740 */ } };
+  const obj44 = { enumerable: true, get() {
+
+  return closure_3;
+
+} };
   Object.defineProperty(exports, "backgroundImageAttribute", obj44);
-  const obj45 = { enumerable: true, get() { /* body not rendered: F1741 */ } };
+  const obj45 = { enumerable: true, get() {
+
+  return closure_4;
+
+} };
   Object.defineProperty(exports, "backgroundSizeAttribute", obj45);
-  const obj46 = { enumerable: true, get() { /* body not rendered: F1742 */ } };
+  const obj46 = { enumerable: true, get() {
+
+  return closure_5;
+
+} };
   Object.defineProperty(exports, "backgroundPositionAttribute", obj46);
-  const obj47 = { enumerable: true, get() { /* body not rendered: F1743 */ } };
+  const obj47 = { enumerable: true, get() {
+
+  return closure_6;
+
+} };
   Object.defineProperty(exports, "backgroundRepeatAttribute", obj47);
-  const obj48 = { enumerable: true, get() { /* body not rendered: F1744 */ } };
+  const obj48 = { enumerable: true, get() {
+
+  return closure_7;
+
+} };
   Object.defineProperty(exports, "transformAttribute", obj48);
-  const obj49 = { enumerable: true, get() { /* body not rendered: F1745 */ } };
+  const obj49 = { enumerable: true, get() {
+
+  return closure_8;
+
+} };
   Object.defineProperty(exports, "transformOriginAttribute", obj49);
-  const obj50 = { enumerable: true, get() { /* body not rendered: F1746 */ } };
+  const obj50 = { enumerable: true, get() {
+
+  return closure_9;
+
+} };
   Object.defineProperty(exports, "fontVariantAttribute", obj50);
-  const obj51 = { enumerable: true, get() { /* body not rendered: F1747 */ } };
+  const obj51 = { enumerable: true, get() {
+
+  return closure_10;
+
+} };
   Object.defineProperty(exports, "fontVariationSettingsAttribute", obj51);
-  const obj52 = { enumerable: true, get() { /* body not rendered: F1748 */ } };
+  const obj52 = { enumerable: true, get() {
+
+  return closure_11;
+
+} };
   Object.defineProperty(exports, "aspectRatioAttribute", obj52);
   const _module = require(18);
   closure_129_0 = _module;
@@ -48,7 +100,27 @@ module.exports = function f69(global, require, importDefault, importAll, module,
     if (_module) {
       const _Object = Object;
       const keys = Object.keys(_module);
-      const item = keys.forEach(function() { /* body not rendered: F7740 */ });
+      const item = keys.forEach(function() {
+  var arg0;
+
+  try {
+    closure_0 = arg0;
+  } catch (e) {
+    if (arg0 < "default") {
+      const _Object = Object;
+      let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+      const _Object2 = Object;
+      const tmp5 = closure_1;
+      if (!ownPropertyDescriptor.get) {
+        const obj = { enumerable: true, get: null };
+        obj.get = function get() { /* body not rendered: F10196 */ };
+        ownPropertyDescriptor = obj;
+      }
+      defineProperty(tmp5, arg0, ownPropertyDescriptor);
+    }
+  }
+
+});
     }
     obj53.default = _module;
     obj14 = obj53;

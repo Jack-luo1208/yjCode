@@ -3,10 +3,35 @@ module.exports = function f124(global, require, importDefault, importAll, module
   let tmp5;
   let tmp7;
   let tmp9;
-  const obj = { enumerable: true, get() { /* body not rendered: F1946 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_8;
+
+} };
   Object.defineProperty(exports, "default", obj);
-  exports.createReactNativeDocument = function createReactNativeDocument() { /* body not rendered: F1945 */ };
-  const obj1 = { enumerable: true, get() { /* body not rendered: F1947 */ } };
+  exports.createReactNativeDocument = function createReactNativeDocument() {
+  var arg0;
+
+  const reactNativeDocumentInstanceHandle = closure_3.createReactNativeDocumentInstanceHandle(arg0);
+  if (typeof closure_8 !== "function") {
+    const merged = Object.assign();
+  }
+  const tmp3 = new closure_10(reactNativeDocumentInstanceHandle, null, tmp);
+  tmp3._rootTag = arg0;
+  const reactNativeDocumentElementInstanceHandle = closure_2.createReactNativeDocumentElementInstanceHandle();
+  const _default1 = new closure_4.default(arg0, null, reactNativeDocumentElementInstanceHandle, tmp3);
+  const _default = closure_7.default;
+  const result = closure_2.setNativeElementReferenceForReactNativeDocumentElementInstanceHandle(reactNativeDocumentElementInstanceHandle, _default.linkRootNode(arg0, reactNativeDocumentElementInstanceHandle));
+  const result1 = closure_2.setPublicInstanceForReactNativeDocumentElementInstanceHandle(reactNativeDocumentElementInstanceHandle, _default1);
+  tmp3._documentElement = _default1;
+  return tmp3;
+
+};
+  const obj1 = { enumerable: true, get() {
+
+  return closure_9;
+
+} };
   Object.defineProperty(exports, "ReactNativeDocument_public", obj1);
   closure_0 = require(15);
   closure_1 = require(35);
@@ -80,12 +105,22 @@ module.exports = function f124(global, require, importDefault, importAll, module
   }
   const prototype = ReactNativeDocument.prototype;
   Object.defineProperty(prototype, "childElementCount", { get: function childElementCount() { /* body not rendered: F1949 */ }, set: undefined });
-  Object.defineProperty(prototype, "children", { get: function children() { /* body not rendered: F1950 */ }, set: undefined });
+  Object.defineProperty(prototype, "children", { get: function children() {
+
+  const items = [];
+  items[0] = this.documentElement;
+  return closure_0.createHTMLCollection(items);
+
+}, set: undefined });
   Object.defineProperty(prototype, "documentElement", { get: function documentElement() { /* body not rendered: F1951 */ }, set: undefined });
   Object.defineProperty(prototype, "firstElementChild", { get: function firstElementChild() { /* body not rendered: F1952 */ }, set: undefined });
   Object.defineProperty(prototype, "lastElementChild", { get: function lastElementChild() { /* body not rendered: F1953 */ }, set: undefined });
   Object.defineProperty(prototype, "nodeName", { get: function nodeName() { /* body not rendered: F1954 */ }, set: undefined });
-  Object.defineProperty(prototype, "nodeType", { get: function nodeType() { /* body not rendered: F1955 */ }, set: undefined });
+  Object.defineProperty(prototype, "nodeType", { get: function nodeType() {
+
+  return closure_6.default.DOCUMENT_NODE;
+
+}, set: undefined });
   Object.defineProperty(prototype, "nodeValue", { get: function nodeValue() { /* body not rendered: F1956 */ }, set: undefined });
   Object.defineProperty(prototype, "textContent", { get: function textContent() { /* body not rendered: F1957 */ }, set: undefined });
   closure_10 = ReactNativeDocument;

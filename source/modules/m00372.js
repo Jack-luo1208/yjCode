@@ -1,6 +1,10 @@
 module.exports = function f374(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
-  const obj = { enumerable: true, get() { /* body not rendered: F3947 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "CellRenderMask", obj);
   const _module = require(22);
   if (!_module) {
@@ -129,7 +133,13 @@ module.exports = function f374(global, require, importDefault, importAll, module
       everyResult = this._numCells === global._numCells && self._regions.length === global._regions.length;
       if (everyResult) {
         _regions = self._regions;
-        everyResult = _regions.every(() => { /* body not rendered: F8260 */ });
+        everyResult = _regions.every(() => {
+  var arg0, arg1;
+
+  const tmp = closure_0;
+  return arg0.first === closure_0._regions[arg1].first && arg0.last === tmp._regions[arg1].last && arg0.isSpacer === tmp._regions[arg1].isSpacer;
+
+});
       }
       return everyResult;
     }

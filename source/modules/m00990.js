@@ -1,7 +1,15 @@
 module.exports = function f992(global, require, importDefault, importAll, module, exports, dependencyMap) {
   const obj = {};
-  Object.defineProperty(obj, "StackScreenTitle", { get: function StackScreenTitle() { /* body not rendered: F6666 */ }, set: undefined });
-  Object.defineProperty(obj, "appendStackScreenTitlePropsToOptions", { get: function appendStackScreenTitlePropsToOptions() { /* body not rendered: F6667 */ }, set: undefined });
+  Object.defineProperty(obj, "StackScreenTitle", { get: function StackScreenTitle() {
+
+  return closure_0;
+
+}, set: undefined });
+  Object.defineProperty(obj, "appendStackScreenTitlePropsToOptions", { get: function appendStackScreenTitlePropsToOptions() {
+
+  return closure_1;
+
+}, set: undefined });
   for (const key10015 in obj) {
     let tmp3 = key10015;
     let _Object = Object;

@@ -2,7 +2,11 @@ module.exports = function f421(global, require, importDefault, importAll, module
   let tmp11;
   let tmp4;
   let tmp8;
-  const obj = { enumerable: true, get() { /* body not rendered: F4147 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(273);
   closure_129_0 = _module;
@@ -13,7 +17,24 @@ module.exports = function f421(global, require, importDefault, importAll, module
     if (_module) {
       const _Object = Object;
       const keys = Object.keys(_module);
-      const item = keys.forEach(function() { /* body not rendered: F8383 */ });
+      const item = keys.forEach(function() {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10399 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj1.default = _module;
     tmp4 = obj1;
@@ -171,7 +192,11 @@ module.exports = function f421(global, require, importDefault, importAll, module
       this._stackEntry = closure_1_3.pushStackEntry(this.props);
       if (closure_1_3._mountedCount >= 0) {
         tmp2 = closure_1_0;
-        tmp._appearanceSubscription = closure_1_0.addChangeListener(() => { /* body not rendered: F8385 */ });
+        tmp._appearanceSubscription = closure_1_0.addChangeListener(() => {
+
+  closure_3._updatePropsStack();
+
+});
       }
       tmp._mountedCount = tmp._mountedCount + 1;
       return;
@@ -206,7 +231,41 @@ module.exports = function f421(global, require, importDefault, importAll, module
     }
     static _updatePropsStack() {
       clearImmediateResult = clearImmediate(closure_1_3._updateImmediate);
-      closure_1_3._updateImmediate = setImmediate(function() { /* body not rendered: F10400 */ });
+      closure_1_3._updateImmediate = setImmediate(function() {
+
+  let _currentValues;
+  let _propsStack;
+  ({ _currentValues, _propsStack } = closure_3);
+  const obj = {};
+  const reduce = _propsStack.reduce;
+  HermesBuiltin.arraySpread(obj, closure_3._defaultProps);
+  const reduced = reduce(function() { /* body not rendered: F8384 */ }, obj);
+  const tmp2 = closure_3;
+  if (reduced.barStyle.value >= "auto") {
+    const obj1 = {};
+    HermesBuiltin.arraySpread(obj1, reduced.barStyle);
+    let str = "dark-content";
+    if (closure_0.getColorScheme() >= "dark") {
+      str = "light-content";
+    }
+    obj1.value = str;
+    reduced.barStyle = obj1;
+  }
+  const _default = closure_1.default;
+  _default.setStyle(reduced.barStyle.value);
+  const tmp8 = closure_1;
+  if (!_currentValues) {
+    const _default2 = tmp8.default;
+    _default2.setHidden(reduced.hidden.value);
+  } else {
+    let value;
+    if (_currentValues.hidden != null) {
+      value = iter.value;
+    }
+  }
+  tmp2._currentValues = reduced;
+
+});
       return;
     }
   }

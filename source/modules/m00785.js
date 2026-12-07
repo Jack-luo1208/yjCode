@@ -24,9 +24,19 @@ module.exports = function f787(global, require, importDefault, importAll, module
     }
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F5785 */ };
+    obj.get = function get() {
+
+  return closure_3;
+
+};
     Object.defineProperty(exports, "default", obj);
-    exports.FooterComponent = function FooterComponent() { /* body not rendered: F5784 */ };
+    exports.FooterComponent = function FooterComponent() {
+  var arg0;
+
+  const obj = { collapsable: false, children: arg0.children };
+  return closure_1.jsx(closure_2, obj);
+
+};
     const _module = require(50);
     const _module1 = require(786);
     if (!_module1) {

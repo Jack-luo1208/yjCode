@@ -1,20 +1,80 @@
 module.exports = function f998(global, require, importDefault, importAll, module, exports, dependencyMap) {
   const obj = {};
-  Object.defineProperty(obj, "useCanDismiss", { get: function useCanDismiss() { /* body not rendered: F6695 */ }, set: undefined });
-  Object.defineProperty(obj, "useCanGoBack", { get: function useCanGoBack() { /* body not rendered: F6696 */ }, set: undefined });
-  Object.defineProperty(obj, "useCurrentRouteInfo", { get: function useCurrentRouteInfo() { /* body not rendered: F6697 */ }, set: undefined });
-  Object.defineProperty(obj, "useGlobalSearchParams", { get: function useGlobalSearchParams() { /* body not rendered: F6698 */ }, set: undefined });
-  Object.defineProperty(obj, "useLoaderData", { get: function useLoaderData() { /* body not rendered: F6699 */ }, set: undefined });
-  Object.defineProperty(obj, "useLocalSearchParams", { get: function useLocalSearchParams() { /* body not rendered: F6700 */ }, set: undefined });
-  Object.defineProperty(obj, "useNavigationContainerRef", { get: function useNavigationContainerRef() { /* body not rendered: F6701 */ }, set: undefined });
-  Object.defineProperty(obj, "usePathname", { get: function usePathname() { /* body not rendered: F6702 */ }, set: undefined });
-  Object.defineProperty(obj, "useRootNavigation", { get: function useRootNavigation() { /* body not rendered: F6703 */ }, set: undefined });
-  Object.defineProperty(obj, "useRootNavigationState", { get: function useRootNavigationState() { /* body not rendered: F6704 */ }, set: undefined });
-  Object.defineProperty(obj, "useRouteInfo", { get: function useRouteInfo() { /* body not rendered: F6705 */ }, set: undefined });
-  Object.defineProperty(obj, "useRouter", { get: function useRouter() { /* body not rendered: F6706 */ }, set: undefined });
-  Object.defineProperty(obj, "useSearchParams", { get: function useSearchParams() { /* body not rendered: F6707 */ }, set: undefined });
-  Object.defineProperty(obj, "useSegments", { get: function useSegments() { /* body not rendered: F6708 */ }, set: undefined });
-  Object.defineProperty(obj, "useUnstableGlobalHref", { get: function useUnstableGlobalHref() { /* body not rendered: F6709 */ }, set: undefined });
+  Object.defineProperty(obj, "useCanDismiss", { get: function useCanDismiss() {
+
+  return closure_3.useCanDismiss;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useCanGoBack", { get: function useCanGoBack() {
+
+  return closure_2.useCanGoBack;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useCurrentRouteInfo", { get: function useCurrentRouteInfo() {
+
+  return closure_14.useCurrentRouteInfo;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useGlobalSearchParams", { get: function useGlobalSearchParams() {
+
+  return closure_10.useGlobalSearchParams;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useLoaderData", { get: function useLoaderData() {
+
+  return closure_13.useLoaderData;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useLocalSearchParams", { get: function useLocalSearchParams() {
+
+  return closure_11.useLocalSearchParams;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useNavigationContainerRef", { get: function useNavigationContainerRef() {
+
+  return closure_5.useNavigationContainerRef;
+
+}, set: undefined });
+  Object.defineProperty(obj, "usePathname", { get: function usePathname() {
+
+  return closure_9.usePathname;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useRootNavigation", { get: function useRootNavigation() {
+
+  return closure_4.useRootNavigation;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useRootNavigationState", { get: function useRootNavigationState() {
+
+  return closure_1.useRootNavigationState;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useRouteInfo", { get: function useRouteInfo() {
+
+  return closure_0.useRouteInfo;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useRouter", { get: function useRouter() {
+
+  return closure_6.useRouter;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useSearchParams", { get: function useSearchParams() {
+
+  return closure_12.useSearchParams;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useSegments", { get: function useSegments() {
+
+  return closure_8.useSegments;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useUnstableGlobalHref", { get: function useUnstableGlobalHref() {
+
+  return closure_7.useUnstableGlobalHref;
+
+}, set: undefined });
   for (const key10041 in obj) {
     let tmp2 = key10041;
     let _Object = Object;

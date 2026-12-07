@@ -1,9 +1,25 @@
 module.exports = function f715(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  closure_1 = function unstable_enablePerformanceIntegration() { /* body not rendered: F5469 */ };
-  closure_2 = function isEnabled() { /* body not rendered: F5470 */ };
+  closure_1 = function unstable_enablePerformanceIntegration() {
+
+  closure_0 = true;
+
+};
+  closure_2 = function isEnabled() {
+
+  return closure_0;
+
+};
   const obj = {};
-  Object.defineProperty(obj, "isEnabled", { get: function isEnabled() { /* body not rendered: F5471 */ }, set: undefined });
-  Object.defineProperty(obj, "unstable_enablePerformanceIntegration", { get: function unstable_enablePerformanceIntegration() { /* body not rendered: F5472 */ }, set: undefined });
+  Object.defineProperty(obj, "isEnabled", { get: function isEnabled() {
+
+  return closure_2;
+
+}, set: undefined });
+  Object.defineProperty(obj, "unstable_enablePerformanceIntegration", { get: function unstable_enablePerformanceIntegration() {
+
+  return closure_1;
+
+}, set: undefined });
   for (const key10017 in obj) {
     let tmp2 = key10017;
     let _Object = Object;

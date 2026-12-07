@@ -1,7 +1,15 @@
 module.exports = function f888(global, require, importDefault, importAll, module, exports, dependencyMap) {
   const obj = {};
-  Object.defineProperty(obj, "Group", { get: function Group() { /* body not rendered: F6180 */ }, set: undefined });
-  Object.defineProperty(obj, "Screen", { get: function Screen() { /* body not rendered: F6181 */ }, set: undefined });
+  Object.defineProperty(obj, "Group", { get: function Group() {
+
+  return closure_1;
+
+}, set: undefined });
+  Object.defineProperty(obj, "Screen", { get: function Screen() {
+
+  return closure_0;
+
+}, set: undefined });
   for (const key10015 in obj) {
     let tmp3 = key10015;
     let _Object = Object;

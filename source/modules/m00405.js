@@ -2,7 +2,11 @@ module.exports = function f407(global, require, importDefault, importAll, module
   let tmp4;
   let tmp6;
   let tmp8;
-  const obj = { enumerable: true, get() { /* body not rendered: F4098 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_3;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(182);
   if (!_module) {
@@ -48,9 +52,19 @@ module.exports = function f407(global, require, importDefault, importAll, module
         tmp4 = _default;
         obj._emitter = _default;
         str = "keyboardDidShow";
-        addListenerResult = obj.addListener("keyboardDidShow", function() { /* body not rendered: F8358 */ });
+        addListenerResult = obj.addListener("keyboardDidShow", function() {
+  var arg0;
+
+  closure_0._currentlyShowing = arg0;
+
+});
         str2 = "keyboardDidHide";
-        addListenerResult1 = obj.addListener("keyboardDidHide", function() { /* body not rendered: F8359 */ });
+        addListenerResult1 = obj.addListener("keyboardDidHide", function() {
+  var arg0;
+
+  closure_0._currentlyShowing = null;
+
+});
         return obj;
       }
       return;

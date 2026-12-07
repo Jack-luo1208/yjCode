@@ -7,14 +7,26 @@ module.exports = function f114(global, require, importDefault, importAll, module
     let tmp14;
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F1913 */ };
+    obj.get = function get() {
+
+  return closure_2;
+
+};
     Object.defineProperty(exports, "default", obj);
     const obj1 = { enumerable: true, get: null };
-    obj1.get = function get() { /* body not rendered: F1914 */ };
+    obj1.get = function get() {
+
+  return closure_0;
+
+};
     Object.defineProperty(exports, "Commands", obj1);
     const _Object3 = Object;
     const obj11 = { enumerable: true, get: null };
-    obj11.get = function get() { /* body not rendered: F1915 */ };
+    obj11.get = function get() {
+
+  return closure_1;
+
+};
     Object.defineProperty(exports, "__INTERNAL_VIEW_CONFIG", obj11);
     const _module = require(59);
     closure_129_0 = _module;
@@ -25,7 +37,24 @@ module.exports = function f114(global, require, importDefault, importAll, module
       if (_module) {
         const _Object4 = Object;
         const keys = Object.keys(_module);
-        const item = keys.forEach(() => { /* body not rendered: F7773 */ });
+        const item = keys.forEach(() => {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10206 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
       }
       obj12.default = _module;
       obj4 = obj12;
@@ -54,6 +83,10 @@ module.exports = function f114(global, require, importDefault, importAll, module
     const obj16 = { uiViewClassName: "RCTSinglelineTextInputView" };
     HermesBuiltin.arraySpread(obj16, tmp14.default);
     closure_1 = obj16;
-    closure_2 = obj4.get("RCTSinglelineTextInputView", () => { /* body not rendered: F1916 */ });
+    closure_2 = obj4.get("RCTSinglelineTextInputView", () => {
+
+  return closure_1;
+
+});
   }
 }

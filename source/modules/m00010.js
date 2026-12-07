@@ -1,6 +1,10 @@
 module.exports = function f12(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
-  const obj = { enumerable: true, get() { /* body not rendered: F1225 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(11);
   const _module1 = require(12);
@@ -40,6 +44,11 @@ module.exports = function f12(global, require, importDefault, importAll, module,
   closure_1 = DOMRect;
   closure_2 = DOMRect;
   closure_0 = DOMRect;
-  const obj5 = { clone() { /* body not rendered: F1236 */ } };
+  const obj5 = { clone() {
+  var arg0;
+
+  return new closure_0(arg0.x, arg0.y, arg0.width, arg0.height);
+
+} };
   _module.setPlatformObject(DOMRect, obj5);
 }

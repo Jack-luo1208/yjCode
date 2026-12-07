@@ -8,7 +8,11 @@ module.exports = function f56(global, require, importDefault, importAll, module,
     defineProperty(exports, "__esModule", { value: true });
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F1683 */ };
+    obj.get = function get() {
+
+  return closure_1;
+
+};
     Object.defineProperty(exports, "default", obj);
     const _module = require(55);
     if (!_module) {
@@ -20,7 +24,12 @@ module.exports = function f56(global, require, importDefault, importAll, module,
     }
     closure_0 = tmp8;
     const obj4 = { register: null };
-    obj4.register = function register() { /* body not rendered: F1684 */ };
+    obj4.register = function register() {
+  var arg0;
+
+  closure_0.default("RCTEventEmitter", arg0);
+
+};
     closure_1 = obj4;
   }
 }

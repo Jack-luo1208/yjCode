@@ -3,7 +3,7 @@
 1178 modules were registered by `__d`. Files land in
 `modules/mNNNNN.js`; `require.js` loads them the way Metro does.
 
-**Verification:** 916 of 1178 modules load under Node (77.8%).
+**Verification:** 918 of 1178 modules load under Node (77.9%).
 See `VERIFY.json` for the per-module verdicts and failure reasons.
 
 | module | factory | deps | notable exports |

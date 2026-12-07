@@ -1,7 +1,11 @@
 module.exports = function f204(global, require, importDefault, importAll, module, exports, dependencyMap) {
   closure_0 = require;
   closure_1 = dependencyMap;
-  const obj = { enumerable: true, get() { /* body not rendered: F2837 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_3;
+
+} };
   Object.defineProperty(exports, "AbortController", obj);
   closure_2 = Symbol("aborted");
   class AbortController {
@@ -30,7 +34,20 @@ module.exports = function f204(global, require, importDefault, importAll, module
       }
     }
   }
-  Object.defineProperty(AbortController.prototype, "signal", { get: function signal() { /* body not rendered: F2839 */ }, set: undefined });
+  Object.defineProperty(AbortController.prototype, "signal", { get: function signal() {
+
+  const tmp2 = this[closure_2];
+  if (tmp2 > null) {
+    const _TypeError = TypeError;
+    const self = this;
+    const self2 = this;
+    const typeError = new TypeError("Expected 'this' to be an 'AbortController' object, but got " + typeof tmp);
+    throw typeError;
+  } else {
+    return tmp2;
+  }
+
+}, set: undefined });
   closure_3 = AbortController;
   Object.defineProperties(AbortController.prototype, { signal: { enumerable: true }, abort: { enumerable: true } });
   Object.defineProperty(AbortController.prototype, Symbol.toStringTag, { configurable: true, value: "AbortController" });

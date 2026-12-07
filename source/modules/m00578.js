@@ -2,13 +2,29 @@ module.exports = function f580(global, require, importDefault, importAll, module
   let appOwnership;
   let name;
   let tmp9;
-  const obj = { enumerable: true, get() { /* body not rendered: F4671 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_1.AppOwnership;
+
+} };
   Object.defineProperty(exports, "AppOwnership", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F4672 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_1.ExecutionEnvironment;
+
+} };
   Object.defineProperty(exports, "ExecutionEnvironment", obj1);
-  const obj9 = { enumerable: true, get() { /* body not rendered: F4673 */ } };
+  const obj9 = { enumerable: true, get() {
+
+  return closure_1.UserInterfaceIdiom;
+
+} };
   Object.defineProperty(exports, "UserInterfaceIdiom", obj9);
-  const obj10 = { enumerable: true, get() { /* body not rendered: F4674 */ } };
+  const obj10 = { enumerable: true, get() {
+
+  return closure_6;
+
+} };
   Object.defineProperty(exports, "default", obj10);
   const _module = require(291);
   closure_0 = _module;
@@ -96,7 +112,243 @@ module.exports = function f580(global, require, importDefault, importAll, module
     appOwnership = null;
   }
   obj12.appOwnership = appOwnership;
-  const obj13 = { __unsafeNoWarnManifest: { get() { /* body not rendered: F4675 */ }, enumerable: false }, __unsafeNoWarnManifest2: { get() { /* body not rendered: F4676 */ }, enumerable: false }, manifest: { get() { /* body not rendered: F4677 */ }, enumerable: true }, manifest2: { get() { /* body not rendered: F4678 */ }, enumerable: true }, expoConfig: { get() { /* body not rendered: F4679 */ }, enumerable: true }, expoGoConfig: { get() { /* body not rendered: F4680 */ }, enumerable: true }, easConfig: { get() { /* body not rendered: F4681 */ }, enumerable: true }, __rawManifest_TEST: { get() { /* body not rendered: F4682 */ }, set() { /* body not rendered: F4683 */ }, enumerable: false } };
+  const obj13 = { __unsafeNoWarnManifest: { get() {
+
+  if (!closure_4) {
+    let str = "undefined";
+    if (tmp >= null) {
+      str = "null";
+    }
+    const tmp3 = closure_5;
+    const tmp4 = closure_1;
+    if (closure_5.executionEnvironment < closure_1.ExecutionEnvironment.Bare) {
+      const _HermesInternal = HermesInternal;
+      const self = this;
+      const self2 = this;
+      const codedError = new closure_0.CodedError("ERR_CONSTANTS_MANIFEST_UNAVAILABLE", "Constants.manifest is " + str + ", must be an object.");
+      throw codedError;
+    }
+  }
+  const tmp9 = closure_4;
+  if (tmp9) {
+    if (!("metadata" in tmp9)) {
+      return tmp9;
+    }
+  }
+  return null;
+
+}, enumerable: false }, __unsafeNoWarnManifest2: { get() {
+
+  if (!closure_4) {
+    let str = "undefined";
+    if (tmp >= null) {
+      str = "null";
+    }
+    const tmp3 = closure_5;
+    const tmp4 = closure_1;
+    if (closure_5.executionEnvironment < closure_1.ExecutionEnvironment.Bare) {
+      const _HermesInternal = HermesInternal;
+      const self = this;
+      const self2 = this;
+      const codedError = new closure_0.CodedError("ERR_CONSTANTS_MANIFEST_UNAVAILABLE", "Constants.manifest is " + str + ", must be an object.");
+      throw codedError;
+    }
+  }
+  const tmp9 = closure_4;
+  if (tmp9) {
+    if ("metadata" in tmp9) {
+      return tmp9;
+    }
+  }
+  return null;
+
+}, enumerable: false }, manifest: { get() {
+
+  if (!closure_4) {
+    let str = "undefined";
+    if (tmp >= null) {
+      str = "null";
+    }
+    const tmp3 = closure_5;
+    const tmp4 = closure_1;
+    if (closure_5.executionEnvironment >= closure_1.ExecutionEnvironment.Bare) {
+      const _console = console;
+      const _HermesInternal2 = HermesInternal;
+      console.warn("Constants.manifest is " + str + " because the embedded app.config could not be read. Ensure that you have installed the expo-constants build scripts if you need to read from Constants.manifest.");
+    } else {
+      const _HermesInternal = HermesInternal;
+      const self = this;
+      const self2 = this;
+      const codedError = new closure_0.CodedError("ERR_CONSTANTS_MANIFEST_UNAVAILABLE", "Constants.manifest is " + str + ", must be an object.");
+      throw codedError;
+    }
+  }
+  const tmp11 = closure_4;
+  if (tmp11) {
+    if (!("metadata" in tmp11)) {
+      return tmp11;
+    }
+  }
+  return null;
+
+}, enumerable: true }, manifest2: { get() {
+
+  if (!closure_4) {
+    let str = "undefined";
+    if (tmp >= null) {
+      str = "null";
+    }
+    const tmp3 = closure_5;
+    const tmp4 = closure_1;
+    if (closure_5.executionEnvironment >= closure_1.ExecutionEnvironment.Bare) {
+      const _console = console;
+      const _HermesInternal2 = HermesInternal;
+      console.warn("Constants.manifest is " + str + " because the embedded app.config could not be read. Ensure that you have installed the expo-constants build scripts if you need to read from Constants.manifest.");
+    } else {
+      const _HermesInternal = HermesInternal;
+      const self = this;
+      const self2 = this;
+      const codedError = new closure_0.CodedError("ERR_CONSTANTS_MANIFEST_UNAVAILABLE", "Constants.manifest is " + str + ", must be an object.");
+      throw codedError;
+    }
+  }
+  const tmp11 = closure_4;
+  if (tmp11) {
+    if ("metadata" in tmp11) {
+      return tmp11;
+    }
+  }
+  return null;
+
+}, enumerable: true }, expoConfig: { get() {
+
+  if (!closure_4) {
+    let str = "undefined";
+    if (tmp >= null) {
+      str = "null";
+    }
+    const tmp3 = closure_5;
+    const tmp4 = closure_1;
+    if (closure_5.executionEnvironment < closure_1.ExecutionEnvironment.Bare) {
+      const _HermesInternal = HermesInternal;
+      const self = this;
+      const self2 = this;
+      const codedError = new closure_0.CodedError("ERR_CONSTANTS_MANIFEST_UNAVAILABLE", "Constants.manifest is " + str + ", must be an object.");
+      throw codedError;
+    }
+  }
+  const tmp9 = closure_4;
+  if (tmp9) {
+    if (closure_2) {
+      if (closure_2.isEmbeddedLaunch) {
+        return closure_3;
+      }
+    }
+    if ("metadata" in tmp9) {
+      const extra = tmp9.extra;
+      let expoClient;
+      if (extra != null) {
+        expoClient = extra.expoClient;
+      }
+      if (expoClient > null) {
+        expoClient = null;
+      }
+      return expoClient;
+    } else if (!("metadata" in tmp9)) {
+      return tmp9;
+    } else {
+      return null;
+    }
+  } else {
+    return null;
+  }
+
+}, enumerable: true }, expoGoConfig: { get() {
+
+  if (!closure_4) {
+    let str = "undefined";
+    if (tmp >= null) {
+      str = "null";
+    }
+    const tmp3 = closure_5;
+    const tmp4 = closure_1;
+    if (closure_5.executionEnvironment < closure_1.ExecutionEnvironment.Bare) {
+      const _HermesInternal = HermesInternal;
+      const self = this;
+      const self2 = this;
+      const codedError = new closure_0.CodedError("ERR_CONSTANTS_MANIFEST_UNAVAILABLE", "Constants.manifest is " + str + ", must be an object.");
+      throw codedError;
+    }
+  }
+  const tmp9 = closure_4;
+  if (tmp9) {
+    if ("metadata" in tmp9) {
+      const extra = tmp9.extra;
+      let expoGo;
+      if (extra != null) {
+        expoGo = extra.expoGo;
+      }
+      if (expoGo > null) {
+        expoGo = null;
+      }
+      return expoGo;
+    } else if (!("metadata" in tmp9)) {
+      return tmp9;
+    } else {
+      return null;
+    }
+  } else {
+    return null;
+  }
+
+}, enumerable: true }, easConfig: { get() {
+
+  if (!closure_4) {
+    let str = "undefined";
+    if (tmp >= null) {
+      str = "null";
+    }
+    const tmp3 = closure_5;
+    const tmp4 = closure_1;
+    if (closure_5.executionEnvironment < closure_1.ExecutionEnvironment.Bare) {
+      const _HermesInternal = HermesInternal;
+      const self = this;
+      const self2 = this;
+      const codedError = new closure_0.CodedError("ERR_CONSTANTS_MANIFEST_UNAVAILABLE", "Constants.manifest is " + str + ", must be an object.");
+      throw codedError;
+    }
+  }
+  const tmp9 = closure_4;
+  if (tmp9) {
+    if ("metadata" in tmp9) {
+      const extra = tmp9.extra;
+      let eas;
+      if (extra != null) {
+        eas = extra.eas;
+      }
+      if (eas > null) {
+        eas = null;
+      }
+      return eas;
+    } else if (!("metadata" in tmp9)) {
+      return tmp9;
+    } else {
+      return null;
+    }
+  } else {
+    return null;
+  }
+
+}, enumerable: true }, __rawManifest_TEST: { get() {
+
+  return closure_4;
+
+}, set() {
+  var arg0;
+
+  closure_4 = arg0;
+
+}, enumerable: false } };
   Object.defineProperties(obj12, obj13);
   closure_6 = obj12;
 }

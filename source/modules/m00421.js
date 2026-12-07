@@ -1,6 +1,10 @@
 module.exports = function f423(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let obj2;
-  const obj = { enumerable: true, get() { /* body not rendered: F4160 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(21);
   closure_129_0 = _module;
@@ -11,7 +15,24 @@ module.exports = function f423(global, require, importDefault, importAll, module
     if (_module) {
       const _Object = Object;
       const keys = Object.keys(_module);
-      const item = keys.forEach(function() { /* body not rendered: F8388 */ });
+      const item = keys.forEach(function() {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10401 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj1.default = _module;
     obj2 = obj1;
@@ -20,5 +41,22 @@ module.exports = function f423(global, require, importDefault, importAll, module
   }
   closure_0 = obj2.getEnforcing("StatusBarManager");
   closure_1 = null;
-  closure_2 = { getConstants() { /* body not rendered: F4161 */ }, setStyle() { /* body not rendered: F4162 */ }, setHidden() { /* body not rendered: F4163 */ } };
+  closure_2 = { getConstants() {
+
+  if (closure_1 > null) {
+    closure_1 = closure_0.getConstants();
+  }
+  return closure_1;
+
+}, setStyle() {
+  var arg0;
+
+  closure_0.setStyle(arg0);
+
+}, setHidden() {
+  var arg0;
+
+  closure_0.setHidden(arg0);
+
+} };
 }

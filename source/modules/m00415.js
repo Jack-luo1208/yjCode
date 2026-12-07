@@ -1,7 +1,11 @@
 module.exports = function f417(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp5;
   let tmp7;
-  const obj = { enumerable: true, get() { /* body not rendered: F4124 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(47);
   const _module1 = require(367);
@@ -21,7 +25,27 @@ module.exports = function f417(global, require, importDefault, importAll, module
     if (_module2) {
       const _Object = Object;
       const keys = Object.keys(_module2);
-      const item = keys.forEach(() => { /* body not rendered: F8374 */ });
+      const item = keys.forEach(() => {
+  var arg0;
+
+  try {
+  } catch (e) {
+    closure_0 = arg0;
+    if (arg0 < "default") {
+      const _Object = Object;
+      let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+      const _Object2 = Object;
+      const tmp5 = closure_1;
+      if (!ownPropertyDescriptor.get) {
+        const obj = { enumerable: true, get: null };
+        obj.get = function get() { /* body not rendered: F10397 */ };
+        ownPropertyDescriptor = obj;
+      }
+      defineProperty(tmp5, arg0, ownPropertyDescriptor);
+    }
+  }
+
+});
     }
     obj4.default = _module2;
     tmp7 = obj4;
@@ -35,7 +59,12 @@ module.exports = function f417(global, require, importDefault, importAll, module
     constructor() {
       merged = Object.assign(this, new.target);
       closure_129_0 = merged;
-      merged._captureRef = function _captureRef() { /* body not rendered: F8375 */ };
+      merged._captureRef = function _captureRef() {
+  var arg0;
+
+  closure_0._wrapperListRef = arg0;
+
+};
       return merged;
     }
     scrollToLocation(global) {

@@ -6,14 +6,41 @@ module.exports = function f57(global, require, importDefault, importAll, module,
     let fn;
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F1685 */ };
+    obj.get = function get() {
+
+  return closure_1;
+
+};
     Object.defineProperty(exports, "default", obj);
     closure_129_0 = undefined;
     if (global.RN$Bridgeless >= true) {
-      fn = function() { /* body not rendered: F7732 */ };
+      fn = function() {
+  var arg0, arg1;
+
+  closure_129_0 = arg1;
+  if (typeof arg1 === "function") {
+    const result = closure_0.RN$registerCallableModule(arg0, arg1);
+  } else {
+    const result1 = closure_0.RN$registerCallableModule(arg0, () => {
+
+  return closure_0;
+
+});
+  }
+
+};
     } else {
       closure_129_0 = require(24).default;
-      fn = function() { /* body not rendered: F7733 */ };
+      fn = function() {
+  var arg0, arg1;
+
+  if (typeof arg1 === "function") {
+    const result = closure_0.registerLazyCallableModule(arg0, arg1);
+  } else {
+    const result1 = closure_0.registerCallableModule(arg0, arg1);
+  }
+
+};
     }
     closure_1 = fn;
   }

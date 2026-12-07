@@ -2,11 +2,45 @@ module.exports = function f123(global, require, importDefault, importAll, module
   let tmp3;
   let tmp5;
   let tmp7;
-  exports.createPublicRootInstance = function createPublicRootInstance() { /* body not rendered: F1939 */ };
-  exports.createPublicInstance = function createPublicInstance() { /* body not rendered: F1940 */ };
-  exports.createPublicTextInstance = function createPublicTextInstance() { /* body not rendered: F1941 */ };
+  exports.createPublicRootInstance = function createPublicRootInstance() {
+  var arg0;
+
+  let createReactNativeDocument;
+  try {
+    createReactNativeDocument = closure_0.createReactNativeDocument;
+  } catch (e) {
+    return createReactNativeDocument(arg0);
+  }
+
+};
+  exports.createPublicInstance = function createPublicInstance() {
+  var arg0, arg1, arg2, arg3;
+
+  const _default = new closure_1.default(arg0, arg1, arg2, arg3);
+  return _default;
+
+};
+  exports.createPublicTextInstance = function createPublicTextInstance() {
+  var arg0, arg1;
+
+  const _default = new closure_2.default(arg0, arg1);
+  return _default;
+
+};
   exports.getNativeTagFromPublicInstance = function getNativeTagFromPublicInstance() { /* body not rendered: F1942 */ };
-  exports.getNodeFromPublicInstance = function getNodeFromPublicInstance() { /* body not rendered: F1943 */ };
+  exports.getNodeFromPublicInstance = function getNodeFromPublicInstance() {
+  var arg0;
+
+  try {
+  } catch (e) {
+    if (arg0.__internalInstanceHandle > null) {
+      return null;
+    } else {
+      return closure_3.getNodeFromInternalInstanceHandle(arg0.__internalInstanceHandle);
+    }
+  }
+
+};
   exports.getInternalInstanceHandleFromPublicInstance = function getInternalInstanceHandleFromPublicInstance() { /* body not rendered: F1944 */ };
   closure_0 = require(122);
   const _module = require(123);
@@ -36,7 +70,24 @@ module.exports = function f123(global, require, importDefault, importAll, module
     if (_module2) {
       const _Object = Object;
       const keys = Object.keys(_module2);
-      const item = keys.forEach(() => { /* body not rendered: F7774 */ });
+      const item = keys.forEach(() => {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10207 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj4.default = _module2;
     tmp7 = obj4;

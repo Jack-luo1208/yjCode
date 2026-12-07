@@ -1,9 +1,21 @@
 module.exports = function f459(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F4286 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "default", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F4287 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "__INTERNAL_VIEW_CONFIG", obj1);
-  const obj8 = { enumerable: true, get() { /* body not rendered: F4288 */ } };
+  const obj8 = { enumerable: true, get() {
+
+  return closure_3;
+
+} };
   Object.defineProperty(exports, "Commands", obj8);
   const _module = require(111);
   const _module1 = require(305);
@@ -18,6 +30,17 @@ module.exports = function f459(global, require, importDefault, importAll, module
   HermesBuiltin.arraySpread(obj11, ConditionallyIgnoredEventHandlers({ onChange: true }));
   obj9.validAttributes = obj11;
   closure_1 = obj9;
-  closure_2 = _module3.get("RCTSwitch", () => { /* body not rendered: F4289 */ });
-  closure_3 = { setValue() { /* body not rendered: F4290 */ } };
+  closure_2 = _module3.get("RCTSwitch", () => {
+
+  return closure_1;
+
+});
+  closure_3 = { setValue() {
+  var arg0, arg1;
+
+  const items = [];
+  items[0] = arg1;
+  closure_0(arg0, "setValue", items);
+
+} };
 }

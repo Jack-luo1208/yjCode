@@ -8,8 +8,34 @@ module.exports = function f21(global, require, importDefault, importAll, module,
     defineProperty(exports, "__esModule", { value: true });
     exports.createJavaScriptFlagGetter = function createJavaScriptFlagGetter() { /* body not rendered: F1419 */ };
     exports.createNativeFlagGetter = function createNativeFlagGetter() { /* body not rendered: F1420 */ };
-    exports.getOverrides = function getOverrides() { /* body not rendered: F1421 */ };
-    exports.setOverrides = function setOverrides() { /* body not rendered: F1422 */ };
+    exports.getOverrides = function getOverrides() {
+
+  return closure_2;
+
+};
+    exports.setOverrides = function setOverrides() {
+  var arg0;
+
+  if (closure_2 <= null) {
+    const _Error2 = Error;
+    const self3 = this;
+    const self4 = this;
+    const error = new Error("Feature flags cannot be overridden more than once");
+    throw error;
+  } else if (closure_1.size > 0) {
+    const _Array = Array;
+    const _Error = Error;
+    const _HermesInternal = HermesInternal;
+    const self = this;
+    const self2 = this;
+    const arr = Array.from(tmp);
+    const error1 = new Error("Feature flags were accessed before being overridden: " + arr.join(", "));
+    throw error1;
+  } else {
+    closure_2 = arg0;
+  }
+
+};
     exports.dangerouslyResetForTesting = function dangerouslyResetForTesting() { /* body not rendered: F1423 */ };
     const _module = require(20);
     if (!_module) {

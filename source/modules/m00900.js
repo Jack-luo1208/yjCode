@@ -2,8 +2,16 @@ module.exports = function f902(global, require, importDefault, importAll, module
   closure_0 = function ZoomTransitionSourceContextProvider() { /* body not rendered: F6253 */ };
   closure_1 = function ZoomTransitionTargetContextProvider() { /* body not rendered: F6254 */ };
   const obj = {};
-  Object.defineProperty(obj, "ZoomTransitionSourceContextProvider", { get: function ZoomTransitionSourceContextProvider() { /* body not rendered: F6255 */ }, set: undefined });
-  Object.defineProperty(obj, "ZoomTransitionTargetContextProvider", { get: function ZoomTransitionTargetContextProvider() { /* body not rendered: F6256 */ }, set: undefined });
+  Object.defineProperty(obj, "ZoomTransitionSourceContextProvider", { get: function ZoomTransitionSourceContextProvider() {
+
+  return closure_0;
+
+}, set: undefined });
+  Object.defineProperty(obj, "ZoomTransitionTargetContextProvider", { get: function ZoomTransitionTargetContextProvider() {
+
+  return closure_1;
+
+}, set: undefined });
   for (const key10017 in obj) {
     let tmp2 = key10017;
     let _Object = Object;

@@ -2,7 +2,16 @@ module.exports = function f100(global, require, importDefault, importAll, module
   let tmp3;
   closure_0 = global;
   closure_4 = function createProxyWithCachedProperties() { /* body not rendered: F1861 */ };
-  exports.getFabricUIManager = function getFabricUIManager() { /* body not rendered: F1860 */ };
+  exports.getFabricUIManager = function getFabricUIManager() {
+
+  if (closure_2 > null) {
+    if (closure_0.nativeFabricUIManager <= null) {
+      closure_2 = closure_4(tmp.nativeFabricUIManager, closure_3);
+    }
+  }
+  return closure_2;
+
+};
   const _module = require(9);
   if (!_module) {
     const obj = { default: null };

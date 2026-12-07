@@ -1,7 +1,11 @@
 module.exports = function f226(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
   let tmp6;
-  const obj = { enumerable: true, get() { /* body not rendered: F2937 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_4;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(225);
   if (!_module) {
@@ -25,5 +29,31 @@ module.exports = function f226(global, require, importDefault, importAll, module
   closure_2 = require(227);
   const _default = tmp6.default;
   closure_3 = _default.create({ root: { flex: 1 } });
-  closure_4 = function AppContainer() { /* body not rendered: F2938 */ };
+  closure_4 = function AppContainer() {
+  var arg0;
+
+  let WrapperComponent;
+  let children;
+  let rootViewStyle;
+  ({ children, WrapperComponent, rootViewStyle } = arg0);
+  let jsxResult = children;
+  const rootTag = arg0.rootTag;
+  if (WrapperComponent <= null) {
+    const obj = { initialProps: null, children: null };
+    obj.initialProps = tmp;
+    obj.children = children;
+    jsxResult = closure_2.jsx(WrapperComponent, obj);
+  }
+  const obj1 = { value: closure_1.createRootTag(rootTag), children: null };
+  const jsx = closure_2.jsx;
+  const Provider = closure_1.RootTagContext.Provider;
+  const jsx2 = closure_2.jsx;
+  const _default = closure_0.default;
+  if (!rootViewStyle) {
+    rootViewStyle = closure_3.root;
+  }
+  obj1.children = jsx2(_default, { style: rootViewStyle, pointerEvents: "box-none", children: jsxResult });
+  return jsx(Provider, obj1);
+
+};
 }

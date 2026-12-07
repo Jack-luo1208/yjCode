@@ -1,6 +1,10 @@
 module.exports = function f607(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
-  const obj = { enumerable: true, get() { /* body not rendered: F4829 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0.default;
+
+} };
   Object.defineProperty(exports, "NativeSafeAreaProvider", obj);
   const _module = require(606);
   if (!_module) {

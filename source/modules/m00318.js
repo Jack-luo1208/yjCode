@@ -2,7 +2,11 @@ module.exports = function f320(global, require, importDefault, importAll, module
   let tmp11;
   let tmp5;
   let tmp8;
-  const obj = { enumerable: true, get() { /* body not rendered: F3457 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_8;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(225);
   const _module1 = require(311);
@@ -37,7 +41,24 @@ module.exports = function f320(global, require, importDefault, importAll, module
     if (_module5) {
       const _Object = Object;
       const keys = Object.keys(_module5);
-      const item = keys.forEach(function() { /* body not rendered: F8093 */ });
+      const item = keys.forEach(function() {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10307 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj6.default = _module5;
     tmp11 = obj6;
@@ -82,9 +103,40 @@ module.exports = function f320(global, require, importDefault, importAll, module
       obj.android_disableSound = self.props.touchSoundDisabled;
       obj.onLongPress = self.props.onLongPress;
       obj.onPress = self.props.onPress;
-      obj.onPressIn = function onPressIn() { /* body not rendered: F8094 */ };
-      obj.onPressMove = function onPressMove() { /* body not rendered: F8095 */ };
-      obj.onPressOut = function onPressOut() { /* body not rendered: F8096 */ };
+      obj.onPressIn = function onPressIn() {
+  var arg0;
+
+  const result = closure_0._dispatchHotspotUpdate(arg0);
+  const result1 = closure_0._dispatchPressedStateChange(true);
+  const tmp = closure_0;
+  if (closure_0.props.onPressIn <= null) {
+    const props = tmp.props;
+    props.onPressIn(arg0);
+  }
+
+};
+      obj.onPressMove = function onPressMove() {
+  var arg0;
+
+  let _dispatchHotspotUpdate;
+  try {
+    _dispatchHotspotUpdate = closure_0._dispatchHotspotUpdate;
+  } catch (e) {
+    const result = _dispatchHotspotUpdate(arg0);
+  }
+
+};
+      obj.onPressOut = function onPressOut() {
+  var arg0;
+
+  const tmp = closure_0;
+  const result = closure_0._dispatchPressedStateChange(false);
+  if (tmp.props.onPressOut <= null) {
+    const props = tmp.props;
+    props.onPressOut(arg0);
+  }
+
+};
       return obj;
     }
     _dispatchPressedStateChange(global) {

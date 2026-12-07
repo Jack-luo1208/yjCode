@@ -1,9 +1,25 @@
 module.exports = function f869(global, require, importDefault, importAll, module, exports, dependencyMap) {
   const obj = {};
-  Object.defineProperty(obj, "CompositionContext", { get: function CompositionContext() { /* body not rendered: F6073 */ }, set: undefined });
-  Object.defineProperty(obj, "mergeOptions", { get: function mergeOptions() { /* body not rendered: F6074 */ }, set: undefined });
-  Object.defineProperty(obj, "useCompositionOption", { get: function useCompositionOption() { /* body not rendered: F6075 */ }, set: undefined });
-  Object.defineProperty(obj, "useCompositionRegistry", { get: function useCompositionRegistry() { /* body not rendered: F6076 */ }, set: undefined });
+  Object.defineProperty(obj, "CompositionContext", { get: function CompositionContext() {
+
+  return closure_1.CompositionContext;
+
+}, set: undefined });
+  Object.defineProperty(obj, "mergeOptions", { get: function mergeOptions() {
+
+  return closure_0.mergeOptions;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useCompositionOption", { get: function useCompositionOption() {
+
+  return closure_1.useCompositionOption;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useCompositionRegistry", { get: function useCompositionRegistry() {
+
+  return closure_1.useCompositionRegistry;
+
+}, set: undefined });
   for (const key10019 in obj) {
     let tmp2 = key10019;
     let _Object = Object;

@@ -4,11 +4,31 @@ module.exports = function f648(global, require, importDefault, importAll, module
   closure_3 = function getChainFromStateKey() { /* body not rendered: F5084 */ };
   closure_4 = function createRouteKeyMinter() { /* body not rendered: F5085 */ };
   const obj = {};
-  Object.defineProperty(obj, "ROOT_CHAIN", { get: function ROOT_CHAIN() { /* body not rendered: F5086 */ }, set: undefined });
-  Object.defineProperty(obj, "createNavigatorStateKey", { get: function createNavigatorStateKey() { /* body not rendered: F5087 */ }, set: undefined });
-  Object.defineProperty(obj, "createRouteKeyMinter", { get: function createRouteKeyMinter() { /* body not rendered: F5088 */ }, set: undefined });
-  Object.defineProperty(obj, "getChainFromRouteKey", { get: function getChainFromRouteKey() { /* body not rendered: F5089 */ }, set: undefined });
-  Object.defineProperty(obj, "getChainFromStateKey", { get: function getChainFromStateKey() { /* body not rendered: F5090 */ }, set: undefined });
+  Object.defineProperty(obj, "ROOT_CHAIN", { get: function ROOT_CHAIN() {
+
+  return closure_0;
+
+}, set: undefined });
+  Object.defineProperty(obj, "createNavigatorStateKey", { get: function createNavigatorStateKey() {
+
+  return closure_1;
+
+}, set: undefined });
+  Object.defineProperty(obj, "createRouteKeyMinter", { get: function createRouteKeyMinter() {
+
+  return closure_4;
+
+}, set: undefined });
+  Object.defineProperty(obj, "getChainFromRouteKey", { get: function getChainFromRouteKey() {
+
+  return closure_2;
+
+}, set: undefined });
+  Object.defineProperty(obj, "getChainFromStateKey", { get: function getChainFromStateKey() {
+
+  return closure_3;
+
+}, set: undefined });
   for (const key10025 in obj) {
     let tmp2 = key10025;
     let _Object = Object;

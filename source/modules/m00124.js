@@ -1,9 +1,17 @@
 module.exports = function f126(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let obj3;
   let obj5;
-  const obj = { enumerable: true, get() { /* body not rendered: F1977 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "default", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F1978 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "Commands", obj1);
   const _module = require(59);
   closure_129_0 = _module;
@@ -14,7 +22,24 @@ module.exports = function f126(global, require, importDefault, importAll, module
     if (_module) {
       const _Object = Object;
       const keys = Object.keys(_module);
-      const item = keys.forEach(function() { /* body not rendered: F7777 */ });
+      const item = keys.forEach(function() {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10209 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj7.default = _module;
     obj3 = obj7;

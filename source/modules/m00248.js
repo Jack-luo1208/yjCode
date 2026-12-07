@@ -1,8 +1,29 @@
 module.exports = function f250(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F3021 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "default", obj);
-  exports.createMutationRecord = function createMutationRecord() { /* body not rendered: F3020 */ };
-  const obj1 = { enumerable: true, get() { /* body not rendered: F3022 */ } };
+  exports.createMutationRecord = function createMutationRecord() {
+  var arg0;
+
+  const tmp = closure_1;
+  if (typeof closure_1 !== "function") {
+    const merged = Object.assign();
+  }
+  const obj = Object.create(tmp.prototype);
+  obj._target = arg0.target;
+  obj._addedNodes = closure_0.createNodeList(arg0.addedNodes);
+  obj._removedNodes = closure_0.createNodeList(arg0.removedNodes);
+  return obj;
+
+};
+  const obj1 = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "MutationRecord_public", obj1);
   closure_0 = require(16);
   class MutationRecord {

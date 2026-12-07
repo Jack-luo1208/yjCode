@@ -1,5 +1,9 @@
 module.exports = function f532(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F4548 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_6;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const NativeModules = require(300).NativeModules;
   let NativeUnimoduleProxy;
@@ -27,7 +31,21 @@ module.exports = function f532(global, require, importDefault, importAll, module
     closure_5 = NativeModulesProxy;
     const _Object = Object;
     const keys = Object.keys(NativeModulesProxy.exportedMethods);
-    const item = keys.forEach(function() { /* body not rendered: F4549 */ });
+    const item = keys.forEach(function() {
+  var arg0;
+
+  closure_0 = arg0;
+  let obj = closure_5[closure_2][arg0];
+  const tmp = closure_4;
+  const tmp2 = closure_5;
+  if (!obj) {
+    obj = {};
+  }
+  tmp[arg0] = obj;
+  const arr = tmp2[closure_3][arg0];
+  const item = arr.forEach(function() { /* body not rendered: F8512 */ });
+
+});
   }
   closure_6 = obj1;
 }

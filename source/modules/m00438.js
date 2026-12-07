@@ -1,8 +1,22 @@
 module.exports = function f440(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
   let tmp6;
-  closure_2 = function LayoutConformance() { /* body not rendered: F4225 */ };
-  const obj = { enumerable: true, get() { /* body not rendered: F4226 */ } };
+  closure_2 = function LayoutConformance() {
+  var arg0;
+
+  const obj = {};
+  const jsx = closure_1.jsx;
+  const _default = closure_0.default;
+  HermesBuiltin.arraySpread(obj, arg0);
+  obj.style = closure_3.container;
+  return jsx(_default, obj);
+
+};
+  const obj = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(229);
   if (!_module) {

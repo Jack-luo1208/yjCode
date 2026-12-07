@@ -7,7 +7,11 @@ module.exports = function f862(global, require, importDefault, importAll, module
     defineProperty(exports, "__esModule", { value: true });
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F6039 */ };
+    obj.get = function get() {
+
+  return closure_0;
+
+};
     Object.defineProperty(exports, "getModalRouteKeys", obj);
     closure_0 = function getModalRouteKeys() { /* body not rendered: F6040 */ };
   }

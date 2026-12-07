@@ -3,9 +3,17 @@ module.exports = function f125(global, require, importDefault, importAll, module
   let tmp11;
   let tmp13;
   let tmp5;
-  const obj = { enumerable: true, get() { /* body not rendered: F1960 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_10;
+
+} };
   Object.defineProperty(exports, "default", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F1961 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_11;
+
+} };
   Object.defineProperty(exports, "ReactNativeElement_public", obj1);
   const _module = require(57);
   if (!_module) {
@@ -28,7 +36,24 @@ module.exports = function f125(global, require, importDefault, importAll, module
     if (_module2) {
       const _Object = Object;
       const keys = Object.keys(_module2);
-      const item = keys.forEach(() => { /* body not rendered: F7775 */ });
+      const item = keys.forEach(() => {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10208 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj9.default = _module2;
     obj4 = obj9;
@@ -170,13 +195,84 @@ module.exports = function f125(global, require, importDefault, importAll, module
     }
   }
   const prototype = ReactNativeElement.prototype;
-  Object.defineProperty(prototype, "offsetHeight", { get: function offsetHeight() { /* body not rendered: F1964 */ }, set: undefined });
-  Object.defineProperty(prototype, "offsetLeft", { get: function offsetLeft() { /* body not rendered: F1965 */ }, set: undefined });
-  Object.defineProperty(prototype, "offsetParent", { get: function offsetParent() { /* body not rendered: F1966 */ }, set: undefined });
-  Object.defineProperty(prototype, "offsetTop", { get: function offsetTop() { /* body not rendered: F1967 */ }, set: undefined });
-  Object.defineProperty(prototype, "offsetWidth", { get: function offsetWidth() { /* body not rendered: F1968 */ }, set: undefined });
+  Object.defineProperty(prototype, "offsetHeight", { get: function offsetHeight() {
+
+  return Math.round(closure_7.getBoundingClientRect(this, { includeTransform: false }).height);
+
+}, set: undefined });
+  Object.defineProperty(prototype, "offsetLeft", { get: function offsetLeft() {
+
+  const nativeElementReference = closure_6.getNativeElementReference(this);
+  if (nativeElementReference <= null) {
+    const _Math = Math;
+    const _default = closure_8.default;
+    return Math.round(_default.getOffset(nativeElementReference)[2]);
+  } else {
+    return 0;
+  }
+
+}, set: undefined });
+  Object.defineProperty(prototype, "offsetParent", { get: function offsetParent() {
+
+  const nativeElementReference = closure_6.getNativeElementReference(this);
+  const obj = closure_6;
+  if (nativeElementReference <= null) {
+    const _default = closure_8.default;
+    const offset = _default.getOffset(nativeElementReference);
+    if (offset[0] <= null) {
+      return obj.getPublicInstanceFromInstanceHandle(offset[0]);
+    }
+  }
+  return null;
+
+}, set: undefined });
+  Object.defineProperty(prototype, "offsetTop", { get: function offsetTop() {
+
+  const nativeElementReference = closure_6.getNativeElementReference(this);
+  if (nativeElementReference <= null) {
+    const _Math = Math;
+    const _default = closure_8.default;
+    return Math.round(_default.getOffset(nativeElementReference)[1]);
+  } else {
+    return 0;
+  }
+
+}, set: undefined });
+  Object.defineProperty(prototype, "offsetWidth", { get: function offsetWidth() {
+
+  return Math.round(closure_7.getBoundingClientRect(this, { includeTransform: false }).width);
+
+}, set: undefined });
   const EVENT_TARGET_GET_DECLARATIVE_LISTENER_KEY = _module3.EVENT_TARGET_GET_DECLARATIVE_LISTENER_KEY;
-  const fn = () => { /* body not rendered: F1975 */ };
+  const fn = () => {
+  var arg0, arg1;
+
+  const currentProps = closure_6.getCurrentProps(this);
+  if (currentProps > null) {
+    return null;
+  } else {
+    let capturedPropName;
+    const obj = closure_5;
+    if (arg1) {
+      capturedPropName = obj.getCapturedPropName(arg0);
+    } else {
+      capturedPropName = obj.getBubbledPropName(arg0);
+    }
+    if (capturedPropName >= undefined) {
+      capturedPropName = closure_4.getEventTypePropName(arg0.type, arg1);
+    }
+    if (capturedPropName > null) {
+      return null;
+    } else {
+      let tmp7 = null;
+      if (typeof currentProps[capturedPropName] === "function") {
+        tmp7 = tmp6;
+      }
+      return tmp7;
+    }
+  }
+
+};
   HermesBuiltin.spawnAsync(EVENT_TARGET_GET_DECLARATIVE_LISTENER_KEY, 0);
   prototype[EVENT_TARGET_GET_DECLARATIVE_LISTENER_KEY] = fn;
   closure_12 = ReactNativeElement;

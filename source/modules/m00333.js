@@ -10,15 +10,70 @@ module.exports = function f335(global, require, importDefault, importAll, module
     defineProperty(exports, "__esModule", { value: true });
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F3599 */ };
+    obj.get = function get() {
+
+  return closure_4;
+
+};
     Object.defineProperty(exports, "default", obj);
-    exports.allowInterpolationParam = function allowInterpolationParam() { /* body not rendered: F3592 */ };
-    exports.allowStyleProp = function allowStyleProp() { /* body not rendered: F3593 */ };
-    exports.allowTransformProp = function allowTransformProp() { /* body not rendered: F3594 */ };
-    exports.isSupportedColorStyleProp = function isSupportedColorStyleProp() { /* body not rendered: F3595 */ };
-    exports.isSupportedInterpolationParam = function isSupportedInterpolationParam() { /* body not rendered: F3596 */ };
-    exports.isSupportedStyleProp = function isSupportedStyleProp() { /* body not rendered: F3597 */ };
-    exports.isSupportedTransformProp = function isSupportedTransformProp() { /* body not rendered: F3598 */ };
+    exports.allowInterpolationParam = function allowInterpolationParam() {
+  var arg0;
+
+  try {
+  } catch (e) {
+    closure_3[arg0] = true;
+  }
+
+};
+    exports.allowStyleProp = function allowStyleProp() {
+  var arg0;
+
+  try {
+  } catch (e) {
+    closure_1[arg0] = true;
+  }
+
+};
+    exports.allowTransformProp = function allowTransformProp() {
+  var arg0;
+
+  closure_2[arg0] = true;
+
+};
+    exports.isSupportedColorStyleProp = function isSupportedColorStyleProp() {
+  var arg0;
+
+  let hasOwnProperty;
+  try {
+    hasOwnProperty = closure_0.hasOwnProperty;
+  } catch (e) {
+    return hasOwnProperty(arg0);
+  }
+
+};
+    exports.isSupportedInterpolationParam = function isSupportedInterpolationParam() {
+  var arg0;
+
+  let hasOwnProperty;
+  try {
+    hasOwnProperty = closure_3.hasOwnProperty;
+  } catch (e) {
+    return hasOwnProperty(arg0);
+  }
+
+};
+    exports.isSupportedStyleProp = function isSupportedStyleProp() {
+  var arg0;
+
+  return closure_1.hasOwnProperty(arg0);
+
+};
+    exports.isSupportedTransformProp = function isSupportedTransformProp() {
+  var arg0;
+
+  return closure_2.hasOwnProperty(arg0);
+
+};
     const _module = require(18);
     closure_129_0 = _module;
     closure_129_1 = undefined;
@@ -28,7 +83,27 @@ module.exports = function f335(global, require, importDefault, importAll, module
       if (_module) {
         const _Object3 = Object;
         const keys = Object.keys(_module);
-        const item = keys.forEach(() => { /* body not rendered: F8167 */ });
+        const item = keys.forEach(() => {
+  var arg0;
+
+  try {
+    closure_0 = arg0;
+  } catch (e) {
+    if (arg0 < "default") {
+      const _Object = Object;
+      let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+      const _Object2 = Object;
+      const tmp5 = closure_1;
+      if (!ownPropertyDescriptor.get) {
+        const obj = { enumerable: true, get: null };
+        obj.get = function get() { /* body not rendered: F10331 */ };
+        ownPropertyDescriptor = obj;
+      }
+      defineProperty(tmp5, arg0, ownPropertyDescriptor);
+    }
+  }
+
+});
       }
       obj1.default = _module;
       obj2 = obj1;

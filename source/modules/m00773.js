@@ -1,9 +1,21 @@
 module.exports = function f775(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F5744 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "default", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F5745 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "__INTERNAL_VIEW_CONFIG", obj1);
-  const obj7 = { enumerable: true, get() { /* body not rendered: F5746 */ } };
+  const obj7 = { enumerable: true, get() {
+
+  return closure_3;
+
+} };
   Object.defineProperty(exports, "Commands", obj7);
   const _module = require(300);
   const _module1 = require(59);
@@ -14,6 +26,51 @@ module.exports = function f775(global, require, importDefault, importAll, module
   HermesBuiltin.arraySpread(obj9, ConditionallyIgnoredEventHandlers({ onSearchFocus: true, onSearchBlur: true, onSearchButtonPress: true, onCancelButtonPress: true, onChangeText: true, onClose: true, onOpen: true }));
   obj8.validAttributes = obj9;
   closure_1 = obj8;
-  closure_2 = _module1.get("RNSSearchBar", function() { /* body not rendered: F5747 */ });
-  closure_3 = { blur() { /* body not rendered: F5748 */ }, focus() { /* body not rendered: F5749 */ }, clearText() { /* body not rendered: F5750 */ }, toggleCancelButton() { /* body not rendered: F5751 */ }, setText() { /* body not rendered: F5752 */ }, cancelSearch() { /* body not rendered: F5753 */ } };
+  closure_2 = _module1.get("RNSSearchBar", function() {
+
+  return closure_1;
+
+});
+  closure_3 = { blur() {
+  var arg0;
+
+  closure_0(arg0, "blur", []);
+
+}, focus() {
+  var arg0;
+
+  closure_0(arg0, "focus", []);
+
+}, clearText() {
+  var arg0;
+
+  closure_0(arg0, "clearText", []);
+
+}, toggleCancelButton() {
+  var arg0, arg1;
+
+  const items = [];
+  items[0] = arg1;
+  closure_0(arg0, "toggleCancelButton", items);
+
+}, setText() {
+  var arg0, arg1;
+
+  const items = [];
+  items[0] = arg1;
+  closure_0(arg0, "setText", items);
+
+}, cancelSearch() {
+  var arg0;
+
+  let items;
+  let tmp;
+  try {
+    items = [];
+    tmp = closure_0;
+  } catch (e) {
+    tmp(arg0, "cancelSearch", items);
+  }
+
+} };
 }

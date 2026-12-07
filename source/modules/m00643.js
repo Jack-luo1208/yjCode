@@ -7,7 +7,11 @@ module.exports = function f645(global, require, importDefault, importAll, module
     defineProperty(exports, "__esModule", { value: true });
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F5075 */ };
+    obj.get = function get() {
+
+  return closure_0;
+
+};
     Object.defineProperty(exports, "RouterActionHandling", obj);
     const obj1 = {};
     obj1.Delegate = "DELEGATE";

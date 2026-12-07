@@ -1,6 +1,10 @@
 module.exports = function f803(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
-  const obj = { enumerable: true, get() { /* body not rendered: F5817 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0.default;
+
+} };
   Object.defineProperty(exports, "TabsScreen", obj);
   const _module = require(802);
   if (!_module) {

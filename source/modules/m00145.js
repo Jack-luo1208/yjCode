@@ -1,7 +1,15 @@
 module.exports = function f147(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F2453 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "PerformanceEntry", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F2454 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "PerformanceEntry_public", obj1);
   class PerformanceEntry {
     constructor(global, require) {

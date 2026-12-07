@@ -1,7 +1,15 @@
 module.exports = function f1026(global, require, importDefault, importAll, module, exports, dependencyMap) {
   const obj = {};
-  Object.defineProperty(obj, "deepFreeze", { get: function deepFreeze() { /* body not rendered: F6812 */ }, set: undefined });
-  Object.defineProperty(obj, "isPlainObject", { get: function isPlainObject() { /* body not rendered: F6813 */ }, set: undefined });
+  Object.defineProperty(obj, "deepFreeze", { get: function deepFreeze() {
+
+  return closure_1;
+
+}, set: undefined });
+  Object.defineProperty(obj, "isPlainObject", { get: function isPlainObject() {
+
+  return closure_0;
+
+}, set: undefined });
   for (const key10015 in obj) {
     let tmp2 = key10015;
     let _Object = Object;

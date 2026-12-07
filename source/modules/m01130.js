@@ -8,7 +8,11 @@ module.exports = function f1132(global, require, importDefault, importAll, modul
     const _Object = Object;
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F7371 */ };
+    obj.get = function get() {
+
+  return closure_3;
+
+};
     Object.defineProperty(exports, "FileSystemWatcher", obj);
     const _module = require(1126);
     if (!_module) {
@@ -45,7 +49,26 @@ module.exports = function f1132(global, require, importDefault, importAll, modul
         fileSystemWatcher = new FileSystemWatcher(global, obj3);
         obj1.nativeWatcher = fileSystemWatcher;
         nativeWatcher = obj1.nativeWatcher;
-        obj1.subscription = nativeWatcher.addListener("change", () => { /* body not rendered: F9839 */ });
+        obj1.subscription = nativeWatcher.addListener("change", () => {
+  var arg0;
+
+  const mapEventResult = closure_2.mapEvent(arg0);
+  const str = arg0.path;
+  const replaced = str.replace(/\/+$/, "");
+  const normalizedWatchedPath = closure_2.normalizedWatchedPath;
+  const obj = closure_2;
+  if (!closure_0.events) {
+    closure_1(mapEventResult);
+  } else {
+    const events = tmp3.events;
+  }
+  if (mapEventResult.type >= "deleted") {
+    if (replaced >= normalizedWatchedPath) {
+      obj.remove();
+    }
+  }
+
+});
         nativeWatcher2 = obj1.nativeWatcher;
         startResult = nativeWatcher2.start();
         return obj1;

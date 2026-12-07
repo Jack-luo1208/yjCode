@@ -3,13 +3,70 @@ module.exports = function f841(global, require, importDefault, importAll, module
     closure_0 = require;
     closure_1 = dependencyMap;
   } catch (e) {
-    closure_2 = function _jsxruntime() { /* body not rendered: F5970 */ };
-    closure_3 = function _reactnative() { /* body not rendered: F5971 */ };
-    closure_5 = function HeaderBackground() { /* body not rendered: F5972 */ };
+    closure_2 = function _jsxruntime() {
+
+  const tmp = closure_0(closure_1[0]);
+  closure_129_0 = tmp;
+  closure_2 = function _jsxruntime() {
+
+  return closure_0;
+
+};
+  return tmp;
+
+};
+    closure_3 = function _reactnative() {
+
+  const tmp = closure_0(closure_1[1]);
+  closure_129_0 = tmp;
+  closure_3 = function _reactnative() {
+
+  return closure_0;
+
+};
+  return tmp;
+
+};
+    closure_5 = function HeaderBackground() {
+  var arg0;
+
+  const style = arg0.style;
+  const arraySpreadResult = HermesBuiltin.arraySpread({}, arg0, Object.assign({ style: 0 }));
+  const theme = closure_4.useTheme();
+  const colors = theme.colors;
+  const dark = theme.dark;
+  const jsx = closure_2().jsx;
+  const items = [, , ];
+  items[0] = closure_6.container;
+  const obj = { backgroundColor: colors.card, borderBottomColor: colors.border };
+  const View = closure_3().Animated.View;
+  let tmp4 = closure_3().Platform.OS === "ios";
+  if (tmp4) {
+    let str = "rgba(0, 0, 0, 1)";
+    if (dark) {
+      str = "rgba(255, 255, 255, 0.45)";
+    }
+    const obj1 = { shadowColor: null };
+    obj1.shadowColor = str;
+    tmp4 = obj1;
+  }
+  const obj4 = { style: null };
+  HermesBuiltin.arraySpread(obj, tmp4);
+  items[1] = obj;
+  items[2] = style;
+  obj4.style = items;
+  HermesBuiltin.arraySpread(obj4, arraySpreadResult);
+  return jsx(View, obj4);
+
+};
     const _Object = Object;
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F5973 */ };
+    obj.get = function get() {
+
+  return closure_5;
+
+};
     Object.defineProperty(exports, "HeaderBackground", obj);
     closure_4 = require(633);
     const StyleSheet = closure_3().StyleSheet;

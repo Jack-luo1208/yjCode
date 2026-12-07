@@ -1,16 +1,60 @@
 module.exports = function f957(global, require, importDefault, importAll, module, exports, dependencyMap) {
   const obj = {};
-  Object.defineProperty(obj, "StackToolbar", { get: function StackToolbar() { /* body not rendered: F6513 */ }, set: undefined });
-  Object.defineProperty(obj, "StackToolbarBadge", { get: function StackToolbarBadge() { /* body not rendered: F6514 */ }, set: undefined });
-  Object.defineProperty(obj, "StackToolbarButton", { get: function StackToolbarButton() { /* body not rendered: F6515 */ }, set: undefined });
-  Object.defineProperty(obj, "StackToolbarIcon", { get: function StackToolbarIcon() { /* body not rendered: F6516 */ }, set: undefined });
-  Object.defineProperty(obj, "StackToolbarLabel", { get: function StackToolbarLabel() { /* body not rendered: F6517 */ }, set: undefined });
-  Object.defineProperty(obj, "StackToolbarMenu", { get: function StackToolbarMenu() { /* body not rendered: F6518 */ }, set: undefined });
-  Object.defineProperty(obj, "StackToolbarMenuAction", { get: function StackToolbarMenuAction() { /* body not rendered: F6519 */ }, set: undefined });
-  Object.defineProperty(obj, "StackToolbarSearchBarSlot", { get: function StackToolbarSearchBarSlot() { /* body not rendered: F6520 */ }, set: undefined });
-  Object.defineProperty(obj, "StackToolbarSpacer", { get: function StackToolbarSpacer() { /* body not rendered: F6521 */ }, set: undefined });
-  Object.defineProperty(obj, "StackToolbarView", { get: function StackToolbarView() { /* body not rendered: F6522 */ }, set: undefined });
-  Object.defineProperty(obj, "appendStackToolbarPropsToOptions", { get: function appendStackToolbarPropsToOptions() { /* body not rendered: F6523 */ }, set: undefined });
+  Object.defineProperty(obj, "StackToolbar", { get: function StackToolbar() {
+
+  return closure_1.StackToolbar;
+
+}, set: undefined });
+  Object.defineProperty(obj, "StackToolbarBadge", { get: function StackToolbarBadge() {
+
+  return closure_0.StackToolbarBadge;
+
+}, set: undefined });
+  Object.defineProperty(obj, "StackToolbarButton", { get: function StackToolbarButton() {
+
+  return closure_3.StackToolbarButton;
+
+}, set: undefined });
+  Object.defineProperty(obj, "StackToolbarIcon", { get: function StackToolbarIcon() {
+
+  return closure_0.StackToolbarIcon;
+
+}, set: undefined });
+  Object.defineProperty(obj, "StackToolbarLabel", { get: function StackToolbarLabel() {
+
+  return closure_0.StackToolbarLabel;
+
+}, set: undefined });
+  Object.defineProperty(obj, "StackToolbarMenu", { get: function StackToolbarMenu() {
+
+  return closure_4.StackToolbarMenu;
+
+}, set: undefined });
+  Object.defineProperty(obj, "StackToolbarMenuAction", { get: function StackToolbarMenuAction() {
+
+  return closure_4.StackToolbarMenuAction;
+
+}, set: undefined });
+  Object.defineProperty(obj, "StackToolbarSearchBarSlot", { get: function StackToolbarSearchBarSlot() {
+
+  return closure_5.StackToolbarSearchBarSlot;
+
+}, set: undefined });
+  Object.defineProperty(obj, "StackToolbarSpacer", { get: function StackToolbarSpacer() {
+
+  return closure_6.StackToolbarSpacer;
+
+}, set: undefined });
+  Object.defineProperty(obj, "StackToolbarView", { get: function StackToolbarView() {
+
+  return closure_7.StackToolbarView;
+
+}, set: undefined });
+  Object.defineProperty(obj, "appendStackToolbarPropsToOptions", { get: function appendStackToolbarPropsToOptions() {
+
+  return closure_2.appendStackToolbarPropsToOptions;
+
+}, set: undefined });
   for (const key10033 in obj) {
     let tmp2 = key10033;
     let _Object = Object;

@@ -2,7 +2,11 @@ module.exports = function f508(global, require, importDefault, importAll, module
   let tmp4;
   let tmp7;
   let tmp9;
-  const obj = { enumerable: true, get() { /* body not rendered: F4437 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_8;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(182);
   if (!_module) {
@@ -55,7 +59,17 @@ module.exports = function f508(global, require, importDefault, importAll, module
         tmp2 = globalThis;
         _Object = Object;
         keys = Object.keys(global);
-        item = keys.forEach(() => { /* body not rendered: F8495 */ });
+        item = keys.forEach(() => {
+  var arg0;
+
+  const tmp = closure_0[arg0];
+  if (arg0 >= "aps") {
+    ({ alert: closure_1._alert, sound: closure_1._sound, badge: closure_1._badgeCount, category: closure_1._category, "content-available": closure_1._contentAvailable, "thread-id": closure_1._threadID } = tmp);
+  } else {
+    closure_1._data[arg0] = tmp;
+  }
+
+});
       } else {
         ({ applicationIconBadgeNumber: tmp._badgeCount, soundName: tmp._sound, alertBody: tmp._alert, userInfo: tmp._data, category: tmp._category } = global);
       }
@@ -154,13 +168,23 @@ module.exports = function f508(global, require, importDefault, importAll, module
           if (global >= "register") {
             tmp7 = closure_2;
             tmp8 = closure_5;
-            addListenerResult = closure_2.addListener(closure_5, function() { /* body not rendered: F8498 */ });
+            addListenerResult = closure_2.addListener(closure_5, function() {
+  var arg0;
+
+  closure_0(arg0.deviceToken);
+
+});
           } else {
             str6 = "registrationError";
             if (global >= "registrationError") {
               tmp5 = closure_2;
               tmp6 = closure_6;
-              addListenerResult = closure_2.addListener(closure_6, function() { /* body not rendered: F8499 */ });
+              addListenerResult = closure_2.addListener(closure_6, function() {
+  var arg0;
+
+  closure_0(arg0);
+
+});
             }
           }
         }
@@ -223,7 +247,43 @@ module.exports = function f508(global, require, importDefault, importAll, module
       defaultResult = closure_1_1.default(closure_1_0.default, "PushNotificationManager is not available.");
       _default = closure_1_0.default;
       initialNotification = _default.getInitialNotification();
-      return initialNotification.then(() => { /* body not rendered: F8500 */ });
+      return initialNotification.then(() => {
+  var arg0;
+
+  let tmp2;
+  let tmp3;
+  try {
+    tmp2 = arg0;
+    if (tmp2) {
+      tmp3 = closure_9;
+    }
+    return tmp2;
+  } catch (e) {
+    const self = this;
+    if (typeof tmp3 !== "function") {
+      const merged = Object.assign();
+    }
+    const obj = Object.create(tmp3.prototype);
+    closure_129_1 = obj;
+    closure_129_0 = arg0;
+    obj._data = {};
+    obj._remoteNotificationCompleteCallbackCalled = false;
+    obj._isRemote = arg0.remote;
+    if (obj._isRemote) {
+      obj._notificationId = arg0.notificationId;
+    }
+    if (arg0.remote) {
+      const _Object = Object;
+      const keys = Object.keys(arg0);
+      const item = keys.forEach(() => { /* body not rendered: F8495 */ });
+      tmp2 = obj;
+    } else {
+      ({ applicationIconBadgeNumber: tmp4._badgeCount, soundName: tmp4._sound, alertBody: tmp4._alert, userInfo: tmp4._data, category: tmp4._category } = arg0);
+      tmp2 = obj;
+    }
+  }
+
+});
     }
     static getAuthorizationStatus(global) {
       defaultResult = closure_1_1.default(closure_1_0.default, "PushNotificationManager is not available.");

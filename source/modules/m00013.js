@@ -1,8 +1,44 @@
 module.exports = function f15(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F1263 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "default", obj);
-  exports.createDOMRectList = function createDOMRectList() { /* body not rendered: F1262 */ };
-  const obj1 = { enumerable: true, get() { /* body not rendered: F1264 */ } };
+  exports.createDOMRectList = function createDOMRectList() {
+  var arg0;
+
+  let length;
+  const tmp = closure_1;
+  if (typeof closure_1 !== "function") {
+    const merged = Object.assign();
+  }
+  const obj1 = Object.create(tmp.prototype);
+  if (closure_3 in obj1) {
+    const merged1 = Object.assign();
+  } else {
+    obj1[undefined] = tmp3;
+    let num = 0;
+    if (0 < arg0.length) {
+      do {
+        let _Object = Object;
+        let obj = { value: null, enumerable: true, configurable: false, writable: false };
+        obj.value = arg0[num];
+        let definePropertyResult = Object.defineProperty(obj1, num, obj);
+        num = num + 1;
+        length = arg0.length;
+      } while (num < length);
+    }
+    obj1[closure_3] = arg0.length;
+    return obj1;
+  }
+
+};
+  const obj1 = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "DOMRectList_public", obj1);
   closure_0 = require(14);
   closure_3 = _length;
@@ -47,8 +83,16 @@ module.exports = function f15(global, require, importDefault, importAll, module,
   }
   const prototype = DOMRectList.prototype;
   const _module = require(11);
-  Object.defineProperty(prototype, "length", { get: function length() { /* body not rendered: F1266 */ }, set: undefined });
-  const fn = () => { /* body not rendered: F1268 */ };
+  Object.defineProperty(prototype, "length", { get: function length() {
+
+  return this[closure_3];
+
+}, set: undefined });
+  const fn = () => {
+
+  return closure_0.createValueIterator(this);
+
+};
   HermesBuiltin.spawnAsync(iterator, 0);
   prototype[iterator] = fn;
   closure_1 = DOMRectList;

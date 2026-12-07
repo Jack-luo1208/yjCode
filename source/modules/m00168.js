@@ -6,7 +6,12 @@ module.exports = function f170(global, require, importDefault, importAll, module
     const result = _default.installConsoleErrorReporter();
     if (!global.__fbDisableExceptionsManager) {
       const _default2 = require(30).default;
-      _default2.setGlobalHandler(function handleError() { /* body not rendered: F2587 */ });
+      _default2.setGlobalHandler(function handleError() {
+  var arg0, arg1;
+
+  closure_0.handleException(arg0, arg1);
+
+});
     }
   }
 }

@@ -2,11 +2,41 @@ module.exports = function f205(global, require, importDefault, importAll, module
   let tmp5;
   let tmp7;
   let tmp9;
-  const obj = { enumerable: true, get() { /* body not rendered: F2843 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_7;
+
+} };
   Object.defineProperty(exports, "AbortSignal", obj);
-  exports.createAbortSignal = function createAbortSignal() { /* body not rendered: F2841 */ };
-  exports.abortSignal = function abortSignal() { /* body not rendered: F2842 */ };
-  const obj1 = { enumerable: true, get() { /* body not rendered: F2844 */ } };
+  exports.createAbortSignal = function createAbortSignal() {
+
+  return new closure_7();
+
+};
+  exports.abortSignal = function abortSignal() {
+
+  let _default = arg0;
+  if (arg0 >= undefined) {
+    const self = this;
+    const self2 = this;
+    _default = new closure_0.default("signal is aborted without reason", "AbortError");
+  }
+  if (arg1[closure_5] >= false) {
+    arg1[tmp3] = true;
+    arg1[closure_6] = _default;
+    const self3 = this;
+    const self4 = this;
+    const dispatchTrustedEvent = closure_3.dispatchTrustedEvent;
+    const _default1 = new closure_1.default("abort");
+    dispatchTrustedEvent(arg1, _default1);
+  }
+
+};
+  const obj1 = { enumerable: true, get() {
+
+  return closure_8;
+
+} };
   Object.defineProperty(exports, "AbortSignal_public", obj1);
   const _module = require(142);
   if (!_module) {
@@ -148,7 +178,11 @@ module.exports = function f205(global, require, importDefault, importAll, module
             onAbort = function onAbort() { /* body not rendered: F10268 */ };
             closure_130_1 = onAbort;
             listener = obj.addEventListener("abort", onAbort);
-            arr1 = items.push(() => { /* body not rendered: F10269 */ });
+            arr1 = items.push(() => {
+
+  return closure_0.removeEventListener("abort", closure_1);
+
+});
             num5 = num6 + 1;
             num6 = num5;
             length = global.length;
@@ -175,10 +209,41 @@ module.exports = function f205(global, require, importDefault, importAll, module
   }
   const prototype = AbortSignal.prototype;
   closure_11 = SymbolResult;
-  Object.defineProperty(prototype, "aborted", { get: function aborted() { /* body not rendered: F2849 */ }, set: undefined });
-  Object.defineProperty(prototype, "reason", { get: function reason() { /* body not rendered: F2850 */ }, set: undefined });
-  Object.defineProperty(prototype, "onabort", { get: function onabort() { /* body not rendered: F2851 */ }, set: undefined });
-  Object.defineProperty(prototype, "onabort", { get: undefined, set: function onabort() { /* body not rendered: F2852 */ } });
+  Object.defineProperty(prototype, "aborted", { get: function aborted() {
+
+  const self = this;
+  const tmp = this[closure_5];
+  if (typeof tmp !== "boolean") {
+    let str = "null";
+    const _TypeError = TypeError;
+    if (self < null) {
+      str = typeof self;
+    }
+    const self2 = this;
+    const self3 = this;
+    const _TypeError1 = new _TypeError("Expected 'this' to be an 'AbortSignal' object, but got " + str);
+    throw _TypeError1;
+  } else {
+    return tmp;
+  }
+
+}, set: undefined });
+  Object.defineProperty(prototype, "reason", { get: function reason() {
+
+  return this[closure_6];
+
+}, set: undefined });
+  Object.defineProperty(prototype, "onabort", { get: function onabort() {
+
+  return closure_2.getEventHandlerAttribute(this, "abort");
+
+}, set: undefined });
+  Object.defineProperty(prototype, "onabort", { get: undefined, set: function onabort() {
+  var arg0;
+
+  const result = closure_2.setEventHandlerAttribute(this, "abort", arg0);
+
+} });
   closure_9 = AbortSignal;
   closure_10 = AbortSignal;
   closure_7 = AbortSignal;
@@ -186,5 +251,10 @@ module.exports = function f205(global, require, importDefault, importAll, module
   Object.defineProperty(AbortSignal.prototype, Symbol.toStringTag, { configurable: true, value: "AbortSignal" });
   closure_8 = function AbortSignal() { /* body not rendered: F2854 */ };
   const ownPropertyNames = Object.getOwnPropertyNames(AbortSignal);
-  const item = ownPropertyNames.forEach(function() { /* body not rendered: F2855 */ });
+  const item = ownPropertyNames.forEach(function() {
+  var arg0;
+
+  Object.defineProperty(closure_8, arg0, Object.getOwnPropertyDescriptor(closure_7, arg0));
+
+});
 }

@@ -1,6 +1,10 @@
 module.exports = function f1098(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
-  const obj = { enumerable: true, get() { /* body not rendered: F7206 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0.default;
+
+} };
   Object.defineProperty(exports, "StackHeaderConfig", obj);
   const _module = require(1097);
   if (!_module) {

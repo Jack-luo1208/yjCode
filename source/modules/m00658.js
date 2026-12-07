@@ -5,7 +5,11 @@ module.exports = function f660(global, require, importDefault, importAll, module
     const _Object = Object;
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F5144 */ };
+    obj.get = function get() {
+
+  return closure_0;
+
+};
     Object.defineProperty(exports, "Screen", obj);
   }
 }

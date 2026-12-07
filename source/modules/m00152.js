@@ -1,5 +1,9 @@
 module.exports = function f154(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F2507 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "default", obj);
   closure_1 = _startTime;
   closure_2 = _initializeRuntimeStart;
@@ -29,10 +33,26 @@ module.exports = function f154(global, require, importDefault, importAll, module
   }
   const prototype = ReactNativeStartupTiming.prototype;
   const _module = require(11);
-  Object.defineProperty(prototype, "startTime", { get: function startTime() { /* body not rendered: F2509 */ }, set: undefined });
-  Object.defineProperty(prototype, "endTime", { get: function endTime() { /* body not rendered: F2510 */ }, set: undefined });
-  Object.defineProperty(prototype, "initializeRuntimeStart", { get: function initializeRuntimeStart() { /* body not rendered: F2511 */ }, set: undefined });
-  Object.defineProperty(prototype, "executeJavaScriptBundleEntryPointStart", { get: function executeJavaScriptBundleEntryPointStart() { /* body not rendered: F2512 */ }, set: undefined });
+  Object.defineProperty(prototype, "startTime", { get: function startTime() {
+
+  return this[closure_1];
+
+}, set: undefined });
+  Object.defineProperty(prototype, "endTime", { get: function endTime() {
+
+  return this[closure_4];
+
+}, set: undefined });
+  Object.defineProperty(prototype, "initializeRuntimeStart", { get: function initializeRuntimeStart() {
+
+  return this[closure_2];
+
+}, set: undefined });
+  Object.defineProperty(prototype, "executeJavaScriptBundleEntryPointStart", { get: function executeJavaScriptBundleEntryPointStart() {
+
+  return this[closure_3];
+
+}, set: undefined });
   closure_0 = ReactNativeStartupTiming;
   _module.setPlatformObject(ReactNativeStartupTiming);
 }

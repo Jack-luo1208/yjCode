@@ -1,7 +1,11 @@
 module.exports = function f555(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
   const _Object = Object;
-  const obj = { enumerable: true, get() { /* body not rendered: F4585 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_3;
+
+} };
   _Object.defineProperty(exports, "LegacyEventEmitter", obj);
   const _module = require(22);
   if (!_module) {
@@ -43,7 +47,11 @@ module.exports = function f555(global, require, importDefault, importAll, module
       }
       self._listenerCount = self._listenerCount + 1;
       _eventEmitter = self._eventEmitter;
-      obj = { [closure_1_2]: _eventEmitter.addListener(global, require), remove() { /* body not rendered: F8535 */ } };
+      obj = { [closure_1_2]: _eventEmitter.addListener(global, require), remove() {
+
+  closure_1.removeSubscription(closure_0);
+
+} };
       closure_129_0 = obj;
       return obj;
     }

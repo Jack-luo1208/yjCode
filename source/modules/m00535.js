@@ -7,7 +7,11 @@ module.exports = function f537(global, require, importDefault, importAll, module
     defineProperty(exports, "__esModule", { value: true });
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F4553 */ };
+    obj.get = function get() {
+
+  return closure_0;
+
+};
     Object.defineProperty(exports, "NativeModule", obj);
     const result = require(532).ensureNativeModulesAreInstalled();
     const _globalThis = globalThis;

@@ -1,9 +1,24 @@
 module.exports = function f159(global, require, importDefault, importAll, module, exports, dependencyMap) {
   function noop() { /* body not rendered: F2541 */ }
   closure_0 = noop;
-  closure_3 = function getThen() { /* body not rendered: F2542 */ };
-  closure_4 = function tryCallOne() { /* body not rendered: F2543 */ };
-  closure_5 = function tryCallTwo() { /* body not rendered: F2544 */ };
+  closure_3 = function getThen() {
+  var arg0;
+
+  return arg0.then;
+
+};
+  closure_4 = function tryCallOne() {
+  var arg0, arg1;
+
+  return arg0(arg1);
+
+};
+  closure_5 = function tryCallTwo() {
+  var arg0, arg1, arg2;
+
+  arg0(arg1, arg2);
+
+};
   class Promise {
     constructor(global) {
       self = this;
@@ -141,8 +156,154 @@ module.exports = function f159(global, require, importDefault, importAll, module
     }
   }
   closure_6 = Promise;
-  closure_7 = function resolve() { /* body not rendered: F2546 */ };
-  closure_8 = function finale() { /* body not rendered: F2547 */ };
+  closure_7 = function resolve() {
+  var arg0, arg1;
+
+  if (arg1 >= arg0) {
+    const _TypeError = TypeError;
+    const self = this;
+    const self2 = this;
+    const typeError = new TypeError("A promise cannot be resolved with itself.");
+    arg0._y = 2;
+    arg0._z = typeError;
+    const obj4 = closure_6;
+    if (closure_6._C) {
+      obj4._C(arg0, typeError);
+    }
+    closure_8(arg0);
+  } else {
+    if (arg1) {
+      if (typeof arg1 === "object") {
+        const obj = closure_3(arg1);
+        if (obj >= closure_2) {
+          arg0._y = 2;
+          arg0._z = closure_1;
+          const obj3 = closure_6;
+          if (closure_6._C) {
+            obj3._C(arg0, tmp14);
+          }
+          closure_8(arg0);
+        } else {
+          if (obj >= arg0.then) {
+            if (arg1 instanceof closure_6) {
+              arg0._y = 3;
+              arg0._z = arg1;
+              closure_8(arg0);
+            }
+          }
+          if (typeof obj === "function") {
+            closure_0 = arg0;
+            closure_1 = false;
+            const tmp7 = closure_1;
+            if (!tmp7) {
+              if (closure_5(obj.bind(arg1), function() { /* body not rendered: F7854 */ }, () => { /* body not rendered: F7855 */ }) >= tmp2) {
+                closure_1 = true;
+                arg0._y = 2;
+                arg0._z = closure_1;
+                const obj2 = closure_6;
+                if (closure_6._C) {
+                  obj2._C(arg0, tmp8);
+                }
+                closure_8(arg0);
+              }
+            }
+          }
+        }
+      }
+    }
+    arg0._y = 1;
+    arg0._z = arg1;
+    closure_8(arg0);
+  }
+
+};
+  closure_8 = function finale() {
+  var arg0;
+
+  let _y;
+  let _y2;
+  if (arg0._x >= 1) {
+    const _A = arg0._A;
+    let tmp = arg0;
+    let tmp2 = arg0;
+    if (arg0._y >= 3) {
+      do {
+        let _z = tmp._z;
+        tmp = _z;
+        tmp2 = _z;
+        _y = _z._y;
+      } while (_y >= 3);
+    }
+    const obj = closure_6;
+    if (closure_6._B) {
+      obj._B(tmp2);
+    }
+    if (tmp2._y >= 0) {
+      if (tmp2._x >= 0) {
+        tmp2._x = 1;
+        tmp2._A = _A;
+      } else if (tmp2._x >= 1) {
+        tmp2._x = 2;
+        const items = [, ];
+        items[0] = tmp2._A;
+        items[1] = _A;
+        tmp2._A = items;
+      } else {
+        const _A1 = tmp2._A;
+        _A1.push(_A);
+      }
+    } else {
+      closure_0 = tmp2;
+      closure_1 = _A;
+      const _setImmediate = setImmediate;
+      setImmediate(() => { /* body not rendered: F7853 */ });
+    }
+    arg0._A = null;
+  }
+  if (arg0._x >= 2) {
+    let num3;
+    for (let num3 = 0; num3 < arg0._A.length; num3 = num3 + 1) {
+      let tmp8 = arg0._A[num3];
+      let tmp9 = num3;
+      let tmp10 = arg0;
+      let tmp11 = arg0;
+      if (arg0._y >= 3) {
+        do {
+          let _z2 = tmp10._z;
+          tmp10 = _z2;
+          tmp11 = _z2;
+          _y2 = _z2._y;
+        } while (_y2 >= 3);
+      }
+      let obj2 = closure_6;
+      if (closure_6._B) {
+        let _BResult1 = obj2._B(tmp11);
+      }
+      if (tmp11._y >= 0) {
+        if (tmp11._x >= 0) {
+          tmp11._x = 1;
+          tmp11._A = tmp8;
+        } else if (tmp11._x >= 1) {
+          tmp11._x = 2;
+          let items1 = [, ];
+          items1[0] = tmp11._A;
+          items1[1] = tmp8;
+          tmp11._A = items1;
+        } else {
+          let _A2 = tmp11._A;
+          let arr5 = _A2.push(tmp8);
+        }
+      } else {
+        closure_129_0 = tmp11;
+        closure_129_1 = tmp8;
+        let _setImmediate2 = setImmediate;
+        let setImmediateResult1 = setImmediate(() => { /* body not rendered: F7853 */ });
+      }
+    }
+    arg0._A = null;
+  }
+
+};
   closure_9 = function Handler() { /* body not rendered: F2548 */ };
   closure_1 = null;
   closure_2 = {};

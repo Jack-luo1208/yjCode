@@ -1,6 +1,10 @@
 module.exports = function f959(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp5;
-  const obj = { enumerable: true, get() { /* body not rendered: F6527 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0.default;
+
+} };
   Object.defineProperty(exports, "StackToolbar", obj);
   const _module = require(958);
   const _module1 = require(975);

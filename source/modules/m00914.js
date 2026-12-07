@@ -6,8 +6,16 @@ module.exports = function f916(global, require, importDefault, importAll, module
   } catch (e) {
     defineProperty(exports, "__esModule", { value: true });
     const obj = {};
-    Object.defineProperty(obj, "FadeTransition", { get: function FadeTransition() { /* body not rendered: F6329 */ }, set: undefined });
-    Object.defineProperty(obj, "ShiftTransition", { get: function ShiftTransition() { /* body not rendered: F6330 */ }, set: undefined });
+    Object.defineProperty(obj, "FadeTransition", { get: function FadeTransition() {
+
+  return closure_0;
+
+}, set: undefined });
+    Object.defineProperty(obj, "ShiftTransition", { get: function ShiftTransition() {
+
+  return closure_1;
+
+}, set: undefined });
     for (const key10015 in obj) {
       let tmp9 = key10015;
       let _Object2 = Object;

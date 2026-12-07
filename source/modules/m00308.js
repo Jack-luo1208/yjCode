@@ -4,7 +4,11 @@ module.exports = function f310(global, require, importDefault, importAll, module
   let tmp15;
   let tmp5;
   let tmp7;
-  const obj = { enumerable: true, get() { /* body not rendered: F3407 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_6;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(229);
   if (!_module) {

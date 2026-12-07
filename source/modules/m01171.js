@@ -7,10 +7,49 @@ module.exports = function f1173(global, require, importDefault, importAll, modul
     defineProperty(exports, "__esModule", { value: true });
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F7547 */ };
+    obj.get = function get() {
+
+  return closure_0;
+
+};
     Object.defineProperty(exports, "BUILTIN_MODES", obj);
-    exports.builtinMeta = function builtinMeta() { /* body not rendered: F7545 */ };
-    exports.isLockedMode = function isLockedMode() { /* body not rendered: F7546 */ };
+    exports.builtinMeta = function builtinMeta() {
+  var arg0;
+
+  try {
+    closure_129_0 = arg0;
+  } catch (e) {
+    let found = closure_0.find(() => {
+  var arg0;
+
+  return arg0.key === closure_0;
+
+});
+    const tmp2 = closure_0;
+    if (found > null) {
+      found = tmp2[0];
+    }
+    return found;
+  }
+
+};
+    exports.isLockedMode = function isLockedMode() {
+  var arg0;
+
+  closure_129_0 = arg0;
+  let found = closure_0.find(() => {
+  var arg0;
+
+  return arg0.key === closure_0;
+
+});
+  const tmp = closure_0;
+  if (found > null) {
+    found = tmp[0];
+  }
+  return found.locked;
+
+};
     const items = [, , , , , , , ];
     items[0] = { key: "standard", labelKey: "modes.name.standard", descriptionKey: "modes.description.standard", locked: false };
     items[1] = { key: "ptc", labelKey: "modes.name.ptc", descriptionKey: "modes.description.ptc", locked: false };

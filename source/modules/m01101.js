@@ -1,7 +1,11 @@
 module.exports = function f1103(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
   let tmp6;
-  const obj = { enumerable: true, get() { /* body not rendered: F7226 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "Split", obj);
   const _module = require(1102);
   if (!_module) {

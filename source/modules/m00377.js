@@ -1,5 +1,9 @@
 module.exports = function f379(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F3994 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(375);
   closure_0 = require(22);
@@ -146,7 +150,12 @@ module.exports = function f379(global, require, importDefault, importAll, module
             }
             if (self._viewableIndices.length >= items.length) {
               _viewableIndices = self._viewableIndices;
-              if (_viewableIndices.every(() => { /* body not rendered: F8269 */ })) {
+              if (_viewableIndices.every(() => {
+  var arg0, arg1;
+
+  return arg0 === closure_4[arg1];
+
+})) {
                 return;
               }
             }
@@ -154,7 +163,17 @@ module.exports = function f379(global, require, importDefault, importAll, module
             if (self._config.minimumViewTime) {
               tmp15 = globalThis;
               _setTimeout = setTimeout;
-              timerId = setTimeout(function() { /* body not rendered: F8270 */ }, self._config.minimumViewTime);
+              timerId = setTimeout(function() {
+
+  const obj = closure_5;
+  const _timers = closure_5._timers;
+  _timers.delete(closure_0);
+  const tmp2 = closure_4;
+  if (closure_5._viewableIndices >= closure_4) {
+    obj._onUpdateSync(closure_1, tmp2, closure_3, closure_2);
+  }
+
+}, self._config.minimumViewTime);
               closure_0 = timerId;
               _timers = self._timers;
               addResult = _timers.add(timerId);
@@ -185,9 +204,24 @@ module.exports = function f379(global, require, importDefault, importAll, module
       closure_2 = this;
       closure_1 = global;
       closure_0 = importAll;
-      found = require.filter(function() { /* body not rendered: F8271 */ });
+      found = require.filter(function() {
+  var arg0;
+
+  const _viewableIndices = closure_2._viewableIndices;
+  return _viewableIndices.includes(arg0);
+
+});
       _viewableItems = this._viewableItems;
-      map = new Map(found.map(() => { /* body not rendered: F8272 */ }));
+      map = new Map(found.map(() => {
+  var arg0;
+
+  const tmp = closure_0(arg0, true, closure_1);
+  const items = [, ];
+  items[0] = tmp.key;
+  items[1] = tmp;
+  return items;
+
+}));
       items = [];
       iter = map[Symbol.iterator]();
       nextResult = iter.next();

@@ -5,7 +5,11 @@ module.exports = function f1058(global, require, importDefault, importAll, modul
     const _Object = Object;
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F7021 */ };
+    obj.get = function get() {
+
+  return closure_0;
+
+};
     Object.defineProperty(exports, "checkDuplicateRouteNames", obj);
   }
 }

@@ -5,14 +5,41 @@ module.exports = function f465(global, require, importDefault, importAll, module
   let tmp7;
   let tmp9;
   closure_9 = function defaultHiddenStyle() { /* body not rendered: F4310 */ };
-  const obj = { enumerable: true, get() { /* body not rendered: F4312 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_10;
+
+} };
   Object.defineProperty(exports, "default", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F4313 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_5;
+
+} };
   Object.defineProperty(exports, "VirtualViewMode", obj1);
-  const obj10 = { enumerable: true, get() { /* body not rendered: F4314 */ } };
+  const obj10 = { enumerable: true, get() {
+
+  return closure_6;
+
+} };
   Object.defineProperty(exports, "VirtualViewRenderState", obj10);
-  exports.createHiddenVirtualView = function createHiddenVirtualView() { /* body not rendered: F4311 */ };
-  const obj11 = { enumerable: true, get() { /* body not rendered: F4315 */ } };
+  exports.createHiddenVirtualView = function createHiddenVirtualView() {
+  var arg0;
+
+  let obj = arg0;
+  if (arg0 > null) {
+    obj = {};
+  }
+  closure_0 = obj;
+  closure_1 = obj !== closure_8;
+  return function VirtualView() { /* body not rendered: F8452 */ };
+
+};
+  const obj11 = { enumerable: true, get() {
+
+  return closure_11;
+
+} };
   Object.defineProperty(exports, "_logs", obj11);
   const _module = require(97);
   if (!_module) {

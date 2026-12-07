@@ -5,7 +5,11 @@ module.exports = function f386(global, require, importDefault, importAll, module
   let tmp4;
   let tmp6;
   let tmp8;
-  const obj = { enumerable: true, get() { /* body not rendered: F4038 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_13;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(115);
   if (!_module) {
@@ -349,12 +353,101 @@ module.exports = function f386(global, require, importDefault, importAll, module
     tmp15Result = result(BaseImage);
   }
   tmp15Result.displayName = "Image";
-  tmp15Result.getSize = function getSize() { /* body not rendered: F4032 */ };
-  tmp15Result.getSizeWithHeaders = function getSizeWithHeaders() { /* body not rendered: F4033 */ };
-  tmp15Result.prefetch = function prefetch() { /* body not rendered: F4035 */ };
-  tmp15Result.prefetchWithMetadata = function prefetchWithMetadata() { /* body not rendered: F4034 */ };
-  tmp15Result.abortPrefetch = function abortPrefetch() { /* body not rendered: F4036 */ };
-  tmp15Result.queryCache = function queryCache() { /* body not rendered: F4037 */ };
+  tmp15Result.getSize = function getSize() {
+  var arg0, arg1, arg2;
+
+  closure_129_0 = arg0;
+  closure_129_1 = arg1;
+  const _default = closure_6.default;
+  const size = _default.getSize(arg0);
+  if (typeof arg1 !== "function") {
+    return size;
+  } else {
+    let fn = arg2;
+    const _catch = size.then(function() {
+  var arg0;
+
+  return closure_1(arg0.width, arg0.height);
+
+}).catch;
+    const nextPromise = size.then(function() { /* body not rendered: F8299 */ });
+    if (!arg2) {
+      fn = function() {
+
+  console.warn(`Failed to get size for image: ${closure_0}`);
+
+};
+    }
+    _catch(fn);
+  }
+
+};
+  tmp15Result.getSizeWithHeaders = function getSizeWithHeaders() {
+  var arg0, arg1, arg2, arg3;
+
+  closure_129_0 = arg0;
+  closure_129_1 = arg2;
+  const _default = closure_6.default;
+  const sizeWithHeaders = _default.getSizeWithHeaders(arg0, arg1);
+  if (typeof arg2 !== "function") {
+    return sizeWithHeaders;
+  } else {
+    let fn = arg3;
+    const _catch = sizeWithHeaders.then(function() {
+  var arg0;
+
+  return closure_1(arg0.width, arg0.height);
+
+}).catch;
+    const nextPromise = sizeWithHeaders.then(function() { /* body not rendered: F8301 */ });
+    if (!arg3) {
+      fn = function() {
+
+  console.warn(`Failed to get size for image: ${closure_0}`);
+
+};
+    }
+    _catch(fn);
+  }
+
+};
+  tmp15Result.prefetch = function prefetch() {
+  var arg0, arg1;
+
+  const tmp = +closure_10;
+  closure_10 = tmp + 1;
+  if (arg1) {
+    arg1(tmp);
+  }
+  const _default = closure_6.default;
+  return _default.prefetchImage(arg0, tmp);
+
+};
+  tmp15Result.prefetchWithMetadata = function prefetchWithMetadata() {
+  var arg0, arg1, arg2, arg3;
+
+  const tmp = +closure_10;
+  closure_10 = tmp + 1;
+  if (arg3) {
+    arg3(tmp);
+  }
+  const _default = closure_6.default;
+  return _default.prefetchImage(arg0, tmp);
+
+};
+  tmp15Result.abortPrefetch = function abortPrefetch() {
+  var arg0;
+
+  const _default = closure_6.default;
+  _default.abortRequest(arg0);
+
+};
+  tmp15Result.queryCache = function queryCache() {
+  var arg0;
+
+  return BUILTIN_58(function anon_0_queryCache() { /* body not rendered: F8303 */ }, this, arguments);
+
+};
   tmp15Result.resolveAssetSource = tmp14.default;
   const _default = tmp6.default;
   closure_12 = _default.create({ base: { overflow: "hidden" } });

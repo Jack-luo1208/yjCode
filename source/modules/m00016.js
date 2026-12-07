@@ -1,8 +1,39 @@
 module.exports = function f18(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F1283 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "default", obj);
-  exports.createNodeList = function createNodeList() { /* body not rendered: F1282 */ };
-  const obj1 = { enumerable: true, get() { /* body not rendered: F1284 */ } };
+  exports.createNodeList = function createNodeList() {
+  var arg0;
+
+  let length;
+  const tmp = closure_2;
+  if (typeof closure_2 !== "function") {
+    const merged = Object.assign();
+  }
+  const obj = Object.create(tmp.prototype);
+  let num = 0;
+  if (0 < arg0.length) {
+    do {
+      let tmp3 = closure_1;
+      closure_1.value = arg0[num];
+      let _Object = Object;
+      let definePropertyResult = Object.defineProperty(obj, num, closure_1);
+      num = num + 1;
+      length = arg0.length;
+    } while (num < length);
+  }
+  obj._length = arg0.length;
+  return obj;
+
+};
+  const obj1 = { enumerable: true, get() {
+
+  return closure_3;
+
+} };
   Object.defineProperty(exports, "NodeList_public", obj1);
   closure_0 = require(14);
   closure_1 = { value: {}, writable: false };
@@ -70,7 +101,11 @@ module.exports = function f18(global, require, importDefault, importAll, module,
   const prototype = NodeList.prototype;
   const _module = require(11);
   Object.defineProperty(prototype, "length", { get: function length() { /* body not rendered: F1286 */ }, set: undefined });
-  const fn = function() { /* body not rendered: F1292 */ };
+  const fn = function() {
+
+  return closure_0.createValueIterator(this);
+
+};
   HermesBuiltin.spawnAsync(iterator, 0);
   prototype[iterator] = fn;
   closure_2 = NodeList;

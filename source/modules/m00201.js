@@ -1,5 +1,9 @@
 module.exports = function f203(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F2821 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "URLSearchParams", obj);
   class URLSearchParams {
     constructor(global) {
@@ -15,15 +19,43 @@ module.exports = function f203(global, require, importDefault, importAll, module
           str2 = global.replace(/^\?/, "");
           str3 = "&";
           parts = str2.split("&");
-          item = parts.forEach(() => { /* body not rendered: F7968 */ });
+          item = parts.forEach(() => {
+  var arg0;
+
+  let tmp3;
+  let tmp4;
+  if (arg0) {
+    const parts = arg0.split("=");
+    const mapped = parts.map(() => { /* body not rendered: F10263 */ });
+    [tmp3, tmp4] = mapped;
+    closure_0.append(tmp3, tmp4);
+  }
+
+});
         } else {
           _Array = Array;
           if (Array.isArray(global)) {
-            item1 = global.forEach(() => { /* body not rendered: F7969 */ });
+            item1 = global.forEach(() => {
+  var arg0;
+
+  let tmp;
+  let tmp2;
+  [tmp, tmp2] = arg0;
+  return closure_0.append(tmp, tmp2);
+
+});
           } else if (typeof global === "object") {
             _Object = Object;
             entries = Object.entries(global);
-            item2 = entries.forEach(function() { /* body not rendered: F7970 */ });
+            item2 = entries.forEach(function() {
+  var arg0;
+
+  let tmp;
+  let tmp2;
+  [tmp, tmp2] = arg0;
+  return closure_0.append(tmp, tmp2);
+
+});
           }
         }
         return obj;

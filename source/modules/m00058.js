@@ -1,11 +1,23 @@
 module.exports = function f60(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let obj4;
   let obj6;
-  const obj = { enumerable: true, get() { /* body not rendered: F1702 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "default", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F1703 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "Commands", obj1);
-  const obj10 = { enumerable: true, get() { /* body not rendered: F1704 */ } };
+  const obj10 = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "__INTERNAL_VIEW_CONFIG", obj10);
   const _module = require(59);
   closure_129_0 = _module;
@@ -16,7 +28,24 @@ module.exports = function f60(global, require, importDefault, importAll, module,
     if (_module) {
       const _Object = Object;
       const keys = Object.keys(_module);
-      const item = keys.forEach(function() { /* body not rendered: F7734 */ });
+      const item = keys.forEach(function() {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10194 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj11.default = _module;
     obj4 = obj11;
@@ -37,5 +66,9 @@ module.exports = function f60(global, require, importDefault, importAll, module,
   const obj14 = { topEndEditing: { phasedRegistrationNames: { bubbled: "onEndEditing", captured: "onEndEditingCapture" } }, topKeyPress: { phasedRegistrationNames: { bubbled: "onKeyPress", captured: "onKeyPressCapture" } }, topSubmitEditing: { phasedRegistrationNames: { bubbled: "onSubmitEditing", captured: "onSubmitEditingCapture" } } };
   obj13.bubblingEventTypes = obj14;
   closure_1 = obj13;
-  closure_2 = obj4.get("AndroidTextInput", function() { /* body not rendered: F1705 */ });
+  closure_2 = obj4.get("AndroidTextInput", function() {
+
+  return closure_1;
+
+});
 }

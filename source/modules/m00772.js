@@ -1,7 +1,11 @@
 module.exports = function f774(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
   let tmp6;
-  const obj = { enumerable: true, get() { /* body not rendered: F5743 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_6;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(50);
   if (!_module) {
@@ -30,11 +34,26 @@ module.exports = function f774(global, require, importDefault, importAll, module
       ref1 = _default.useRef(null);
       closure_0 = ref1;
       _default2 = closure_0.default;
-      imperativeHandle = _default2.useImperativeHandle(global.ref, function() { /* body not rendered: F9023 */ });
+      imperativeHandle = _default2.useImperativeHandle(global.ref, function() {
+
+  return { blur() { /* body not rendered: F10683 */ }, focus() { /* body not rendered: F10684 */ }, toggleCancelButton() { /* body not rendered: F10685 */ }, clearText() { /* body not rendered: F10686 */ }, setText() { /* body not rendered: F10687 */ }, cancelSearch() { /* body not rendered: F10688 */ } };
+
+});
       _default3 = closure_0.default;
       items = [];
       items[0] = ref1;
-      closure_1 = _default3.useCallback(() => { /* body not rendered: F9024 */ }, items);
+      closure_1 = _default3.useCallback(() => {
+  var arg0;
+
+  const current = closure_0.current;
+  if (current) {
+    arg0(current);
+  } else {
+    const _console = console;
+    console.warn("Reference to native search bar component has not been updated yet");
+  }
+
+}, items);
       obj = closure_1;
       if (closure_1.isSearchBarAvailableForCurrentPlatform) {
         ({ ref, obscureBackground, hideNavigationBar, onFocus, onBlur, onSearchButtonPress, onCancelButtonPress, onChangeText } = global);

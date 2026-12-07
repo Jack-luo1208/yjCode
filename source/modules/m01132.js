@@ -1,7 +1,15 @@
 module.exports = function f1134(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F7377 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "FileSystemReadableStreamSource", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F7378 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "FileSystemWritableSink", obj1);
   class FileSystemReadableStreamSource {
     constructor(global) {

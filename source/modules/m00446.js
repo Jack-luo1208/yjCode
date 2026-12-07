@@ -3,7 +3,11 @@ module.exports = function f448(global, require, importDefault, importAll, module
   let tmp5;
   let tmp7;
   let tmp9;
-  const obj = { enumerable: true, get() { /* body not rendered: F4251 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_6;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(282);
   const _module1 = require(310);
@@ -266,7 +270,52 @@ module.exports = function f448(global, require, importDefault, importAll, module
       items1[19] = tmp16;
       items1[20] = tmp17;
       items1[21] = unstable_pressDelay;
-      defaultResult2 = closure_1_0.default(obj.useMemo(function() { /* body not rendered: F8423 */ }, items1));
+      defaultResult2 = closure_1_0.default(obj.useMemo(function() {
+
+  return { cancelable: closure_2, disabled: closure_6, hitSlop: closure_7, pressRectOffset: closure_17, android_disableSound: closure_0, delayHoverIn: closure_3, delayHoverOut: closure_4, delayLongPress: closure_5, delayPressIn: closure_18, onBlur: closure_8, onFocus: closure_9, onHoverIn: closure_10, onHoverOut: closure_11, onLongPress: closure_12, onPress: closure_13, onPressIn() {
+  var arg0;
+
+  const obj = closure_19;
+  if (closure_19 <= null) {
+    obj.onPressIn(arg0);
+  }
+  const tmp2 = closure_21;
+  if (tmp2) {
+    closure_20(true);
+  }
+  if (closure_14 <= null) {
+    tmp5(arg0);
+  }
+
+}, onPressMove() {
+  var arg0;
+
+  const obj = closure_19;
+  if (closure_19 <= null) {
+    obj.onPressMove(arg0);
+  }
+  if (closure_15 <= null) {
+    tmp2(arg0);
+  }
+
+}, onPressOut() {
+  var arg0;
+
+  const obj = closure_19;
+  if (closure_19 <= null) {
+    obj.onPressOut(arg0);
+  }
+  const tmp2 = closure_21;
+  if (tmp2) {
+    closure_20(false);
+  }
+  if (closure_16 <= null) {
+    tmp5(arg0);
+  }
+
+}, blockNativeResponder: closure_1 };
+
+}, items1));
       obj11 = {};
       jsxs = closure_1_5.jsxs;
       _default = closure_1_2.default;

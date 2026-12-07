@@ -4,9 +4,17 @@ module.exports = function f143(global, require, importDefault, importAll, module
   let tmp5;
   let tmp7;
   let tmp9;
-  const obj = { enumerable: true, get() { /* body not rendered: F2409 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_19;
+
+} };
   Object.defineProperty(exports, "default", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F2410 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_20;
+
+} };
   Object.defineProperty(exports, "Performance_public", obj1);
   const _module = require(142);
   if (!_module) {
@@ -570,10 +578,48 @@ module.exports = function f143(global, require, importDefault, importAll, module
     }
   }
   const prototype = Performance.prototype;
-  Object.defineProperty(prototype, "eventCounts", { get: function eventCounts() { /* body not rendered: F2413 */ }, set: undefined });
-  Object.defineProperty(prototype, "memory", { get: function memory() { /* body not rendered: F2414 */ }, set: undefined });
-  Object.defineProperty(prototype, "rnStartupTiming", { get: function rnStartupTiming() { /* body not rendered: F2415 */ }, set: undefined });
-  Object.defineProperty(prototype, "timeOrigin", { get: function timeOrigin() { /* body not rendered: F2416 */ }, set: undefined });
+  Object.defineProperty(prototype, "eventCounts", { get: function eventCounts() {
+
+  return this[closure_21];
+
+}, set: undefined });
+  Object.defineProperty(prototype, "memory", { get: function memory() {
+
+  const _default = closure_6.default;
+  const simpleMemoryInfo = _default.getSimpleMemoryInfo();
+  if (simpleMemoryInfo.hasOwnProperty("hermes_heapSize")) {
+    const obj1 = { jsHeapSizeLimit: null, totalJSHeapSize: null, usedJSHeapSize: null };
+    ({ hermes_heapSize: obj2.totalJSHeapSize, hermes_allocatedBytes: obj2.usedJSHeapSize } = simpleMemoryInfo);
+    const self3 = this;
+    const self4 = this;
+    const _default1 = new closure_4.default(obj1);
+    return _default1;
+  } else {
+    const self = this;
+    const self2 = this;
+    const _default2 = new closure_4.default();
+    return _default2;
+  }
+
+}, set: undefined });
+  Object.defineProperty(prototype, "rnStartupTiming", { get: function rnStartupTiming() {
+
+  const _default = closure_6.default;
+  const reactNativeStartupTiming = _default.getReactNativeStartupTiming();
+  const obj = { startTime: reactNativeStartupTiming.startTime, initializeRuntimeStart: reactNativeStartupTiming.initializeRuntimeStart, executeJavaScriptBundleEntryPointStart: reactNativeStartupTiming.executeJavaScriptBundleEntryPointStart, endTime: reactNativeStartupTiming.endTime };
+  const _default1 = new closure_5.default(obj);
+  return _default1;
+
+}, set: undefined });
+  Object.defineProperty(prototype, "timeOrigin", { get: function timeOrigin() {
+
+  if (closure_15 > null) {
+    const _default = closure_6.default;
+    closure_15 = _default.timeOrigin();
+  }
+  return closure_15;
+
+}, set: undefined });
   closure_19 = Performance;
   closure_20 = tmp14;
   tmp14.prototype = Performance.prototype;

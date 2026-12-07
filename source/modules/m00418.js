@@ -6,7 +6,11 @@ module.exports = function f420(global, require, importDefault, importAll, module
   let tmp4;
   let tmp6;
   let tmp8;
-  const obj = { enumerable: true, get() { /* body not rendered: F4135 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_9;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(229);
   if (!_module) {
@@ -71,7 +75,24 @@ module.exports = function f420(global, require, importDefault, importAll, module
     if (_module6) {
       const _Object = Object;
       const keys = Object.keys(_module6);
-      const item = keys.forEach(function() { /* body not rendered: F8378 */ });
+      const item = keys.forEach(function() {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10398 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj15.default = _module6;
     tmp16 = obj15;
@@ -88,8 +109,26 @@ module.exports = function f420(global, require, importDefault, importAll, module
       merged._nativeRef = closure_5.createRef();
       merged.state = { drawerOpened: false };
       merged._onDrawerSlide = function _onDrawerSlide() { /* body not rendered: F8379 */ };
-      merged._onDrawerOpen = function _onDrawerOpen() { /* body not rendered: F8380 */ };
-      merged._onDrawerClose = function _onDrawerClose() { /* body not rendered: F8381 */ };
+      merged._onDrawerOpen = function _onDrawerOpen() {
+
+  closure_0.setState({ drawerOpened: true });
+  const tmp = closure_0;
+  if (closure_0.props.onDrawerOpen) {
+    const props = tmp.props;
+    props.onDrawerOpen();
+  }
+
+};
+      merged._onDrawerClose = function _onDrawerClose() {
+
+  closure_0.setState({ drawerOpened: false });
+  const tmp = closure_0;
+  if (closure_0.props.onDrawerClose) {
+    const props = tmp.props;
+    props.onDrawerClose();
+  }
+
+};
       merged._onDrawerStateChanged = function _onDrawerStateChanged() { /* body not rendered: F8382 */ };
       return merged;
     }

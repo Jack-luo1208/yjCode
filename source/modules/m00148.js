@@ -1,11 +1,27 @@
 module.exports = function f150(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F2467 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "TaskAttributionTiming", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F2468 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "TaskAttributionTiming_public", obj1);
-  const obj5 = { enumerable: true, get() { /* body not rendered: F2469 */ } };
+  const obj5 = { enumerable: true, get() {
+
+  return closure_3;
+
+} };
   Object.defineProperty(exports, "PerformanceLongTaskTiming", obj5);
-  const obj6 = { enumerable: true, get() { /* body not rendered: F2470 */ } };
+  const obj6 = { enumerable: true, get() {
+
+  return closure_4;
+
+} };
   Object.defineProperty(exports, "PerformanceLongTaskTiming_public", obj6);
   const _module = require(145);
   const PerformanceEntry = _module.PerformanceEntry;
@@ -33,7 +49,11 @@ module.exports = function f150(global, require, importDefault, importAll, module
     }
   }
   const prototype = PerformanceLongTaskTiming.prototype;
-  Object.defineProperty(prototype, "attribution", { get: function attribution() { /* body not rendered: F2474 */ }, set: undefined });
+  Object.defineProperty(prototype, "attribution", { get: function attribution() {
+
+  return closure_2;
+
+}, set: undefined });
   closure_7 = PerformanceLongTaskTiming;
   closure_6 = prototype;
   closure_3 = PerformanceLongTaskTiming;

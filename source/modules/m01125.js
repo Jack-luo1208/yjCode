@@ -1,6 +1,10 @@
 module.exports = function f1127(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
-  const obj = { enumerable: true, get() { /* body not rendered: F7305 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_4;
+
+} };
   Object.defineProperty(exports, "Directory", obj);
   const _module = require(1126);
   if (!_module) {
@@ -28,7 +32,22 @@ module.exports = function f1127(global, require, importDefault, importAll, modul
     }
     list() {
       listAsRecordsResult = super_.listAsRecords();
-      return listAsRecordsResult.map(function() { /* body not rendered: F9820 */ });
+      return listAsRecordsResult.map(function() {
+  var arg0;
+
+  let file;
+  const uri = arg0.uri;
+  if (arg0.isDirectory) {
+    const self3 = this;
+    file = new closure_5(uri);
+  } else {
+    const self = this;
+    const self2 = this;
+    file = new closure_1.File(uri);
+  }
+  return file;
+
+});
     }
     createFile(global, require) {
       file = new closure_1_1.File(super_.createFile(global, require).uri);
@@ -47,7 +66,22 @@ module.exports = function f1127(global, require, importDefault, importAll, modul
         tmp2 = require;
         tmp3 = global;
         self3 = this;
-        fileSystemWatcher = new FileSystemWatcher(self.uri, global, require, function() { /* body not rendered: F9821 */ });
+        fileSystemWatcher = new FileSystemWatcher(self.uri, global, require, function() {
+  var arg0, arg1;
+
+  let file;
+  const tmp = arg1;
+  if (tmp) {
+    const self3 = this;
+    file = new closure_5(arg0);
+  } else {
+    const self = this;
+    const self2 = this;
+    file = new closure_1.File(arg0);
+  }
+  return file;
+
+});
         tmp5 = fileSystemWatcher;
         return fileSystemWatcher;
       }
@@ -66,8 +100,18 @@ module.exports = function f1127(global, require, importDefault, importAll, modul
     }
   }
   const prototype = Directory.prototype;
-  Object.defineProperty(prototype, "parentDirectory", { get: function parentDirectory() { /* body not rendered: F7307 */ }, set: undefined });
-  Object.defineProperty(prototype, "name", { get: function name() { /* body not rendered: F7309 */ }, set: undefined });
+  Object.defineProperty(prototype, "parentDirectory", { get: function parentDirectory() {
+
+  const Paths = closure_2.Paths;
+  return new closure_5(Paths.join(this.uri, ".."));
+
+}, set: undefined });
+  Object.defineProperty(prototype, "name", { get: function name() {
+
+  const Paths = closure_2.Paths;
+  return Paths.basename(this.uri);
+
+}, set: undefined });
   closure_5 = Directory;
   closure_7 = Directory;
   closure_6 = prototype;

@@ -3,7 +3,11 @@ module.exports = function f496(global, require, importDefault, importAll, module
   let tmp14;
   let tmp6;
   let tmp9;
-  const obj = { enumerable: true, get() { /* body not rendered: F4388 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_3;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(182);
   if (!_module) {
@@ -83,7 +87,13 @@ module.exports = function f496(global, require, importDefault, importAll, module
       return;
     }
   }
-  function _validateURL() { /* body not rendered: F4396 */ }
+  function _validateURL() {
+  var arg0;
+
+  closure_1.default(typeof arg0 === "string", `Invalid URL: should be a string. Was: ${arg0}`);
+  closure_1.default(arg0, "Invalid URL: cannot be empty");
+
+}
   LinkingImpl.prototype["_validateURL"] = _validateURL;
   closure_4 = LinkingImpl;
   const _validateURL1 = new _validateURL(undefined, tmp2, tmp);

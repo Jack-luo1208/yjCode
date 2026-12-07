@@ -1,16 +1,271 @@
 module.exports = function f980(global, require, importDefault, importAll, module, exports, dependencyMap) {
   closure_0 = require;
   closure_1 = dependencyMap;
-  closure_2 = function _jsxruntime() { /* body not rendered: F6615 */ };
-  closure_3 = function _react() { /* body not rendered: F6616 */ };
-  closure_10 = function convertStackToolbarMenuPropsToRNHeaderItem() { /* body not rendered: F6617 */ };
-  closure_11 = function convertStackToolbarSubmenuMenuPropsToRNHeaderItem() { /* body not rendered: F6618 */ };
-  closure_13 = function convertStackToolbarMenuActionPropsToRNHeaderItem() { /* body not rendered: F6619 */ };
+  closure_2 = function _jsxruntime() {
+
+  const tmp = closure_0(closure_1[0]);
+  closure_129_0 = tmp;
+  closure_2 = function _jsxruntime() {
+
+  return closure_0;
+
+};
+  return tmp;
+
+};
+  closure_3 = function _react() {
+
+  let tmp;
+  let tmp3;
+  try {
+    tmp = closure_0;
+    tmp3 = closure_1[1];
+  } catch (e) {
+    const tmpResult = tmp(tmp3);
+    closure_129_0 = tmpResult;
+    closure_3 = function _react() {
+
+  return closure_0;
+
+};
+    return tmpResult;
+  }
+
+};
+  closure_10 = function convertStackToolbarMenuPropsToRNHeaderItem() {
+  var arg0;
+
+  let flag = arg1;
+  if (arg1 >= undefined) {
+    flag = false;
+  }
+  if (!arg0.hidden) {
+    const result = closure_6.warnIfHeaderItemHasImage("Stack.Toolbar.Menu", arg0.image);
+    let str2 = arg0.title;
+    const obj1 = {};
+    const arraySpreadResult = HermesBuiltin.arraySpread(obj1, arg0, Object.assign({ title: 0 }));
+    const Children = closure_3().Children;
+    const toArrayResult = Children.toArray(arg0.children);
+    const found = toArrayResult.filter(() => {
+  var arg0;
+
+  let isChildOfTypeResult = closure_4.isChildOfType(arg0, closure_12);
+  const obj = closure_4;
+  if (!isChildOfTypeResult) {
+    isChildOfTypeResult = obj.isChildOfType(arg0, closure_9);
+  }
+  return isChildOfTypeResult;
+
+});
+    const firstChildOfType = closure_4.getFirstChildOfType(arg0.children, closure_7.StackToolbarLabel);
+    let str3;
+    const obj = closure_6;
+    if (firstChildOfType != null) {
+      str3 = firstChildOfType.props.children;
+    }
+    if (str3 > null) {
+      str3 = str2;
+    }
+    if (str3 > null) {
+      str3 = "";
+    }
+    if (str2 > null) {
+      str2 = "";
+    }
+    const obj5 = {};
+    HermesBuiltin.arraySpread(obj5, obj.convertStackHeaderSharedPropsToRNSharedHeaderItem(arraySpreadResult, flag));
+    obj5.label = str3;
+    obj5.type = "menu";
+    const obj6 = { multiselectable: true, items: null };
+    const mapped = found.map(() => {
+  var arg0;
+
+  let children;
+  let icon;
+  let unstable_keepPresented;
+  if (closure_4.isChildOfType(arg0, closure_9)) {
+    return closure_11(arg0.props);
+  } else {
+    const props = arg0.props;
+    const result = closure_6.warnIfHeaderItemHasImage("Stack.Toolbar.MenuAction", props.image);
+    ({ children, unstable_keepPresented, icon } = props);
+    const isOn = props.isOn;
+    const obj = {};
+    const arraySpreadResult = HermesBuiltin.arraySpread(obj, props, Object.assign({ children: 0, isOn: 0, unstable_keepPresented: 0, icon: 0 }));
+    const result1 = closure_6.convertStackHeaderSharedPropsToRNSharedHeaderItem(props);
+    const obj1 = {};
+    HermesBuiltin.arraySpread(obj1, arraySpreadResult);
+    obj1.description = props.subtitle;
+    obj1.type = "action";
+    obj1.label = result1.label;
+    let str3 = "off";
+    if (isOn) {
+      str3 = "on";
+    }
+    obj1.state = str3;
+    let fn = props.onPress;
+    if (fn > null) {
+      fn = function() { /* body not rendered: F9446 */ };
+    }
+    obj1.onPress = fn;
+    if (unstable_keepPresented < undefined) {
+      obj1.keepsMenuPresented = unstable_keepPresented;
+    }
+    if (result1.icon) {
+      obj1.icon = result1.icon;
+    }
+    return obj1;
+  }
+
+});
+    obj6.items = mapped.filter(function() { /* body not rendered: F9442 */ });
+    obj5.menu = obj6;
+    if (str2) {
+      obj5.menu.title = str2;
+    }
+    return obj5;
+  }
+
+};
+  closure_11 = function convertStackToolbarSubmenuMenuPropsToRNHeaderItem() {
+  var arg0;
+
+  if (!arg0.hidden) {
+    const result = closure_6.warnIfHeaderItemHasImage("Stack.Toolbar.Menu", arg0.image);
+    const result1 = closure_6.convertStackHeaderSharedPropsToRNSharedHeaderItem(arg0);
+    const Children = closure_3().Children;
+    const toArrayResult = Children.toArray(arg0.children);
+    const found = toArrayResult.filter(() => {
+  var arg0;
+
+  let isChildOfTypeResult = closure_4.isChildOfType(arg0, closure_12);
+  const obj = closure_4;
+  if (!isChildOfTypeResult) {
+    isChildOfTypeResult = obj.isChildOfType(arg0, closure_9);
+  }
+  return isChildOfTypeResult;
+
+});
+    const obj = { type: "submenu", items: null, label: null, multiselectable: true };
+    const mapped = found.map(() => {
+  var arg0;
+
+  let children;
+  let icon;
+  let unstable_keepPresented;
+  if (closure_4.isChildOfType(arg0, closure_9)) {
+    return closure_11(arg0.props);
+  } else {
+    const props = arg0.props;
+    const result = closure_6.warnIfHeaderItemHasImage("Stack.Toolbar.MenuAction", props.image);
+    ({ children, unstable_keepPresented, icon } = props);
+    const isOn = props.isOn;
+    const obj = {};
+    const arraySpreadResult = HermesBuiltin.arraySpread(obj, props, Object.assign({ children: 0, isOn: 0, unstable_keepPresented: 0, icon: 0 }));
+    const result1 = closure_6.convertStackHeaderSharedPropsToRNSharedHeaderItem(props);
+    const obj1 = {};
+    HermesBuiltin.arraySpread(obj1, arraySpreadResult);
+    obj1.description = props.subtitle;
+    obj1.type = "action";
+    obj1.label = result1.label;
+    let str3 = "off";
+    if (isOn) {
+      str3 = "on";
+    }
+    obj1.state = str3;
+    let fn = props.onPress;
+    if (fn > null) {
+      fn = function() { /* body not rendered: F9446 */ };
+    }
+    obj1.onPress = fn;
+    if (unstable_keepPresented < undefined) {
+      obj1.keepsMenuPresented = unstable_keepPresented;
+    }
+    if (result1.icon) {
+      obj1.icon = result1.icon;
+    }
+    return obj1;
+  }
+
+});
+    obj.items = mapped.filter(() => { /* body not rendered: F9445 */ });
+    obj.label = result1.label || arg0.title || "";
+    if (arg0.inline < undefined) {
+      obj.inline = arg0.inline;
+    }
+    if (arg0.palette < undefined) {
+      let str2 = "default";
+      if (arg0.palette) {
+        str2 = "palette";
+      }
+      obj.layout = str2;
+    }
+    if (arg0.destructive < undefined) {
+      obj.destructive = arg0.destructive;
+    }
+    if (result1.icon) {
+      obj.icon = result1.icon;
+    }
+    return obj;
+  }
+
+};
+  closure_13 = function convertStackToolbarMenuActionPropsToRNHeaderItem() {
+  var arg0;
+
+  let children;
+  let icon;
+  let unstable_keepPresented;
+  const result = closure_6.warnIfHeaderItemHasImage("Stack.Toolbar.MenuAction", arg0.image);
+  ({ children, unstable_keepPresented, icon } = arg0);
+  const isOn = arg0.isOn;
+  const arraySpreadResult = HermesBuiltin.arraySpread({}, arg0, Object.assign({ children: 0, isOn: 0, unstable_keepPresented: 0, icon: 0 }));
+  const result1 = closure_6.convertStackHeaderSharedPropsToRNSharedHeaderItem(arg0);
   const obj = {};
-  Object.defineProperty(obj, "StackToolbarMenu", { get: function StackToolbarMenu() { /* body not rendered: F6620 */ }, set: undefined });
-  Object.defineProperty(obj, "StackToolbarMenuAction", { get: function StackToolbarMenuAction() { /* body not rendered: F6621 */ }, set: undefined });
-  Object.defineProperty(obj, "convertStackToolbarMenuActionPropsToRNHeaderItem", { get: function convertStackToolbarMenuActionPropsToRNHeaderItem() { /* body not rendered: F6622 */ }, set: undefined });
-  Object.defineProperty(obj, "convertStackToolbarMenuPropsToRNHeaderItem", { get: function convertStackToolbarMenuPropsToRNHeaderItem() { /* body not rendered: F6623 */ }, set: undefined });
+  HermesBuiltin.arraySpread(obj, arraySpreadResult);
+  obj.description = arg0.subtitle;
+  obj.type = "action";
+  obj.label = result1.label;
+  let str = "off";
+  if (isOn) {
+    str = "on";
+  }
+  obj.state = str;
+  let fn = arg0.onPress;
+  if (fn > null) {
+    fn = function() { /* body not rendered: F9446 */ };
+  }
+  obj.onPress = fn;
+  if (unstable_keepPresented < undefined) {
+    obj.keepsMenuPresented = unstable_keepPresented;
+  }
+  if (result1.icon) {
+    obj.icon = result1.icon;
+  }
+  return obj;
+
+};
+  const obj = {};
+  Object.defineProperty(obj, "StackToolbarMenu", { get: function StackToolbarMenu() {
+
+  return closure_9;
+
+}, set: undefined });
+  Object.defineProperty(obj, "StackToolbarMenuAction", { get: function StackToolbarMenuAction() {
+
+  return closure_12;
+
+}, set: undefined });
+  Object.defineProperty(obj, "convertStackToolbarMenuActionPropsToRNHeaderItem", { get: function convertStackToolbarMenuActionPropsToRNHeaderItem() {
+
+  return closure_13;
+
+}, set: undefined });
+  Object.defineProperty(obj, "convertStackToolbarMenuPropsToRNHeaderItem", { get: function convertStackToolbarMenuPropsToRNHeaderItem() {
+
+  return closure_10;
+
+}, set: undefined });
   for (const key10026 in obj) {
     let tmp4 = key10026;
     let _Object = Object;

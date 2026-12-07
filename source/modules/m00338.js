@@ -2,7 +2,11 @@ module.exports = function f340(global, require, importDefault, importAll, module
   let tmp4;
   let tmp6;
   let tmp8;
-  const obj = { enumerable: true, get() { /* body not rendered: F3651 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_3;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(330);
   if (!_module) {
@@ -154,7 +158,12 @@ module.exports = function f340(global, require, importDefault, importAll, module
       tmp = +closure_1_2;
       closure_1_2 = tmp + 1;
       StringResult = String(tmp);
-      jointCallback = function jointCallback() { /* body not rendered: F8178 */ };
+      jointCallback = function jointCallback() {
+  var arg0;
+
+  closure_0(closure_1.__getValue());
+
+};
       point = { x: x.addListener(jointCallback), y: null };
       ({ x, _listeners } = this);
       y = this.y;

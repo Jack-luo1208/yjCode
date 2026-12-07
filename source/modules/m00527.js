@@ -27,7 +27,11 @@ module.exports = function f529(global, require, importDefault, importAll, module
     }
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F4535 */ };
+    obj.get = function get() {
+
+  return closure_1;
+
+};
     Object.defineProperty(exports, "default", obj);
     const _module = require(528);
     if (!_module) {

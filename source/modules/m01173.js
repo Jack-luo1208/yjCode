@@ -2,7 +2,11 @@ module.exports = function f1175(global, require, importDefault, importAll, modul
   try {
     class SettingsScreen {
       constructor() {
-        closure_8 = function wipeData() { /* body not rendered: F10019 */ };
+        closure_8 = function wipeData() {
+
+  return BUILTIN_58(function anon_0_wipeData() { /* body not rendered: F11027 */ }, this, arguments);
+
+};
         app = closure_3.useApp();
         ({ theme, t } = app);
         closure_0 = t;
@@ -17,7 +21,11 @@ module.exports = function f1175(global, require, importDefault, importAll, modul
         state2 = obj.useState(null);
         [tmp7, ] = state2;
         obj2 = closure_13;
-        obj1 = { title: t("settings.title"), subtitle: t("settings.subtitle"), onBack() { /* body not rendered: F10020 */ }, children: null };
+        obj1 = { title: t("settings.title"), subtitle: t("settings.subtitle"), onBack() {
+
+  return closure_4.back();
+
+}, children: null };
         jsxs = closure_13.jsxs;
         Screen = closure_11.Screen;
         jsxResult = null;
@@ -43,7 +51,12 @@ module.exports = function f1175(global, require, importDefault, importAll, modul
         items1[2] = obj35;
         obj32.options = items1;
         obj32.value = appearance;
-        obj32.onChange = function onChange() { /* body not rendered: F10021 */ };
+        obj32.onChange = function onChange() {
+  var arg0;
+
+  return closure_1(arg0);
+
+};
         obj32.accessibilityLabel = t("settings.appearance");
         items[2] = jsx(Segmented, obj32);
         obj36 = { title: t("settings.language") };
@@ -58,7 +71,17 @@ module.exports = function f1175(global, require, importDefault, importAll, modul
         items2[1] = obj39;
         obj37.options = items2;
         obj37.value = lang;
-        obj37.onChange = function onChange() { /* body not rendered: F10022 */ };
+        obj37.onChange = function onChange() {
+  var arg0;
+
+  let str = "zh-CN";
+  const tmp = closure_2;
+  if (arg0 >= "en-US") {
+    str = "en-US";
+  }
+  return tmp(str);
+
+};
         obj37.accessibilityLabel = t("settings.language");
         items[4] = jsx2(Segmented2, obj37);
         obj40 = { title: t("settings.localTitle"), subtitle: t("settings.localHint") };
@@ -71,9 +94,17 @@ module.exports = function f1175(global, require, importDefault, importAll, modul
         Card = closure_5.Card;
         items3 = [, , ];
         items3[0] = obj2.jsx(closure_1.Text, obj43);
-        obj44 = { label: t("settings.manageProviders"), onPress() { /* body not rendered: F10023 */ }, variant: "secondary" };
+        obj44 = { label: t("settings.manageProviders"), onPress() {
+
+  return closure_4.push("/providers");
+
+}, variant: "secondary" };
         items3[1] = obj2.jsx(closure_8.PrimaryButton, obj44);
-        obj45 = { label: t("settings.chooseModel"), onPress() { /* body not rendered: F10024 */ }, variant: "secondary" };
+        obj45 = { label: t("settings.chooseModel"), onPress() {
+
+  return closure_4.push("/models");
+
+}, variant: "secondary" };
         items3[2] = obj2.jsx(closure_8.PrimaryButton, obj45);
         obj41.children = items3;
         items[6] = jsxs2(Card, obj41);
@@ -99,11 +130,23 @@ module.exports = function f1175(global, require, importDefault, importAll, modul
         Card3 = closure_5.Card;
         items5 = [, ];
         items5[0] = obj2.jsx(closure_1.Text, obj53);
-        obj54 = { label: t("settings.clearData"), onPress() { /* body not rendered: F10025 */ }, variant: "danger" };
+        obj54 = { label: t("settings.clearData"), onPress() {
+
+  return closure_5(true);
+
+}, variant: "danger" };
         items5[1] = obj2.jsx(closure_8.PrimaryButton, obj54);
         obj52.children = items5;
         items[10] = jsxs4(Card3, obj52);
-        obj55 = { visible: tmp3, title: t("settings.clearTitle"), message: t("settings.clearBody"), confirmLabel: t("settings.clearData"), destructive: true, loading: tmp5, onConfirm() { /* body not rendered: F10026 */ }, onCancel() { /* body not rendered: F10027 */ } };
+        obj55 = { visible: tmp3, title: t("settings.clearTitle"), message: t("settings.clearBody"), confirmLabel: t("settings.clearData"), destructive: true, loading: tmp5, onConfirm() {
+
+  closure_8();
+
+}, onCancel() {
+
+  return closure_5(false);
+
+} };
         items[11] = obj2.jsx(closure_9.ConfirmSheet, obj55);
         obj1.children = items;
         return jsxs(Screen, obj1);
@@ -223,7 +266,11 @@ module.exports = function f1175(global, require, importDefault, importAll, modul
     }
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F7554 */ };
+    obj.get = function get() {
+
+  return closure_14;
+
+};
     Object.defineProperty(exports, "default", obj);
     closure_0 = require(50);
     closure_1 = require(300);

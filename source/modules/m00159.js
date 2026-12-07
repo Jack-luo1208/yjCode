@@ -4,11 +4,31 @@ module.exports = function f161(global, require, importDefault, importAll, module
   const polyfillGlobal = require(8).polyfillGlobal;
   if (global.RN$Bridgeless >= true) {
     global.RN$enableMicrotasksInReact = true;
-    polyfillGlobal("queueMicrotask", function() { /* body not rendered: F2551 */ });
-    polyfillGlobal("setImmediate", function() { /* body not rendered: F2552 */ });
-    polyfillGlobal("clearImmediate", function() { /* body not rendered: F2553 */ });
-    polyfillGlobal("requestIdleCallback", function() { /* body not rendered: F2554 */ });
-    polyfillGlobal("cancelIdleCallback", function() { /* body not rendered: F2555 */ });
+    polyfillGlobal("queueMicrotask", function() {
+
+  return closure_0(closure_1[1]).default.queueMicrotask;
+
+});
+    polyfillGlobal("setImmediate", function() {
+
+  return closure_0(closure_1[2]).setImmediate;
+
+});
+    polyfillGlobal("clearImmediate", function() {
+
+  return closure_0(closure_1[2]).clearImmediate;
+
+});
+    polyfillGlobal("requestIdleCallback", function() {
+
+  return closure_0(closure_1[3]).default.requestIdleCallback;
+
+});
+    polyfillGlobal("cancelIdleCallback", function() {
+
+  return closure_0(closure_1[3]).default.cancelIdleCallback;
+
+});
   } else {
     closure_129_0 = "setTimeout";
     polyfillGlobal("setTimeout", () => { /* body not rendered: F7858 */ });
@@ -26,8 +46,20 @@ module.exports = function f161(global, require, importDefault, importAll, module
     polyfillGlobal("requestIdleCallback", () => { /* body not rendered: F7858 */ });
     closure_136_0 = "cancelIdleCallback";
     polyfillGlobal("cancelIdleCallback", () => { /* body not rendered: F7858 */ });
-    polyfillGlobal("queueMicrotask", function() { /* body not rendered: F2556 */ });
-    polyfillGlobal("setImmediate", function() { /* body not rendered: F2557 */ });
-    polyfillGlobal("clearImmediate", function() { /* body not rendered: F2558 */ });
+    polyfillGlobal("queueMicrotask", function() {
+
+  return closure_0(closure_1[5]).default;
+
+});
+    polyfillGlobal("setImmediate", function() {
+
+  return closure_0(closure_1[4]).default.queueReactNativeMicrotask;
+
+});
+    polyfillGlobal("clearImmediate", function() {
+
+  return closure_0(closure_1[4]).default.clearReactNativeMicrotask;
+
+});
   }
 }

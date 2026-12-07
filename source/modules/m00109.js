@@ -1,6 +1,10 @@
 module.exports = function f111(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp5;
-  const obj = { enumerable: true, get() { /* body not rendered: F1907 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(67);
   if (!_module) {

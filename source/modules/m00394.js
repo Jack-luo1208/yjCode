@@ -1,9 +1,17 @@
 module.exports = function f396(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp10;
   let tmp5;
-  const obj = { enumerable: true, get() { /* body not rendered: F4070 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "HScrollViewNativeComponent", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F4071 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "HScrollContentViewNativeComponent", obj1);
   const _module = require(395);
   if (!_module) {

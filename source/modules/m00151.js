@@ -7,7 +7,11 @@ module.exports = function f153(global, require, importDefault, importAll, module
     defineProperty(exports, "__esModule", { value: true });
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F2502 */ };
+    obj.get = function get() {
+
+  return closure_0;
+
+};
     Object.defineProperty(exports, "default", obj);
     closure_1 = _jsHeapSizeLimit;
     closure_2 = _totalJSHeapSize;
@@ -35,9 +39,21 @@ module.exports = function f153(global, require, importDefault, importAll, module
     }
     const prototype = MemoryInfo.prototype;
     const _module = require(11);
-    Object.defineProperty(prototype, "jsHeapSizeLimit", { get: function jsHeapSizeLimit() { /* body not rendered: F2504 */ }, set: undefined });
-    Object.defineProperty(prototype, "totalJSHeapSize", { get: function totalJSHeapSize() { /* body not rendered: F2505 */ }, set: undefined });
-    Object.defineProperty(prototype, "usedJSHeapSize", { get: function usedJSHeapSize() { /* body not rendered: F2506 */ }, set: undefined });
+    Object.defineProperty(prototype, "jsHeapSizeLimit", { get: function jsHeapSizeLimit() {
+
+  return this[closure_1];
+
+}, set: undefined });
+    Object.defineProperty(prototype, "totalJSHeapSize", { get: function totalJSHeapSize() {
+
+  return this[closure_2];
+
+}, set: undefined });
+    Object.defineProperty(prototype, "usedJSHeapSize", { get: function usedJSHeapSize() {
+
+  return this[closure_3];
+
+}, set: undefined });
     closure_0 = MemoryInfo;
     _module.setPlatformObject(MemoryInfo);
   }

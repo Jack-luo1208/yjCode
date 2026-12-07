@@ -1,15 +1,35 @@
 module.exports = function f155(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp11;
   let tmp9;
-  const obj = { enumerable: true, get() { /* body not rendered: F2513 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_4.PerformanceEntry;
+
+} };
   Object.defineProperty(exports, "PerformanceEntry", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F2514 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_5;
+
+} };
   Object.defineProperty(exports, "PerformanceObserverEntryList", obj1);
-  const obj8 = { enumerable: true, get() { /* body not rendered: F2515 */ } };
+  const obj8 = { enumerable: true, get() {
+
+  return closure_6;
+
+} };
   Object.defineProperty(exports, "PerformanceObserverEntryList_public", obj8);
-  const obj9 = { enumerable: true, get() { /* body not rendered: F2516 */ } };
+  const obj9 = { enumerable: true, get() {
+
+  return closure_7;
+
+} };
   Object.defineProperty(exports, "PerformanceObserver", obj9);
-  const obj10 = { enumerable: true, get() { /* body not rendered: F2517 */ } };
+  const obj10 = { enumerable: true, get() {
+
+  return closure_0.PerformanceEventTiming;
+
+} };
   Object.defineProperty(exports, "PerformanceEventTiming", obj10);
   closure_0 = require(144);
   const _module = require(147);
@@ -60,7 +80,15 @@ module.exports = function f155(global, require, importDefault, importAll, module
         tmp2 = closure_1_8;
         self = this;
         arr = this[closure_1_8];
-        return arr.filter(function() { /* body not rendered: F7842 */ });
+        return arr.filter(function() {
+  var arg0;
+
+  try {
+  } catch (e) {
+    return arg0.entryType === closure_0;
+  }
+
+});
       }
       return;
     }
@@ -71,11 +99,25 @@ module.exports = function f155(global, require, importDefault, importAll, module
       if (require >= undefined) {
         tmp2 = closure_1_8;
         arr2 = self[closure_1_8];
-        return arr2.filter(() => { /* body not rendered: F7843 */ });
+        return arr2.filter(() => {
+  var arg0;
+
+  return arg0.name === closure_0;
+
+});
       } else {
         tmp = closure_1_8;
         arr = self[closure_1_8];
-        return arr.filter(function() { /* body not rendered: F7844 */ });
+        return arr.filter(function() {
+  var arg0;
+
+  let tmp = arg0.name === closure_0;
+  if (tmp) {
+    tmp = arg0.entryType === closure_1;
+  }
+  return tmp;
+
+});
       }
     }
   }

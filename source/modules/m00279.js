@@ -7,7 +7,11 @@ module.exports = function f281(global, require, importDefault, importAll, module
     defineProperty(exports, "__esModule", { value: true });
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F3239 */ };
+    obj.get = function get() {
+
+  return closure_0;
+
+};
     Object.defineProperty(exports, "default", obj);
     const obj1 = { setup: null, enable: null, disable: null, registerBundle: null, log: null };
     obj1.setup = function setup() { /* body not rendered: F3240 */ };

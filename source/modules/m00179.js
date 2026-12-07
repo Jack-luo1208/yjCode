@@ -1,7 +1,11 @@
 module.exports = function f181(global, require, importDefault, importAll, module, exports, dependencyMap) {
   closure_0 = require;
   closure_1 = dependencyMap;
-  const obj = { enumerable: true, get() { /* body not rendered: F2693 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "default", obj);
   class Blob {
     constructor() {

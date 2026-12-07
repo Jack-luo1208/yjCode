@@ -7,15 +7,27 @@ module.exports = function f581(global, require, importDefault, importAll, module
     defineProperty(exports, "__esModule", { value: true });
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F4684 */ };
+    obj.get = function get() {
+
+  return closure_0;
+
+};
     Object.defineProperty(exports, "AppOwnership", obj);
     const _Object3 = Object;
     const obj1 = { enumerable: true, get: null };
-    obj1.get = function get() { /* body not rendered: F4685 */ };
+    obj1.get = function get() {
+
+  return closure_1;
+
+};
     Object.defineProperty(exports, "ExecutionEnvironment", obj1);
     const _Object4 = Object;
     const obj7 = { enumerable: true, get: null };
-    obj7.get = function get() { /* body not rendered: F4686 */ };
+    obj7.get = function get() {
+
+  return closure_2;
+
+};
     Object.defineProperty(exports, "UserInterfaceIdiom", obj7);
     const obj8 = {};
     obj8.Expo = "expo";

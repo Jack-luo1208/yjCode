@@ -1,7 +1,11 @@
 module.exports = function f450(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
   let tmp7;
-  const obj = { enumerable: true, get() { /* body not rendered: F4254 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_3;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(449);
   closure_0 = _module;
@@ -23,7 +27,24 @@ module.exports = function f450(global, require, importDefault, importAll, module
     if (_module2) {
       const _Object = Object;
       const keys = Object.keys(_module2);
-      const item = keys.forEach(() => { /* body not rendered: F8425 */ });
+      const item = keys.forEach(() => {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10421 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj4.default = _module2;
     tmp7 = obj4;
@@ -38,8 +59,23 @@ module.exports = function f450(global, require, importDefault, importAll, module
       merged = Object.assign(this, new.target);
       closure_129_0 = merged;
       merged._lastNativeRefreshing = false;
-      merged._onRefresh = function _onRefresh() { /* body not rendered: F8426 */ };
-      merged._setNativeRef = function _setNativeRef() { /* body not rendered: F8427 */ };
+      merged._onRefresh = function _onRefresh() {
+
+  const obj = closure_0;
+  closure_0._lastNativeRefreshing = true;
+  if (closure_0.props.onRefresh) {
+    const props = obj.props;
+    props.onRefresh();
+  }
+  obj.forceUpdate();
+
+};
+      merged._setNativeRef = function _setNativeRef() {
+  var arg0;
+
+  closure_0._nativeRef = arg0;
+
+};
       return merged;
     }
     componentDidMount() {

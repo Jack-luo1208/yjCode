@@ -4,7 +4,11 @@ module.exports = function f558(global, require, importDefault, importAll, module
   } catch (e) {
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F4595 */ };
+    obj.get = function get() {
+
+  return closure_3;
+
+};
     Object.defineProperty(exports, "FetchResponse", obj);
     const _module = require(290);
     closure_0 = require(557);
@@ -44,7 +48,15 @@ module.exports = function f558(global, require, importDefault, importAll, module
         obj.bodyStreamClosed = false;
         obj.bodyStreamController = null;
         obj.abortReason = undefined;
-        obj.finalize = function finalize() { /* body not rendered: F8541 */ };
+        obj.finalize = function finalize() {
+
+  closure_0.removeListener("readyForJSFinalization", closure_0.finalize);
+  closure_0.abortCleanupFunction();
+  closure_0.removeAllListeners("didReceiveResponseData");
+  closure_0.removeAllListeners("didComplete");
+  closure_0.removeAllListeners("didFailWithError");
+
+};
         obj.abortCleanupFunction = global;
         addListenerResult = obj.addListener("readyForJSFinalization", obj.finalize);
         return obj;
@@ -192,8 +204,27 @@ module.exports = function f558(global, require, importDefault, importAll, module
           closure_129_3 = false;
           _ReadableStream = ReadableStream;
           obj8 = { pull: null, cancel: null };
-          obj8.pull = function pull() { /* body not rendered: F8537 */ };
-          obj8.cancel = function cancel() { /* body not rendered: F8538 */ };
+          obj8.pull = function pull() {
+  var arg0;
+
+  return BUILTIN_58(function anon_0_pull() { /* body not rendered: F10460 */ }, this, arguments);
+
+};
+          obj8.cancel = function cancel() {
+  var arg0;
+
+  const tmp = closure_2;
+  if (!tmp) {
+    const tmp2 = closure_3;
+    if (!tmp2) {
+      closure_2 = true;
+      closure_0.consumed = true;
+    }
+  }
+  const cancelResult = closure_1.cancel(arg0);
+  cancelResult.catch(function() { /* body not rendered: F10461 */ });
+
+};
           self2 = this;
           self3 = this;
           tmp11 = obj8;
@@ -215,7 +246,11 @@ module.exports = function f558(global, require, importDefault, importAll, module
           readableStream1 = new ReadableStream(obj9, { highWaterMark: 0 });
           tmp15 = readableStream;
           tmp3.body.stream = readableStream;
-          tmp3.body.detach = function detach() { /* body not rendered: F8539 */ };
+          tmp3.body.detach = function detach() {
+
+  closure_3 = true;
+
+};
           tmp16 = readableStream1;
           obj.body.stream = readableStream1;
           obj.body.detach = function detach() { /* body not rendered: F8539 */ };
@@ -243,14 +278,125 @@ module.exports = function f558(global, require, importDefault, importAll, module
     }
     const prototype2 = FetchResponse.prototype;
     closure_7 = SymbolResult;
-    Object.defineProperty(prototype2, "_rawHeaders", { get: function _rawHeaders() { /* body not rendered: F4604 */ }, set: undefined });
-    Object.defineProperty(prototype2, "status", { get: function status() { /* body not rendered: F4605 */ }, set: undefined });
-    Object.defineProperty(prototype2, "statusText", { get: function statusText() { /* body not rendered: F4606 */ }, set: undefined });
-    Object.defineProperty(prototype2, "url", { get: function url() { /* body not rendered: F4607 */ }, set: undefined });
-    Object.defineProperty(prototype2, "redirected", { get: function redirected() { /* body not rendered: F4608 */ }, set: undefined });
+    Object.defineProperty(prototype2, "_rawHeaders", { get: function _rawHeaders() {
+
+  const metadata = this[closure_1].metadata;
+  let rawHeaders;
+  if (metadata != null) {
+    rawHeaders = metadata.rawHeaders;
+  }
+  if (rawHeaders > null) {
+    rawHeaders = super_._rawHeaders;
+  }
+  return rawHeaders;
+
+}, set: undefined });
+    Object.defineProperty(prototype2, "status", { get: function status() {
+
+  const metadata = this[closure_1].metadata;
+  let status;
+  if (metadata != null) {
+    status = metadata.status;
+  }
+  if (status > null) {
+    status = super_.status;
+  }
+  return status;
+
+}, set: undefined });
+    Object.defineProperty(prototype2, "statusText", { get: function statusText() {
+
+  const metadata = this[closure_1].metadata;
+  let statusText;
+  if (metadata != null) {
+    statusText = metadata.statusText;
+  }
+  if (statusText > null) {
+    statusText = super_.statusText;
+  }
+  return statusText;
+
+}, set: undefined });
+    Object.defineProperty(prototype2, "url", { get: function url() {
+
+  const metadata = this[closure_1].metadata;
+  let url;
+  if (metadata != null) {
+    url = metadata.url;
+  }
+  if (url > null) {
+    url = super_.url;
+  }
+  return url;
+
+}, set: undefined });
+    Object.defineProperty(prototype2, "redirected", { get: function redirected() {
+
+  const metadata = this[closure_1].metadata;
+  let redirected;
+  if (metadata != null) {
+    redirected = metadata.redirected;
+  }
+  if (redirected > null) {
+    redirected = super_.redirected;
+  }
+  return redirected;
+
+}, set: undefined });
     Object.defineProperty(prototype2, "type", { get: function type() { /* body not rendered: F4609 */ }, set: undefined });
-    Object.defineProperty(prototype2, "body", { get: function body() { /* body not rendered: F4610 */ }, set: undefined });
-    Object.defineProperty(prototype2, "bodyUsed", { get: function bodyUsed() { /* body not rendered: F4611 */ }, set: undefined });
+    Object.defineProperty(prototype2, "body", { get: function body() {
+
+  closure_129_1 = this;
+  const body = this[closure_1].body;
+  closure_129_0 = body;
+  if (body.stream > null) {
+    const _ReadableStream = ReadableStream;
+    const obj = { start: null, pull: null, cancel: null };
+    obj.start = function start() {
+  var arg0;
+
+  closure_0 = arg0;
+  const obj = closure_1;
+  closure_1.bodyStreamController = arg0;
+  if (closure_1.abortReason < undefined) {
+    obj.bodyStreamClosed = true;
+    arg0.error(obj.abortReason);
+  } else if (closure_0.streamingState < "completed") {
+    obj.addListener("didReceiveResponseData", () => { /* body not rendered: F10463 */ });
+    obj.addListener("didComplete", function() { /* body not rendered: F10464 */ });
+    obj.addListener("didFailWithError", function() { /* body not rendered: F10465 */ });
+  }
+
+};
+    obj.pull = function pull() {
+  var arg0;
+
+  return BUILTIN_58(function anon_0_pull() { /* body not rendered: F10466 */ }, this, arguments);
+
+};
+    obj.cancel = function cancel() {
+  var arg0;
+
+  closure_1.bodyStreamClosed = true;
+  const tmp = closure_0;
+  const obj = closure_1;
+  tmp.consumed = true;
+  obj.cancelStreaming(String(arg0));
+
+};
+    const self = this;
+    const self2 = this;
+    const readableStream = new ReadableStream(obj, { highWaterMark: 0 });
+    body.stream = readableStream;
+  }
+  return body.stream;
+
+}, set: undefined });
+    Object.defineProperty(prototype2, "bodyUsed", { get: function bodyUsed() {
+
+  return this[closure_1].body.used;
+
+}, set: undefined });
     Object.defineProperty(prototype2, "headers", { get: function headers() { /* body not rendered: F4612 */ }, set: undefined });
     Object.defineProperty(prototype2, "ok", { get: function ok() { /* body not rendered: F4613 */ }, set: undefined });
     closure_4 = FetchResponse;

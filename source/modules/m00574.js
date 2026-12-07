@@ -1,9 +1,17 @@
 module.exports = function f576(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp10;
   let tmp6;
-  const obj = { enumerable: true, get() { /* body not rendered: F4655 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_7;
+
+} };
   Object.defineProperty(exports, "ANDROID_EMBEDDED_URL_BASE_RESOURCE", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F4656 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_8;
+
+} };
   Object.defineProperty(exports, "Asset", obj1);
   const _module = require(291);
   closure_0 = require(300);
@@ -17,7 +25,24 @@ module.exports = function f576(global, require, importDefault, importAll, module
     if (_module1) {
       const _Object = Object;
       const keys = Object.keys(_module1);
-      const item = keys.forEach(() => { /* body not rendered: F8569 */ });
+      const item = keys.forEach(() => {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10486 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj5.default = _module1;
     tmp6 = obj5;
@@ -88,7 +113,13 @@ module.exports = function f576(global, require, importDefault, importAll, module
         items[0] = global;
         arr = items;
       }
-      return Promise.all(arr.map(() => { /* body not rendered: F8570 */ }));
+      return Promise.all(arr.map(() => {
+  var arg0;
+
+  const fromModuleResult = closure_9.fromModule(arg0);
+  return fromModuleResult.downloadAsync();
+
+}));
     }
     static fromModule(global) {
       if (typeof global === "string") {

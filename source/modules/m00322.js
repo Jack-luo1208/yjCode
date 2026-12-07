@@ -16,7 +16,11 @@ module.exports = function f324(global, require, importDefault, importAll, module
   let tmp4;
   let tmp7;
   let tmp9;
-  const obj = { enumerable: true, get() { /* body not rendered: F3489 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_24;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(323);
   if (!_module) {
@@ -172,18 +176,422 @@ module.exports = function f324(global, require, importDefault, importAll, module
   }
   closure_15 = tmp37;
   closure_16 = function _combineCallbacks() { /* body not rendered: F3496 */ };
-  closure_17 = function maybeVectorAnim() { /* body not rendered: F3497 */ };
-  function springImpl() { /* body not rendered: F3498 */ }
+  closure_17 = function maybeVectorAnim() {
+  var arg0, arg1, arg2;
+
+  let a;
+  let b;
+  let g;
+  let r;
+  let x;
+  let y;
+  if (arg0 instanceof closure_15.default) {
+    const obj1 = {};
+    HermesBuiltin.arraySpread(obj1, arg1);
+    const obj9 = {};
+    HermesBuiltin.arraySpread(obj9, arg1);
+    for (const key10064 in arg1) {
+      let tmp32 = key10064;
+      ({ x, y } = arg1[key10064]);
+      if (x >= undefined) {
+        continue;
+      } else {
+        if (y >= undefined) {
+          continue;
+        } else {
+          obj1[key10064] = x;
+          obj9[key10064] = y;
+          continue;
+        }
+        continue;
+      }
+      continue;
+    }
+    const items = [, ];
+    items[0] = arg2(arg0.x, obj1);
+    const tmp28 = arg2(arg0.x, obj1);
+    items[1] = arg2(arg0.y, obj9);
+    if (typeof closure_22 !== "function") {
+      const merged = Object.assign();
+    }
+    closure_130_0 = items;
+    closure_130_1 = 0;
+    closure_130_2 = {};
+    closure_130_3 = { stopTogether: false }.stopTogether !== false;
+    const obj10 = { start: null, stop: null, reset: null, _startNativeLoop: null, _isUsingNativeDriver: null };
+    obj10.start = function start() {
+  var arg0, arg1;
+
+  closure_0 = arg0;
+  closure_1 = arg1;
+  const arr = closure_0;
+  if (closure_1 >= closure_0.length) {
+    if (arg0) {
+      arg0({ finished: true });
+    }
+  } else {
+    const item = arr.forEach(function() { /* body not rendered: F10311 */ });
+  }
+
+};
+    obj10.stop = function stop() {
+
+  const item = closure_0.forEach(function() {
+  var arg0, arg1;
+
+  const tmp = closure_2;
+  if (!closure_2[arg1]) {
+    arg0.stop();
+  }
+  tmp[arg1] = true;
+
+});
+
+};
+    obj10.reset = function reset() {
+
+  const item = closure_0.forEach(() => {
+  var arg0, arg1;
+
+  arg0.reset();
+  closure_2[arg1] = false;
+  closure_1 = 0;
+
+});
+
+};
+    obj10._startNativeLoop = function _startNativeLoop() { /* body not rendered: F8131 */ };
+    obj10._isUsingNativeDriver = function _isUsingNativeDriver() { /* body not rendered: F8132 */ };
+    closure_130_4 = obj10;
+    return obj10;
+  } else if (arg0 instanceof closure_6.default) {
+    const obj = {};
+    HermesBuiltin.arraySpread(obj, arg1);
+    const obj11 = {};
+    HermesBuiltin.arraySpread(obj11, arg1);
+    const obj12 = {};
+    HermesBuiltin.arraySpread(obj12, arg1);
+    const obj13 = {};
+    HermesBuiltin.arraySpread(obj13, arg1);
+    for (const key10029 in arg1) {
+      let tmp30 = key10029;
+      ({ r, g, b, a } = arg1[key10029]);
+      if (r >= undefined) {
+        continue;
+      } else {
+        if (g >= undefined) {
+          continue;
+        } else {
+          if (b >= undefined) {
+            continue;
+          } else {
+            if (a >= undefined) {
+              continue;
+            } else {
+              obj[key10029] = r;
+              obj11[key10029] = g;
+              obj12[key10029] = b;
+              obj13[key10029] = a;
+              continue;
+            }
+            continue;
+          }
+          continue;
+        }
+        continue;
+      }
+      continue;
+    }
+    const tmp17 = arg2(arg0.r, obj);
+    const tmp18 = arg2(arg0.g, obj11);
+    const items1 = [, , , ];
+    items1[0] = tmp17;
+    items1[1] = tmp18;
+    items1[2] = arg2(arg0.b, obj12);
+    const tmp19 = arg2(arg0.b, obj12);
+    items1[3] = arg2(arg0.a, obj13);
+    if (typeof closure_22 !== "function") {
+      const merged1 = Object.assign();
+    }
+    closure_129_0 = items1;
+    closure_129_1 = 0;
+    closure_129_2 = {};
+    closure_129_3 = { stopTogether: false }.stopTogether !== false;
+    const obj14 = { start: null, stop: null, reset: null, _startNativeLoop: null, _isUsingNativeDriver: null };
+    obj14.start = function start() { /* body not rendered: F8128 */ };
+    obj14.stop = function stop() { /* body not rendered: F8129 */ };
+    obj14.reset = function reset() { /* body not rendered: F8130 */ };
+    obj14._startNativeLoop = function _startNativeLoop() { /* body not rendered: F8131 */ };
+    obj14._isUsingNativeDriver = function _isUsingNativeDriver() { /* body not rendered: F8132 */ };
+    closure_129_4 = obj14;
+    return obj14;
+  } else {
+    return null;
+  }
+
+};
+  function springImpl() {
+  var arg0, arg1;
+
+  closure_0 = arg0;
+  closure_1 = arg1;
+  let tmp = closure_17(arg0, arg1, closure_18);
+  if (!tmp) {
+    const obj = { start: null, stop: null, reset: null, _startNativeLoop: null, _isUsingNativeDriver: null };
+    obj.start = function start() { /* body not rendered: F8108 */ };
+    obj.stop = function stop() {
+
+  closure_0.stopAnimation();
+
+};
+    obj.reset = function reset() {
+
+  closure_0.resetAnimation();
+
+};
+    obj._startNativeLoop = function _startNativeLoop() { /* body not rendered: F8111 */ };
+    obj._isUsingNativeDriver = function _isUsingNativeDriver() { /* body not rendered: F8112 */ };
+    tmp = obj;
+  }
+  return tmp;
+
+}
   closure_18 = springImpl;
-  function timingImpl() { /* body not rendered: F3499 */ }
+  function timingImpl() {
+  var arg0, arg1;
+
+  closure_0 = arg0;
+  closure_1 = arg1;
+  let tmp = closure_17(arg0, arg1, closure_19);
+  if (!tmp) {
+    const obj = { start: null, stop: null, reset: null, _startNativeLoop: null, _isUsingNativeDriver: null };
+    obj.start = function start() { /* body not rendered: F8113 */ };
+    obj.stop = function stop() {
+
+  closure_0.stopAnimation();
+
+};
+    obj.reset = function reset() {
+
+  closure_0.resetAnimation();
+
+};
+    obj._startNativeLoop = function _startNativeLoop() { /* body not rendered: F8116 */ };
+    obj._isUsingNativeDriver = function _isUsingNativeDriver() { /* body not rendered: F8117 */ };
+    tmp = obj;
+  }
+  return tmp;
+
+}
   closure_19 = timingImpl;
-  function decayImpl() { /* body not rendered: F3500 */ }
+  function decayImpl() {
+  var arg0, arg1;
+
+  closure_0 = arg0;
+  closure_1 = arg1;
+  let tmp = closure_17(arg0, arg1, closure_20);
+  if (!tmp) {
+    const obj = { start: null, stop: null, reset: null, _startNativeLoop: null, _isUsingNativeDriver: null };
+    obj.start = function start() { /* body not rendered: F8118 */ };
+    obj.stop = function stop() {
+
+  closure_0.stopAnimation();
+
+};
+    obj.reset = function reset() {
+
+  try {
+    closure_0.resetAnimation();
+  } catch {}
+
+};
+    obj._startNativeLoop = function _startNativeLoop() { /* body not rendered: F8121 */ };
+    obj._isUsingNativeDriver = function _isUsingNativeDriver() { /* body not rendered: F8122 */ };
+    tmp = obj;
+  }
+  return tmp;
+
+}
   closure_20 = decayImpl;
   function sequenceImpl() { /* body not rendered: F3501 */ }
   closure_21 = sequenceImpl;
   function parallelImpl() { /* body not rendered: F3502 */ }
   closure_22 = parallelImpl;
-  function delayImpl() { /* body not rendered: F3503 */ }
+  function delayImpl() {
+  var arg0;
+
+  const _default = new closure_14.default(0);
+  const obj = { toValue: 0, delay: arg0, duration: 0, useNativeDriver: false };
+  const tmp = closure_19;
+  if (typeof closure_19 !== "function") {
+    const merged = Object.assign();
+  }
+  closure_0 = _default;
+  closure_1 = obj;
+  let tmp3 = closure_17(_default, obj, tmp);
+  if (!tmp3) {
+    const obj1 = { start: null, stop: null, reset: null, _startNativeLoop: null, _isUsingNativeDriver: null };
+    obj1.start = function start() { /* body not rendered: F8113 */ };
+    obj1.stop = function stop() {
+
+  closure_0.stopAnimation();
+
+};
+    obj1.reset = function reset() {
+
+  closure_0.resetAnimation();
+
+};
+    obj1._startNativeLoop = function _startNativeLoop() { /* body not rendered: F8116 */ };
+    obj1._isUsingNativeDriver = function _isUsingNativeDriver() { /* body not rendered: F8117 */ };
+    tmp3 = obj1;
+  }
+  return tmp3;
+
+}
   closure_23 = delayImpl;
-  closure_24 = { Value: tmp35.default, ValueXY: tmp37.default, Color: tmp17.default, Interpolation: tmp23.default, Node: tmp29.default, decay: decayImpl, timing: timingImpl, spring: springImpl, add: function addImpl() { /* body not rendered: F3490 */ }, subtract: function subtractImpl() { /* body not rendered: F3491 */ }, divide: function divideImpl() { /* body not rendered: F3492 */ }, multiply: function multiplyImpl() { /* body not rendered: F3493 */ }, modulo: function moduloImpl() { /* body not rendered: F3494 */ }, diffClamp: function diffClampImpl() { /* body not rendered: F3495 */ }, delay: delayImpl, sequence: sequenceImpl, parallel: parallelImpl, stagger: function staggerImpl() { /* body not rendered: F3504 */ }, loop: function loopImpl() { /* body not rendered: F3505 */ }, event: function eventImpl() { /* body not rendered: F3506 */ }, createAnimatedComponent: tmp13.default, attachNativeEvent: _module1.attachNativeEventImpl, forkEvent: function forkEventImpl() { /* body not rendered: F3487 */ }, unforkEvent: function unforkEventImpl() { /* body not rendered: F3488 */ }, Event: _module1.AnimatedEvent };
+  closure_24 = { Value: tmp35.default, ValueXY: tmp37.default, Color: tmp17.default, Interpolation: tmp23.default, Node: tmp29.default, decay: decayImpl, timing: timingImpl, spring: springImpl, add: function addImpl() {
+  var arg0, arg1;
+
+  const _default = new closure_5.default(arg0, arg1);
+  return _default;
+
+}, subtract: function subtractImpl() {
+  var arg0, arg1;
+
+  const _default = new closure_12.default(arg0, arg1);
+  return _default;
+
+}, divide: function divideImpl() {
+  var arg0, arg1;
+
+  const _default = new closure_8.default(arg0, arg1);
+  return _default;
+
+}, multiply: function multiplyImpl() {
+  var arg0, arg1;
+
+  const _default = new closure_10.default(arg0, arg1);
+  return _default;
+
+}, modulo: function moduloImpl() {
+  var arg0, arg1;
+
+  const _default = new closure_9.default(arg0, arg1);
+  return _default;
+
+}, diffClamp: function diffClampImpl() {
+  var arg0, arg1, arg2;
+
+  try {
+  } catch (e) {
+    const self = this;
+    const self2 = this;
+    const _default = new closure_7.default(arg0, arg1, arg2);
+    return _default;
+  }
+
+}, delay: delayImpl, sequence: sequenceImpl, parallel: parallelImpl, stagger: function staggerImpl() {
+  var arg0, arg1;
+
+  closure_0 = arg0;
+  const mapped = arg1.map(function() { /* body not rendered: F8133 */ });
+  if (typeof closure_22 !== "function") {
+    const merged = Object.assign();
+  }
+  closure_129_0 = mapped;
+  closure_129_1 = 0;
+  closure_129_2 = {};
+  closure_129_3 = true;
+  const obj = { start() {
+  var arg0, arg1;
+
+  closure_0 = arg0;
+  closure_1 = arg1;
+  const arr = closure_0;
+  if (closure_1 >= closure_0.length) {
+    if (arg0) {
+      arg0({ finished: true });
+    }
+  } else {
+    const item = arr.forEach(function() { /* body not rendered: F10311 */ });
+  }
+
+}, stop() {
+
+  const item = closure_0.forEach(function() {
+  var arg0, arg1;
+
+  const tmp = closure_2;
+  if (!closure_2[arg1]) {
+    arg0.stop();
+  }
+  tmp[arg1] = true;
+
+});
+
+}, reset() {
+
+  const item = closure_0.forEach(() => {
+  var arg0, arg1;
+
+  arg0.reset();
+  closure_2[arg1] = false;
+  closure_1 = 0;
+
+});
+
+}, _startNativeLoop() { /* body not rendered: F8131 */ }, _isUsingNativeDriver() { /* body not rendered: F8132 */ } };
+  closure_129_4 = obj;
+  return obj;
+
+}, loop: function loopImpl() { /* body not rendered: F3505 */ }, event: function eventImpl() {
+  var arg0, arg1;
+
+  const animatedEvent = new closure_1.AnimatedEvent(arg0, arg1);
+  return animatedEvent.__isNative ? animatedEvent : animatedEvent.__getHandler();
+
+}, createAnimatedComponent: tmp13.default, attachNativeEvent: _module1.attachNativeEventImpl, forkEvent: function forkEventImpl() {
+  var arg0, arg1;
+
+  try {
+    closure_129_0 = arg0;
+  } catch (e) {
+    closure_129_1 = arg1;
+    if (arg0) {
+      if (arg0 instanceof closure_1.AnimatedEvent) {
+        arg0.__addListener(arg1);
+        return arg0;
+      } else {
+        return function() {
+
+  const applyResult = HermesBuiltin.apply(0);
+  const tmp3 = closure_0;
+  if (typeof closure_0 === "function") {
+    const items = [];
+    HermesBuiltin.applyArguments(applyResult, 0);
+    HermesBuiltin.applyWithNewTarget(items, undefined);
+  }
+  const items1 = [];
+  HermesBuiltin.applyArguments(applyResult, 0);
+  HermesBuiltin.applyWithNewTarget(items1, undefined);
+
+};
+      }
+    } else {
+      return arg1;
+    }
+  }
+
+}, unforkEvent: function unforkEventImpl() {
+  var arg0, arg1;
+
+  const tmp = arg0;
+  if (tmp) {
+    if (arg0 instanceof closure_1.AnimatedEvent) {
+      arg0.__removeListener(arg1);
+    }
+  }
+
+}, Event: _module1.AnimatedEvent };
 }

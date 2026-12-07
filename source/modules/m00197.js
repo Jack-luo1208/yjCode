@@ -3,7 +3,11 @@ module.exports = function f199(global, require, importDefault, importAll, module
   let tmp4;
   let tmp6;
   let tmp8;
-  const obj = { enumerable: true, get() { /* body not rendered: F2773 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_8;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(32);
   if (!_module) {
@@ -274,18 +278,72 @@ module.exports = function f199(global, require, importDefault, importAll, module
   Object.defineProperty(prototype, "readyState", { get: function readyState() { /* body not rendered: F2783 */ }, set: undefined });
   Object.defineProperty(prototype, "error", { get: function error() { /* body not rendered: F2784 */ }, set: undefined });
   Object.defineProperty(prototype, "result", { get: function result() { /* body not rendered: F2785 */ }, set: undefined });
-  Object.defineProperty(prototype, "onabort", { get: function onabort() { /* body not rendered: F2786 */ }, set: undefined });
-  Object.defineProperty(prototype, "onabort", { get: undefined, set: function onabort() { /* body not rendered: F2787 */ } });
-  Object.defineProperty(prototype, "onerror", { get: function onerror() { /* body not rendered: F2788 */ }, set: undefined });
-  Object.defineProperty(prototype, "onerror", { get: undefined, set: function onerror() { /* body not rendered: F2789 */ } });
-  Object.defineProperty(prototype, "onload", { get: function onload() { /* body not rendered: F2790 */ }, set: undefined });
-  Object.defineProperty(prototype, "onload", { get: undefined, set: function onload() { /* body not rendered: F2791 */ } });
-  Object.defineProperty(prototype, "onloadstart", { get: function onloadstart() { /* body not rendered: F2792 */ }, set: undefined });
-  Object.defineProperty(prototype, "onloadstart", { get: undefined, set: function onloadstart() { /* body not rendered: F2793 */ } });
-  Object.defineProperty(prototype, "onloadend", { get: function onloadend() { /* body not rendered: F2794 */ }, set: undefined });
-  Object.defineProperty(prototype, "onloadend", { get: undefined, set: function onloadend() { /* body not rendered: F2795 */ } });
-  Object.defineProperty(prototype, "onprogress", { get: function onprogress() { /* body not rendered: F2796 */ }, set: undefined });
-  Object.defineProperty(prototype, "onprogress", { get: undefined, set: function onprogress() { /* body not rendered: F2797 */ } });
+  Object.defineProperty(prototype, "onabort", { get: function onabort() {
+
+  return closure_1.getEventHandlerAttribute(this, "abort");
+
+}, set: undefined });
+  Object.defineProperty(prototype, "onabort", { get: undefined, set: function onabort() {
+  var arg0;
+
+  const result = closure_1.setEventHandlerAttribute(this, "abort", arg0);
+
+} });
+  Object.defineProperty(prototype, "onerror", { get: function onerror() {
+
+  return closure_1.getEventHandlerAttribute(this, "error");
+
+}, set: undefined });
+  Object.defineProperty(prototype, "onerror", { get: undefined, set: function onerror() {
+  var arg0;
+
+  const result = closure_1.setEventHandlerAttribute(this, "error", arg0);
+
+} });
+  Object.defineProperty(prototype, "onload", { get: function onload() {
+
+  return closure_1.getEventHandlerAttribute(this, "load");
+
+}, set: undefined });
+  Object.defineProperty(prototype, "onload", { get: undefined, set: function onload() {
+  var arg0;
+
+  const result = closure_1.setEventHandlerAttribute(this, "load", arg0);
+
+} });
+  Object.defineProperty(prototype, "onloadstart", { get: function onloadstart() {
+
+  return closure_1.getEventHandlerAttribute(this, "loadstart");
+
+}, set: undefined });
+  Object.defineProperty(prototype, "onloadstart", { get: undefined, set: function onloadstart() {
+  var arg0;
+
+  const result = closure_1.setEventHandlerAttribute(this, "loadstart", arg0);
+
+} });
+  Object.defineProperty(prototype, "onloadend", { get: function onloadend() {
+
+  return closure_1.getEventHandlerAttribute(this, "loadend");
+
+}, set: undefined });
+  Object.defineProperty(prototype, "onloadend", { get: undefined, set: function onloadend() {
+  var arg0;
+
+  const result = closure_1.setEventHandlerAttribute(this, "loadend", arg0);
+
+} });
+  Object.defineProperty(prototype, "onprogress", { get: function onprogress() {
+
+  return closure_1.getEventHandlerAttribute(this, "progress");
+
+}, set: undefined });
+  Object.defineProperty(prototype, "onprogress", { get: undefined, set: function onprogress() {
+  var arg0;
+
+  const result = closure_1.setEventHandlerAttribute(this, "progress", arg0);
+
+} });
   closure_9 = FileReader;
   FileReader.EMPTY = 0;
   FileReader.LOADING = 1;

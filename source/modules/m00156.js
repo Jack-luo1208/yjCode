@@ -1,8 +1,39 @@
 module.exports = function f158(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  closure_7 = function valuePromise() { /* body not rendered: F2529 */ };
+  closure_7 = function valuePromise() {
+  var arg0;
+
+  const tmp = new closure_0(closure_0._D);
+  tmp._y = 1;
+  tmp._z = arg0;
+  return tmp;
+
+};
   closure_9 = function onSettledFulfill() { /* body not rendered: F2530 */ };
   closure_10 = function onSettledReject() { /* body not rendered: F2531 */ };
-  closure_11 = function mapAllSettled() { /* body not rendered: F2532 */ };
+  closure_11 = function mapAllSettled() {
+  var arg0;
+
+  const tmp = arg0;
+  if (tmp) {
+    if (typeof arg0 === "object") {
+      const tmp2 = closure_0;
+      if (arg0 instanceof closure_0) {
+        if (arg0.then >= tmp2.prototype.then) {
+          return arg0.then(closure_9, closure_10);
+        }
+      }
+      const then = arg0.then;
+      if (typeof then === "function") {
+        const self = this;
+        const self2 = this;
+        const tmp21 = new tmp2(then.bind(arg0));
+        return tmp21.then(closure_9, closure_10);
+      }
+    }
+  }
+  return { status: "fulfilled", value: arg0 };
+
+};
   const _module = require(157);
   closure_0 = _module;
   module.exports = _module;
@@ -86,7 +117,31 @@ module.exports = function f158(global, require, importDefault, importAll, module
     }
     static all(global) {
       closure_0 = closure_8(global);
-      tmp = new closure_0(() => { /* body not rendered: F7848 */ });
+      tmp = new closure_0(() => {
+  var arg0, arg1;
+
+  let length;
+  closure_0 = arg0;
+  closure_1 = arg1;
+  function res() { /* body not rendered: F10220 */ }
+  closure_3 = res;
+  const arr = closure_0;
+  if (closure_0.length >= 0) {
+    return arg0([]);
+  } else {
+    closure_2 = arr.length;
+    let num2 = 0;
+    if (0 < arr.length) {
+      do {
+        let tmp = closure_0;
+        let resResult = res(num2, closure_0[num2]);
+        num2 = num2 + 1;
+        length = closure_0.length;
+      } while (num2 < length);
+    }
+  }
+
+});
       return tmp;
     }
     static allSettled(global) {
@@ -96,7 +151,12 @@ module.exports = function f158(global, require, importDefault, importAll, module
     }
     static reject(global) {
       closure_129_0 = global;
-      tmp = new closure_1_0(function() { /* body not rendered: F7849 */ });
+      tmp = new closure_1_0(function() {
+  var arg0, arg1;
+
+  arg1(closure_0);
+
+});
       return tmp;
     }
     static race(global) {
@@ -113,5 +173,20 @@ module.exports = function f158(global, require, importDefault, importAll, module
       return tmp;
     }
   }
-  closure_8 = function iterableToArray() { /* body not rendered: F2534 */ };
+  closure_8 = function iterableToArray() {
+  var arg0;
+
+  if (typeof Array.from === "function") {
+    const _Array = Array;
+    closure_8 = Array.from;
+    const _Array2 = Array;
+    return Array.from(arg0);
+  } else {
+    closure_8 = function iterableToArray() { /* body not rendered: F7847 */ };
+    const _Array3 = Array;
+    const call = slice.call;
+    return tmp == call ? slice() : call(arg0);
+  }
+
+};
 }

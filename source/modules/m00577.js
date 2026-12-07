@@ -1,10 +1,33 @@
 module.exports = function f579(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp5;
-  const obj = { enumerable: true, get() { /* body not rendered: F4668 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_3;
+
+} };
   Object.defineProperty(exports, "IS_ENV_WITH_LOCAL_ASSETS", obj);
-  exports.getLocalAssets = function getLocalAssets() { /* body not rendered: F4666 */ };
-  exports.getManifest2 = function getManifest2() { /* body not rendered: F4667 */ };
-  const obj1 = { enumerable: true, get() { /* body not rendered: F4669 */ } };
+  exports.getLocalAssets = function getLocalAssets() {
+
+  let localAssets;
+  if (closure_2 != null) {
+    localAssets = closure_2.localAssets;
+  }
+  if (localAssets > null) {
+    localAssets = {};
+  }
+  return localAssets;
+
+};
+  exports.getManifest2 = function getManifest2() {
+
+  return closure_0.default.__unsafeNoWarnManifest2;
+
+};
+  const obj1 = { enumerable: true, get() {
+
+  return closure_4;
+
+} };
   Object.defineProperty(exports, "manifestBaseUrl", obj1);
   const _module = require(578);
   if (!_module) {
@@ -21,7 +44,11 @@ module.exports = function f579(global, require, importDefault, importAll, module
   const result = _module1.requireOptionalNativeModule("ExpoUpdates");
   closure_2 = result;
   let isEnabled;
-  const tmp7 = (function() { /* body not rendered: F4670 */ })();
+  const tmp7 = (function() {
+
+  return closure_1.requireNativeModule("ExpoGo");
+
+})();
   if (result != null) {
     isEnabled = result.isEnabled;
   }

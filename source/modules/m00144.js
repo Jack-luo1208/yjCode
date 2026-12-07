@@ -6,19 +6,35 @@ module.exports = function f146(global, require, importDefault, importAll, module
     const _Object = tmp.Object;
     const _Object2 = tmp.Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F2434 */ };
+    obj.get = function get() {
+
+  return closure_2;
+
+};
     _Object2.defineProperty(exports, "PerformanceEventTiming", obj);
     const _Object3 = tmp.Object;
     const obj1 = { enumerable: true, get: null };
-    obj1.get = function get() { /* body not rendered: F2435 */ };
+    obj1.get = function get() {
+
+  return closure_3;
+
+};
     _Object3.defineProperty(exports, "PerformanceEventTiming_public", obj1);
     const _Object4 = tmp.Object;
     const obj6 = { enumerable: true, get: null };
-    obj6.get = function get() { /* body not rendered: F2436 */ };
+    obj6.get = function get() {
+
+  return closure_5;
+
+};
     _Object4.defineProperty(exports, "EventCounts", obj6);
     const _Object5 = tmp.Object;
     const obj7 = { enumerable: true, get: null };
-    obj7.get = function get() { /* body not rendered: F2437 */ };
+    obj7.get = function get() {
+
+  return closure_6;
+
+};
     _Object5.defineProperty(exports, "EventCounts_public", obj7);
     const _module = require(145);
     const _module1 = require(146);
@@ -77,9 +93,21 @@ module.exports = function f146(global, require, importDefault, importAll, module
       }
     }
     const prototype = PerformanceEventTiming.prototype;
-    Object.defineProperty(prototype, "processingStart", { get: function processingStart() { /* body not rendered: F2439 */ }, set: undefined });
-    Object.defineProperty(prototype, "processingEnd", { get: function processingEnd() { /* body not rendered: F2440 */ }, set: undefined });
-    Object.defineProperty(prototype, "interactionId", { get: function interactionId() { /* body not rendered: F2441 */ }, set: undefined });
+    Object.defineProperty(prototype, "processingStart", { get: function processingStart() {
+
+  return this[closure_7];
+
+}, set: undefined });
+    Object.defineProperty(prototype, "processingEnd", { get: function processingEnd() {
+
+  return this[closure_8];
+
+}, set: undefined });
+    Object.defineProperty(prototype, "interactionId", { get: function interactionId() {
+
+  return this[closure_9];
+
+}, set: undefined });
     closure_11 = PerformanceEventTiming;
     closure_10 = prototype;
     closure_2 = PerformanceEventTiming;
@@ -105,7 +133,11 @@ module.exports = function f146(global, require, importDefault, importAll, module
           tmp6 = _Map1;
           closure_1_4 = _Map1;
           tmp7 = closure_1_0;
-          queueMicrotaskResult = closure_1_0.queueMicrotask(() => { /* body not rendered: F7840 */ });
+          queueMicrotaskResult = closure_1_0.queueMicrotask(() => {
+
+  closure_4 = null;
+
+});
           obj = _Map1;
         }
         return obj.entries();
@@ -232,7 +264,26 @@ module.exports = function f146(global, require, importDefault, importAll, module
       }
     }
     const prototype2 = EventCounts.prototype;
-    Object.defineProperty(prototype2, "size", { get: function size() { /* body not rendered: F2445 */ }, set: undefined });
+    Object.defineProperty(prototype2, "size", { get: function size() {
+
+  let tmp = closure_4;
+  if (!tmp) {
+    const _Map = Map;
+    const _default = closure_1.default;
+    let eventCounts = _default.getEventCounts();
+    if (eventCounts > null) {
+      eventCounts = [];
+    }
+    const self = this;
+    const self2 = this;
+    const _Map1 = new _Map(eventCounts);
+    closure_4 = _Map1;
+    closure_0.queueMicrotask(() => { /* body not rendered: F7840 */ });
+    tmp = _Map1;
+  }
+  return tmp.size;
+
+}, set: undefined });
     closure_5 = EventCounts;
     closure_6 = tmp19;
     tmp19.prototype = EventCounts.prototype;

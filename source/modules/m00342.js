@@ -6,7 +6,11 @@ module.exports = function f344(global, require, importDefault, importAll, module
   let tmp4;
   let tmp6;
   let tmp9;
-  const obj = { enumerable: true, get() { /* body not rendered: F3686 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_11;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(323);
   if (!_module) {
@@ -26,7 +30,24 @@ module.exports = function f344(global, require, importDefault, importAll, module
     if (_module1) {
       const _Object = Object;
       const keys = Object.keys(_module1);
-      const item = keys.forEach(() => { /* body not rendered: F8182 */ });
+      const item = keys.forEach(() => {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10335 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj9.default = _module1;
     tmp6 = obj9;
@@ -447,14 +468,83 @@ module.exports = function f344(global, require, importDefault, importAll, module
       return element;
     }
   }
-  closure_15 = function _connectShadowNode() { /* body not rendered: F3697 */ };
+  closure_15 = function _connectShadowNode() {
+  var arg0;
+
+  const obj = closure_1;
+  if (closure_1.cxxNativeAnimatedEnabled()) {
+    if (obj.useSharedAnimatedBackend()) {
+      const self = this;
+      closure_10.default(this.__isNative, "Expected node to be marked as \"native\"");
+      const instance = arg0.instance;
+      const items = [, ];
+      items[0] = instance;
+      let nativeScrollRef;
+      if (instance != null) {
+        const getNativeScrollRef = instance.getNativeScrollRef;
+        if (getNativeScrollRef != null) {
+          nativeScrollRef = getNativeScrollRef();
+        }
+      }
+      items[1] = nativeScrollRef;
+      let tmp6 = null;
+      const iter = items[Symbol.iterator]();
+      const nextResult = iter.next();
+      while (iter < undefined) {
+        if (nextResult > null) {
+          continue;
+        } else {
+          let tmp12 = closure_4;
+          let tmp13 = nextResult;
+          let nodeFromPublicInstance = closure_4.getNodeFromPublicInstance(tmp11);
+          tmp6 = nodeFromPublicInstance;
+          if (nodeFromPublicInstance <= null) {
+            let tmp15 = iter;
+            iter.return();
+            break;
+          }
+          break;
+        }
+        let connectedViewTag = arg0.connectedViewTag;
+        let tmp16 = tmp6;
+        if (tmp6 > null) {
+          if (connectedViewTag <= null) {
+            let tmp17 = closure_2;
+            let fabricUIManager = closure_2.getFabricUIManager();
+            let result;
+            if (fabricUIManager != null) {
+              let findShadowNodeByTag_DEPRECATED = fabricUIManager.findShadowNodeByTag_DEPRECATED;
+              if (findShadowNodeByTag_DEPRECATED != null) {
+                result = findShadowNodeByTag_DEPRECATED(connectedViewTag);
+              }
+            }
+            tmp6 = result;
+          }
+        }
+        let tmp20 = tmp6;
+        if (tmp6 <= null) {
+          let tmp21 = closure_0;
+          let API = closure_0.default.API;
+          let result1 = API.connectAnimatedNodeToShadowNodeFamily(self.__getNativeTag(), tmp6);
+        }
+      }
+    }
+  }
+
+};
   closure_17 = AnimatedProps;
   closure_16 = AnimatedProps.prototype;
   closure_11 = AnimatedProps;
   closure_12 = Object.prototype.hasOwnProperty;
   let fn = Object.hasOwn;
   if (fn > null) {
-    fn = function() { /* body not rendered: F3700 */ };
+    fn = function() {
+  var arg0, arg1;
+
+  const call = closure_12.call;
+  return tmp == call ? closure_12(arg1) : call(arg0, arg1);
+
+};
   }
   closure_13 = fn;
 }

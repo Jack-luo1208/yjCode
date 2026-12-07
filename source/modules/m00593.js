@@ -3,8 +3,34 @@ module.exports = function f595(global, require, importDefault, importAll, module
     closure_0 = global;
     const _Object = Object;
   } catch (e) {
-    exports.setLocationHref = function setLocationHref() { /* body not rendered: F4707 */ };
-    exports.install = function install() { /* body not rendered: F4708 */ };
+    exports.setLocationHref = function setLocationHref() {
+  var arg0;
+
+  closure_3 = new closure_2(arg0);
+
+};
+    exports.install = function install() {
+
+  const obj = { value: closure_2, configurable: true, writable: true };
+  Object.defineProperty(closure_0, "Location", obj);
+  const obj1 = { get() {
+
+  return closure_3;
+
+}, set() {
+
+  const tmp2 = closure_1;
+  if (typeof closure_1 !== "function") {
+    const merged = Object.assign();
+  }
+  const tmp1 = new tmp("Cannot set \"location\".", tmp2);
+  tmp1.name = "NotSupportedError";
+  throw tmp1;
+
+}, enumerable: true };
+  Object.defineProperty(window, "location", obj1);
+
+};
     const _Error = Error;
     const _Error2 = Error;
     class DOMException extends Error {
@@ -29,7 +55,164 @@ module.exports = function f595(global, require, importDefault, importAll, module
         uRL.username = "";
         obj1 = Object.create(prototype);
         uRL.password = "";
-        url = { hash: { get() { /* body not rendered: F8582 */ }, set() { /* body not rendered: F8583 */ }, enumerable: true }, host: { get() { /* body not rendered: F8584 */ }, set() { /* body not rendered: F8585 */ }, enumerable: true }, hostname: { get() { /* body not rendered: F8586 */ }, set() { /* body not rendered: F8587 */ }, enumerable: true }, href: { get() { /* body not rendered: F8588 */ }, set() { /* body not rendered: F8589 */ }, enumerable: true }, origin: { get() { /* body not rendered: F8590 */ }, enumerable: true }, pathname: { get() { /* body not rendered: F8591 */ }, set() { /* body not rendered: F8592 */ }, enumerable: true }, port: { get() { /* body not rendered: F8593 */ }, set() { /* body not rendered: F8594 */ }, enumerable: true }, protocol: { get() { /* body not rendered: F8595 */ }, set() { /* body not rendered: F8596 */ }, enumerable: true }, search: { get() { /* body not rendered: F8597 */ }, set() { /* body not rendered: F8598 */ }, enumerable: true }, ancestorOrigins: { get() { /* body not rendered: F8599 */ }, enumerable: true }, assign: { value: function assign() { /* body not rendered: F8600 */ }, enumerable: true }, reload: { value: function reload() { /* body not rendered: F8601 */ }, enumerable: true }, replace: { value: function replace() { /* body not rendered: F8602 */ }, enumerable: true }, toString: { value: function toString() { /* body not rendered: F8603 */ }, enumerable: true } };
+        url = { hash: { get() {
+
+  return closure_0.hash;
+
+}, set() {
+
+  const tmp2 = closure_1;
+  if (typeof closure_1 !== "function") {
+    const merged = Object.assign();
+  }
+  const tmp1 = new tmp("Cannot set \"location.hash\".", tmp2);
+  tmp1.name = "NotSupportedError";
+  throw tmp1;
+
+}, enumerable: true }, host: { get() {
+
+  return closure_0.host;
+
+}, set() {
+
+  const tmp2 = closure_1;
+  if (typeof closure_1 !== "function") {
+    const merged = Object.assign();
+  }
+  const tmp1 = new tmp("Cannot set \"location.host\".", tmp2);
+  tmp1.name = "NotSupportedError";
+  throw tmp1;
+
+}, enumerable: true }, hostname: { get() {
+
+  return closure_0.hostname;
+
+}, set() {
+
+  const tmp2 = closure_1;
+  if (typeof closure_1 !== "function") {
+    const merged = Object.assign();
+  }
+  const tmp1 = new tmp("Cannot set \"location.hostname\".", tmp2);
+  tmp1.name = "NotSupportedError";
+  throw tmp1;
+
+}, enumerable: true }, href: { get() {
+
+  return closure_0.href;
+
+}, set() {
+
+  const tmp2 = closure_1;
+  if (typeof closure_1 !== "function") {
+    const merged = Object.assign();
+  }
+  const tmp1 = new tmp("Cannot set \"location.href\".", tmp2);
+  tmp1.name = "NotSupportedError";
+  throw tmp1;
+
+}, enumerable: true }, origin: { get() {
+
+  return closure_0.origin;
+
+}, enumerable: true }, pathname: { get() {
+
+  return closure_0.pathname;
+
+}, set() {
+
+  const tmp2 = closure_1;
+  if (typeof closure_1 !== "function") {
+    const merged = Object.assign();
+  }
+  const tmp1 = new tmp("Cannot set \"location.pathname\".", tmp2);
+  tmp1.name = "NotSupportedError";
+  throw tmp1;
+
+}, enumerable: true }, port: { get() {
+
+  return closure_0.port;
+
+}, set() {
+
+  const tmp2 = closure_1;
+  if (typeof closure_1 !== "function") {
+    const merged = Object.assign();
+  }
+  const tmp1 = new tmp("Cannot set \"location.port\".", tmp2);
+  tmp1.name = "NotSupportedError";
+  throw tmp1;
+
+}, enumerable: true }, protocol: { get() {
+
+  return closure_0.protocol;
+
+}, set() {
+
+  const tmp2 = closure_1;
+  if (typeof closure_1 !== "function") {
+    const merged = Object.assign();
+  }
+  const tmp1 = new tmp("Cannot set \"location.protocol\".", tmp2);
+  tmp1.name = "NotSupportedError";
+  throw tmp1;
+
+}, enumerable: true }, search: { get() {
+
+  return closure_0.search;
+
+}, set() {
+
+  const tmp2 = closure_1;
+  if (typeof closure_1 !== "function") {
+    const merged = Object.assign();
+  }
+  const tmp1 = new tmp("Cannot set \"location.search\".", tmp2);
+  tmp1.name = "NotSupportedError";
+  throw tmp1;
+
+}, enumerable: true }, ancestorOrigins: { get() { /* body not rendered: F8599 */ }, enumerable: true }, assign: { value: function assign() {
+
+  const tmp2 = closure_1;
+  if (typeof closure_1 !== "function") {
+    const merged = Object.assign();
+  }
+  const tmp1 = new tmp("Cannot call \"location.assign()\".", tmp2);
+  tmp1.name = "NotSupportedError";
+  throw tmp1;
+
+}, enumerable: true }, reload: { value: function reload() {
+
+  if (typeof globalThis.expo !== "undefined") {
+    const _globalThis2 = globalThis;
+    if ("reloadAppAsync" in globalThis.expo) {
+      const _globalThis = globalThis;
+      expo.reloadAppAsync("");
+    }
+  }
+  const tmp2 = closure_1;
+  if (typeof closure_1 !== "function") {
+    const merged = Object.assign();
+  }
+  const tmp1 = new tmp("Cannot call \"location.reload()\".", tmp2, tmp, this);
+  tmp1.name = "NotSupportedError";
+  throw tmp1;
+
+}, enumerable: true }, replace: { value: function replace() {
+
+  const tmp2 = closure_1;
+  if (typeof closure_1 !== "function") {
+    const merged = Object.assign();
+  }
+  const tmp1 = new tmp("Cannot call \"location.replace()\".", tmp2);
+  tmp1.name = "NotSupportedError";
+  throw tmp1;
+
+}, enumerable: true }, toString: { value: function toString() {
+
+  return closure_0.href;
+
+}, enumerable: true } };
         url[Symbol.for("Expo.privateCustomInspect")] = { value() { /* body not rendered: F8604 */ } };
         definePropertiesResult = Object.defineProperties(obj1, url);
         return obj1;

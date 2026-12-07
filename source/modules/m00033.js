@@ -1,47 +1,198 @@
 module.exports = function f35(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F1522 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "COMPOSED_PATH_KEY", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F1523 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "CURRENT_TARGET_KEY", obj1);
-  const obj12 = { enumerable: true, get() { /* body not rendered: F1524 */ } };
+  const obj12 = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "EVENT_PHASE_KEY", obj12);
-  const obj13 = { enumerable: true, get() { /* body not rendered: F1525 */ } };
+  const obj13 = { enumerable: true, get() {
+
+  return closure_3;
+
+} };
   Object.defineProperty(exports, "IN_PASSIVE_LISTENER_FLAG_KEY", obj13);
-  const obj14 = { enumerable: true, get() { /* body not rendered: F1526 */ } };
+  const obj14 = { enumerable: true, get() {
+
+  return closure_4;
+
+} };
   Object.defineProperty(exports, "IS_TRUSTED_KEY", obj14);
-  const obj15 = { enumerable: true, get() { /* body not rendered: F1527 */ } };
+  const obj15 = { enumerable: true, get() {
+
+  return closure_5;
+
+} };
   Object.defineProperty(exports, "STOP_IMMEDIATE_PROPAGATION_FLAG_KEY", obj15);
-  const obj16 = { enumerable: true, get() { /* body not rendered: F1528 */ } };
+  const obj16 = { enumerable: true, get() {
+
+  return closure_6;
+
+} };
   Object.defineProperty(exports, "STOP_PROPAGATION_FLAG_KEY", obj16);
-  const obj17 = { enumerable: true, get() { /* body not rendered: F1529 */ } };
+  const obj17 = { enumerable: true, get() {
+
+  return closure_7;
+
+} };
   Object.defineProperty(exports, "TARGET_KEY", obj17);
-  const obj18 = { enumerable: true, get() { /* body not rendered: F1530 */ } };
+  const obj18 = { enumerable: true, get() {
+
+  return closure_8;
+
+} };
   Object.defineProperty(exports, "EVENT_INIT_TIMESTAMP_KEY", obj18);
-  const obj19 = { enumerable: true, get() { /* body not rendered: F1531 */ } };
+  const obj19 = { enumerable: true, get() {
+
+  return closure_9;
+
+} };
   Object.defineProperty(exports, "BUBBLED_PROP_NAME_KEY", obj19);
-  const obj20 = { enumerable: true, get() { /* body not rendered: F1532 */ } };
+  const obj20 = { enumerable: true, get() {
+
+  return closure_10;
+
+} };
   Object.defineProperty(exports, "CAPTURED_PROP_NAME_KEY", obj20);
-  exports.getBubbledPropName = function getBubbledPropName() { /* body not rendered: F1501 */ };
-  exports.setBubbledPropName = function setBubbledPropName() { /* body not rendered: F1502 */ };
-  exports.getCapturedPropName = function getCapturedPropName() { /* body not rendered: F1503 */ };
-  exports.setCapturedPropName = function setCapturedPropName() { /* body not rendered: F1504 */ };
-  exports.getCurrentTarget = function getCurrentTarget() { /* body not rendered: F1505 */ };
-  exports.setCurrentTarget = function setCurrentTarget() { /* body not rendered: F1506 */ };
-  exports.getComposedPath = function getComposedPath() { /* body not rendered: F1507 */ };
-  exports.setComposedPath = function setComposedPath() { /* body not rendered: F1508 */ };
-  exports.getEventPhase = function getEventPhase() { /* body not rendered: F1509 */ };
-  exports.setEventPhase = function setEventPhase() { /* body not rendered: F1510 */ };
-  exports.getInPassiveListenerFlag = function getInPassiveListenerFlag() { /* body not rendered: F1511 */ };
-  exports.setInPassiveListenerFlag = function setInPassiveListenerFlag() { /* body not rendered: F1512 */ };
-  exports.getIsTrusted = function getIsTrusted() { /* body not rendered: F1513 */ };
-  exports.setIsTrusted = function setIsTrusted() { /* body not rendered: F1514 */ };
-  exports.getStopImmediatePropagationFlag = function getStopImmediatePropagationFlag() { /* body not rendered: F1515 */ };
-  exports.setStopImmediatePropagationFlag = function setStopImmediatePropagationFlag() { /* body not rendered: F1516 */ };
-  exports.getStopPropagationFlag = function getStopPropagationFlag() { /* body not rendered: F1517 */ };
-  exports.setStopPropagationFlag = function setStopPropagationFlag() { /* body not rendered: F1518 */ };
-  exports.getTarget = function getTarget() { /* body not rendered: F1519 */ };
-  exports.setTarget = function setTarget() { /* body not rendered: F1520 */ };
-  exports.setEventInitTimeStamp = function setEventInitTimeStamp() { /* body not rendered: F1521 */ };
+  exports.getBubbledPropName = function getBubbledPropName() {
+  var arg0;
+
+  return arg0[closure_9];
+
+};
+  exports.setBubbledPropName = function setBubbledPropName() {
+  var arg0, arg1;
+
+  arg0[closure_9] = arg1;
+
+};
+  exports.getCapturedPropName = function getCapturedPropName() {
+  var arg0;
+
+  return arg0[closure_10];
+
+};
+  exports.setCapturedPropName = function setCapturedPropName() {
+  var arg0, arg1;
+
+  arg0[closure_10] = arg1;
+
+};
+  exports.getCurrentTarget = function getCurrentTarget() {
+  var arg0;
+
+  return arg0[closure_1];
+
+};
+  exports.setCurrentTarget = function setCurrentTarget() {
+  var arg0, arg1;
+
+  arg0[closure_1] = arg1;
+
+};
+  exports.getComposedPath = function getComposedPath() {
+  var arg0;
+
+  return arg0[closure_0];
+
+};
+  exports.setComposedPath = function setComposedPath() {
+  var arg0, arg1;
+
+  arg0[closure_0] = arg1;
+
+};
+  exports.getEventPhase = function getEventPhase() {
+  var arg0;
+
+  return arg0[closure_2];
+
+};
+  exports.setEventPhase = function setEventPhase() {
+  var arg0, arg1;
+
+  arg0[closure_2] = arg1;
+
+};
+  exports.getInPassiveListenerFlag = function getInPassiveListenerFlag() {
+  var arg0;
+
+  return arg0[closure_3];
+
+};
+  exports.setInPassiveListenerFlag = function setInPassiveListenerFlag() {
+  var arg0, arg1;
+
+  arg0[closure_3] = arg1;
+
+};
+  exports.getIsTrusted = function getIsTrusted() {
+  var arg0;
+
+  return arg0[closure_4];
+
+};
+  exports.setIsTrusted = function setIsTrusted() {
+  var arg0, arg1;
+
+  arg0[closure_4] = arg1;
+
+};
+  exports.getStopImmediatePropagationFlag = function getStopImmediatePropagationFlag() {
+  var arg0;
+
+  return arg0[closure_5];
+
+};
+  exports.setStopImmediatePropagationFlag = function setStopImmediatePropagationFlag() {
+  var arg0, arg1;
+
+  arg0[closure_5] = arg1;
+
+};
+  exports.getStopPropagationFlag = function getStopPropagationFlag() {
+  var arg0;
+
+  return arg0[closure_6];
+
+};
+  exports.setStopPropagationFlag = function setStopPropagationFlag() {
+  var arg0, arg1;
+
+  arg0[closure_6] = arg1;
+
+};
+  exports.getTarget = function getTarget() {
+  var arg0;
+
+  return arg0[closure_7];
+
+};
+  exports.setTarget = function setTarget() {
+  var arg0, arg1;
+
+  arg0[closure_7] = arg1;
+
+};
+  exports.setEventInitTimeStamp = function setEventInitTimeStamp() {
+  var arg0, arg1;
+
+  if (typeof arg1 === "number") {
+    arg0[closure_8] = arg1;
+  }
+
+};
   closure_0 = Symbol("composedPath");
   closure_1 = Symbol("currentTarget");
   closure_2 = Symbol("eventPhase");

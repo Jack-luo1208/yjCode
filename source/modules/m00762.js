@@ -4,11 +4,19 @@ module.exports = function f764(global, require, importDefault, importAll, module
   } catch (e) {
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F5678 */ };
+    obj.get = function get() {
+
+  return closure_1;
+
+};
     Object.defineProperty(exports, "default", obj);
     const _Object3 = Object;
     const obj1 = { enumerable: true, get: null };
-    obj1.get = function get() { /* body not rendered: F5679 */ };
+    obj1.get = function get() {
+
+  return closure_0;
+
+};
     Object.defineProperty(exports, "__INTERNAL_VIEW_CONFIG", obj1);
     const _module = require(300);
     const _module1 = require(59);
@@ -33,6 +41,10 @@ module.exports = function f764(global, require, importDefault, importAll, module
     HermesBuiltin.arraySpread(obj9, ConditionallyIgnoredEventHandlers({ onAppear: true, onDisappear: true, onDismissed: true, onNativeDismissCancelled: true, onWillAppear: true, onWillDisappear: true, onHeaderHeightChange: true, onTransitionProgress: true, onGestureCancel: true, onHeaderBackButtonClicked: true, onSheetDetentChanged: true }));
     obj7.validAttributes = obj9;
     closure_0 = obj7;
-    closure_1 = _module1.get("RNSModalScreen", function() { /* body not rendered: F5680 */ });
+    closure_1 = _module1.get("RNSModalScreen", function() {
+
+  return closure_0;
+
+});
   }
 }

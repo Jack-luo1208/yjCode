@@ -1,18 +1,63 @@
 module.exports = function f1123(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F7268 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "lightColors", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F7269 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "darkColors", obj1);
-  const obj8 = { enumerable: true, get() { /* body not rendered: F7270 */ } };
+  const obj8 = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "space", obj8);
-  const obj9 = { enumerable: true, get() { /* body not rendered: F7271 */ } };
+  const obj9 = { enumerable: true, get() {
+
+  return closure_3;
+
+} };
   Object.defineProperty(exports, "radius", obj9);
-  const obj10 = { enumerable: true, get() { /* body not rendered: F7272 */ } };
+  const obj10 = { enumerable: true, get() {
+
+  return closure_4;
+
+} };
   Object.defineProperty(exports, "font", obj10);
-  const obj11 = { enumerable: true, get() { /* body not rendered: F7273 */ } };
+  const obj11 = { enumerable: true, get() {
+
+  return closure_5;
+
+} };
   Object.defineProperty(exports, "MIN_TOUCH", obj11);
-  exports.themeFor = function themeFor() { /* body not rendered: F7267 */ };
-  const obj12 = { enumerable: true, get() { /* body not rendered: F7274 */ } };
+  exports.themeFor = function themeFor() {
+  var arg0;
+
+  let obj4;
+  const obj = { mode: arg0, colors: null, space: closure_2, radius: closure_3, font: closure_4, shadow: null };
+  obj.colors = arg0 === "light" ? closure_0 : closure_1;
+  if (arg0 === "light") {
+    const obj1 = { shadowColor: "#101828", shadowOpacity: 0.06, shadowRadius: 24, shadowOffset: null, elevation: 2 };
+    obj1.shadowOffset = { width: 0, height: 8 };
+    obj4 = obj1;
+  } else {
+    obj4 = { shadowColor: "#000000", shadowOpacity: 0.35, shadowRadius: 18, shadowOffset: null, elevation: 3 };
+    obj4.shadowOffset = { width: 0, height: 6 };
+  }
+  obj.shadow = obj4;
+  return obj;
+
+};
+  const obj12 = { enumerable: true, get() {
+
+  return closure_6;
+
+} };
   Object.defineProperty(exports, "isIOS", obj12);
   const _module = require(300);
   closure_0 = { bg: "#f6f8fb", surface: "#ffffff", surfaceAlt: "#f1f5f9", surfaceRaised: "#ffffff", ink: "#16202e", ink2: "#475569", ink3: "#7b8798", line: "#dfe6ef", lineStrong: "#c9d4e3", brand: "#3b5bdb", brandSoft: "#e8edff", onBrand: "#ffffff", accent: "#0f9b8e", accentSoft: "#e3f6f3", ok: "#15803d", okSoft: "#dcfce7", warn: "#b45309", warnSoft: "#fef3c7", risk: "#b42318", riskSoft: "#fee4e2", overlay: "rgba(16,24,40,0.45)", inputBg: "#ffffff", tabBg: "#ffffff" };

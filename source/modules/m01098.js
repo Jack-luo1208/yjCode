@@ -1,9 +1,21 @@
 module.exports = function f1100(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F7216 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "default", obj);
-  const obj1 = { enumerable: true, get() { /* body not rendered: F7217 */ } };
+  const obj1 = { enumerable: true, get() {
+
+  return closure_1;
+
+} };
   Object.defineProperty(exports, "__INTERNAL_VIEW_CONFIG", obj1);
-  const obj7 = { enumerable: true, get() { /* body not rendered: F7218 */ } };
+  const obj7 = { enumerable: true, get() {
+
+  return closure_3;
+
+} };
   Object.defineProperty(exports, "Commands", obj7);
   const _module = require(300);
   const _module1 = require(59);
@@ -20,6 +32,17 @@ module.exports = function f1100(global, require, importDefault, importAll, modul
   HermesBuiltin.arraySpread(obj9, ConditionallyIgnoredEventHandlers({ onToolbarMenuItemPress: true, onToolbarMenuGroupSelectionChange: true }));
   obj8.validAttributes = obj9;
   closure_1 = obj8;
-  closure_2 = _module1.get("RNSStackHeaderConfigAndroid", () => { /* body not rendered: F7219 */ });
-  closure_3 = { updateToolbarMenuElements() { /* body not rendered: F7220 */ } };
+  closure_2 = _module1.get("RNSStackHeaderConfigAndroid", () => {
+
+  return closure_1;
+
+});
+  closure_3 = { updateToolbarMenuElements() {
+  var arg0, arg1;
+
+  const items = [];
+  items[0] = arg1;
+  closure_0(arg0, "updateToolbarMenuElements", items);
+
+} };
 }

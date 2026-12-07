@@ -1,11 +1,35 @@
 module.exports = function f886(global, require, importDefault, importAll, module, exports, dependencyMap) {
   const obj = {};
-  Object.defineProperty(obj, "NativeTabsBottomAccessory", { get: function NativeTabsBottomAccessory() { /* body not rendered: F6170 */ }, set: undefined });
-  Object.defineProperty(obj, "NativeTabsTriggerBadge", { get: function NativeTabsTriggerBadge() { /* body not rendered: F6171 */ }, set: undefined });
-  Object.defineProperty(obj, "NativeTabsTriggerIcon", { get: function NativeTabsTriggerIcon() { /* body not rendered: F6172 */ }, set: undefined });
-  Object.defineProperty(obj, "NativeTabsTriggerLabel", { get: function NativeTabsTriggerLabel() { /* body not rendered: F6173 */ }, set: undefined });
-  Object.defineProperty(obj, "NativeTabsTriggerPromiseIcon", { get: function NativeTabsTriggerPromiseIcon() { /* body not rendered: F6174 */ }, set: undefined });
-  Object.defineProperty(obj, "NativeTabsTriggerVectorIcon", { get: function NativeTabsTriggerVectorIcon() { /* body not rendered: F6175 */ }, set: undefined });
+  Object.defineProperty(obj, "NativeTabsBottomAccessory", { get: function NativeTabsBottomAccessory() {
+
+  return closure_5;
+
+}, set: undefined });
+  Object.defineProperty(obj, "NativeTabsTriggerBadge", { get: function NativeTabsTriggerBadge() {
+
+  return closure_4;
+
+}, set: undefined });
+  Object.defineProperty(obj, "NativeTabsTriggerIcon", { get: function NativeTabsTriggerIcon() {
+
+  return closure_1;
+
+}, set: undefined });
+  Object.defineProperty(obj, "NativeTabsTriggerLabel", { get: function NativeTabsTriggerLabel() {
+
+  return closure_0;
+
+}, set: undefined });
+  Object.defineProperty(obj, "NativeTabsTriggerPromiseIcon", { get: function NativeTabsTriggerPromiseIcon() {
+
+  return closure_3;
+
+}, set: undefined });
+  Object.defineProperty(obj, "NativeTabsTriggerVectorIcon", { get: function NativeTabsTriggerVectorIcon() {
+
+  return closure_2;
+
+}, set: undefined });
   for (const key10023 in obj) {
     let tmp3 = key10023;
     let _Object = Object;

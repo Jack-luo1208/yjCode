@@ -4,7 +4,11 @@ module.exports = function f352(global, require, importDefault, importAll, module
   closure_0 = global;
   closure_1 = require;
   closure_2 = dependencyMap;
-  const obj = { enumerable: true, get() { /* body not rendered: F3762 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_6;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(18);
   closure_129_0 = _module;
@@ -15,7 +19,24 @@ module.exports = function f352(global, require, importDefault, importAll, module
     if (_module) {
       const _Object = Object;
       const keys = Object.keys(_module);
-      const item = keys.forEach(function() { /* body not rendered: F8197 */ });
+      const item = keys.forEach(function() {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10339 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj1.default = _module;
     tmp4 = obj1;
@@ -103,7 +124,11 @@ module.exports = function f352(global, require, importDefault, importAll, module
           } else {
             tmp3 = globalThis;
             _requestAnimationFrame = requestAnimationFrame;
-            self._animationFrame = requestAnimationFrame(function() { /* body not rendered: F10340 */ });
+            self._animationFrame = requestAnimationFrame(function() {
+
+  return closure_1.onUpdate();
+
+});
           }
         }
       }

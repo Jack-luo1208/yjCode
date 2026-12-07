@@ -7,7 +7,11 @@ module.exports = function f1172(global, require, importDefault, importAll, modul
     defineProperty(exports, "__esModule", { value: true });
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F7544 */ };
+    obj.get = function get() {
+
+  return closure_0;
+
+};
     Object.defineProperty(exports, "BUILTIN_MODES", obj);
     const obj1 = { id: "m_standard", key: "standard", builtin: true, enabled: true, locked: false, prompt: "You are WorkBuddy, a concise assistant. Prefer facts, cite sources when available, and ask before destructive actions.", versions: null };
     const items = [, ];

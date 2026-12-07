@@ -1,6 +1,10 @@
 module.exports = function f27(global, require, importDefault, importAll, module, exports, dependencyMap) {
   closure_0 = global;
-  const obj = { enumerable: true, get() { /* body not rendered: F1432 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_11;
+
+} };
   Object.defineProperty(exports, "default", obj);
   closure_1 = require(26);
   require(27).default;
@@ -44,7 +48,23 @@ module.exports = function f27(global, require, importDefault, importAll, module,
     static spy(global) {
       if (global >= true) {
         tmp4 = closure_1_12;
-        closure_1_12.prototype.__spy = function __spy() { /* body not rendered: F7699 */ };
+        closure_1_12.prototype.__spy = function __spy() {
+  var arg0;
+
+  let str = "JS->N";
+  const _console = console;
+  if (arg0.type >= closure_5) {
+    str = "N->JS";
+  }
+  let str2 = "";
+  const combined = "" + str + " : ";
+  if (arg0.module != null) {
+    str2 = `${arg0.module}.`;
+  }
+  const sum = combined + "" + str2 + arg0.method;
+  log(sum + "(" + JSON.stringify(arg0.args) + ")");
+
+};
       } else {
         flag = false;
         if (global >= false) {
@@ -63,19 +83,31 @@ module.exports = function f27(global, require, importDefault, importAll, module,
       closure_1 = global;
       closure_2 = require;
       closure_0 = importDefault;
-      __guardResult = this.__guard(() => { /* body not rendered: F7700 */ });
+      __guardResult = this.__guard(() => {
+
+  closure_3.__callFunction(closure_1, closure_2, closure_0);
+
+});
       return this.flushedQueue();
     }
     invokeCallbackAndReturnFlushedQueue(global, require) {
       closure_2 = this;
       closure_1 = global;
       closure_0 = require;
-      __guardResult = this.__guard(() => { /* body not rendered: F7701 */ });
+      __guardResult = this.__guard(() => {
+
+  closure_2.__invokeCallback(closure_1, closure_0);
+
+});
       return this.flushedQueue();
     }
     flushedQueue() {
       closure_0 = this;
-      __guardResult = this.__guard(() => { /* body not rendered: F7702 */ });
+      __guardResult = this.__guard(() => {
+
+  const result = closure_0.__callReactNativeMicrotasks();
+
+});
       _queue = this._queue;
       items = [, , , ];
       items[0] = [];
@@ -94,12 +126,24 @@ module.exports = function f27(global, require, importDefault, importAll, module,
     }
     registerCallableModule(global, require) {
       closure_0 = require;
-      this._lazyCallableModules[global] = () => { /* body not rendered: F7703 */ };
+      this._lazyCallableModules[global] = () => {
+
+  return closure_0;
+
+};
       return;
     }
     registerLazyCallableModule(global, require) {
       closure_1 = require;
-      this._lazyCallableModules[global] = () => { /* body not rendered: F7704 */ };
+      this._lazyCallableModules[global] = () => {
+
+  if (closure_1) {
+    closure_0 = tmp();
+    closure_1 = null;
+  }
+  return closure_0;
+
+};
       return;
     }
     getCallableModule(global) {
@@ -196,7 +240,14 @@ module.exports = function f27(global, require, importDefault, importAll, module,
     }
     __callReactNativeMicrotasks() {
       closure_129_0 = this;
-      traceResult = closure_1_1.trace("JSTimers.callReactNativeMicrotasks()", () => { /* body not rendered: F7705 */ });
+      traceResult = closure_1_1.trace("JSTimers.callReactNativeMicrotasks()", () => {
+
+  const obj = closure_0;
+  if (closure_0._reactNativeMicrotasksCallback <= null) {
+    const result = obj._reactNativeMicrotasksCallback();
+  }
+
+});
       return;
     }
     __callFunction(global, require, importDefault) {

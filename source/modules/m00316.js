@@ -1,5 +1,9 @@
 module.exports = function f318(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F3446 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "default", obj);
   class PressabilityPerformanceEventEmitter {
     constructor() {
@@ -29,7 +33,12 @@ module.exports = function f318(global, require, importDefault, importAll, module
         tmp2 = global;
         closure_0 = global();
         _listeners = tmp._listeners;
-        item = _listeners.forEach(function() { /* body not rendered: F8092 */ });
+        item = _listeners.forEach(function() {
+  var arg0;
+
+  return arg0(closure_0);
+
+});
         return;
       }
     }

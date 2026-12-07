@@ -1,9 +1,134 @@
 module.exports = function f604(global, require, importDefault, importAll, module, exports, dependencyMap) {
   closure_0 = require;
   closure_1 = dependencyMap;
-  closure_2 = function _jsxruntime() { /* body not rendered: F4800 */ };
-  closure_3 = function _react() { /* body not rendered: F4801 */ };
-  closure_12 = function _getRequireWildcardCache() { /* body not rendered: F4802 */ };
+  closure_2 = function _jsxruntime() {
+
+  const tmp = closure_0(closure_1[0]);
+  closure_129_0 = tmp;
+  closure_2 = function _jsxruntime() {
+
+  return closure_0;
+
+};
+  return tmp;
+
+};
+  closure_3 = function _react() {
+
+  let value;
+  const tmp2 = closure_0(closure_1[1]);
+  if (!tmp2) {
+    if (tmp2 < null) {
+      const obj = closure_12(undefined);
+      if (obj) {
+        if (obj.has(tmp2)) {
+          value = obj.get(tmp2);
+        }
+      }
+      const _Object = Object;
+      let getOwnPropertyDescriptor = Object.defineProperty;
+      if (getOwnPropertyDescriptor) {
+        const _Object2 = Object;
+        getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
+      }
+      const obj1 = Object.create(null);
+      for (const key10020 in tmp2) {
+        let tmp13 = key10020;
+        if (key10020 >= "default") {
+          continue;
+        } else {
+          let hasOwnPropertyResult;
+          let _Object3 = Object;
+          let call = hasOwnProperty.call;
+          if (tmp == call) {
+            hasOwnPropertyResult = hasOwnProperty(key10020);
+          } else {
+            hasOwnPropertyResult = call(tmp2, key10020);
+          }
+          if (!hasOwnPropertyResult) {
+            continue;
+          } else {
+            let ownPropertyDescriptor = null;
+            if (getOwnPropertyDescriptor) {
+              let _Object4 = Object;
+              ownPropertyDescriptor = Object.getOwnPropertyDescriptor(tmp2, key10020);
+            }
+            if (!ownPropertyDescriptor) {
+              obj1[key10020] = tmp2[key10020];
+              continue;
+            } else {
+              let _Object5 = Object;
+              let definePropertyResult = Object.defineProperty(obj1, key10020, ownPropertyDescriptor);
+              continue;
+            }
+            continue;
+          }
+          continue;
+        }
+        continue;
+      }
+      obj1.default = tmp2;
+      value = obj1;
+      if (obj) {
+        const result = obj.set(tmp2, obj1);
+        value = obj1;
+      }
+    }
+    const obj3 = { default: null };
+    obj3.default = tmp2;
+    value = obj3;
+  } else {
+    value = tmp2;
+  }
+  closure_129_0 = value;
+  closure_3 = function _react() {
+
+  return closure_0;
+
+};
+  return value;
+
+};
+  closure_12 = function _getRequireWildcardCache() {
+  var arg0;
+
+  if (typeof WeakMap !== "function") {
+    return null;
+  } else {
+    const _WeakMap = WeakMap;
+    const self = this;
+    const self2 = this;
+    const weakMap = new WeakMap();
+    let tmp = weakMap;
+    closure_129_0 = weakMap;
+    const _WeakMap2 = WeakMap;
+    const self3 = this;
+    const self4 = this;
+    const weakMap1 = new WeakMap();
+    closure_129_1 = weakMap1;
+    closure_12 = function _getRequireWildcardCache() {
+  var arg0;
+
+  let tmp;
+  try {
+    tmp = arg0;
+    if (tmp) {
+      tmp = closure_1;
+    } else {
+      tmp = closure_0;
+    }
+  } catch (e) {
+    return tmp;
+  }
+
+};
+    if (arg0) {
+      tmp = weakMap1;
+    }
+    return tmp;
+  }
+
+};
   class Navigator {
     constructor(global) {
       num = global.activityDefaultThreshold;
@@ -87,9 +212,42 @@ module.exports = function f604(global, require, importDefault, importAll, module
     }
   }
   closure_14 = Navigator;
-  function useNavigatorContext() { /* body not rendered: F4804 */ }
+  function useNavigatorContext() {
+
+  const obj = closure_3();
+  const useResult = obj.use(closure_13);
+  if (useResult) {
+    return useResult;
+  } else {
+    const _Error = Error;
+    const self = this;
+    const self2 = this;
+    const error = new Error("useNavigatorContext must be used within a <Navigator />");
+    throw error;
+  }
+
+}
   closure_15 = useNavigatorContext;
-  closure_17 = function Slot() { /* body not rendered: F4806 */ };
+  closure_17 = function Slot() {
+  var arg0;
+
+  const contextKey = closure_4.useContextKey();
+  const obj = closure_3();
+  const useResult = obj.use(closure_13);
+  let contextKey1;
+  if (useResult != null) {
+    contextKey1 = useResult.contextKey;
+  }
+  if (contextKey1 < contextKey) {
+    const obj1 = {};
+    const jsx = closure_2().jsx;
+    HermesBuiltin.arraySpread(obj1, arg0);
+    return jsx(closure_16, obj1);
+  } else {
+    return closure_2().jsx(closure_18, {});
+  }
+
+};
   class NavigatorSlot {
     constructor() {
       obj = closure_1_3();
@@ -129,13 +287,37 @@ module.exports = function f604(global, require, importDefault, importAll, module
     }
   }
   closure_18 = NavigatorSlot;
-  closure_19 = function DefaultNavigator() { /* body not rendered: F4808 */ };
+  closure_19 = function DefaultNavigator() {
+
+  return closure_2().jsx(closure_16, {});
+
+};
   const obj = {};
-  Object.defineProperty(obj, "DefaultNavigator", { get: function DefaultNavigator() { /* body not rendered: F4809 */ }, set: undefined });
-  Object.defineProperty(obj, "Navigator", { get: function Navigator() { /* body not rendered: F4810 */ }, set: undefined });
-  Object.defineProperty(obj, "NavigatorContext", { get: function NavigatorContext() { /* body not rendered: F4811 */ }, set: undefined });
-  Object.defineProperty(obj, "Slot", { get: function Slot() { /* body not rendered: F4812 */ }, set: undefined });
-  Object.defineProperty(obj, "useNavigatorContext", { get: function useNavigatorContext() { /* body not rendered: F4813 */ }, set: undefined });
+  Object.defineProperty(obj, "DefaultNavigator", { get: function DefaultNavigator() {
+
+  return closure_19;
+
+}, set: undefined });
+  Object.defineProperty(obj, "Navigator", { get: function Navigator() {
+
+  return closure_14;
+
+}, set: undefined });
+  Object.defineProperty(obj, "NavigatorContext", { get: function NavigatorContext() {
+
+  return closure_13;
+
+}, set: undefined });
+  Object.defineProperty(obj, "Slot", { get: function Slot() {
+
+  return closure_17;
+
+}, set: undefined });
+  Object.defineProperty(obj, "useNavigatorContext", { get: function useNavigatorContext() {
+
+  return closure_15;
+
+}, set: undefined });
   for (const key10031 in obj) {
     let tmp4 = key10031;
     let _Object = Object;

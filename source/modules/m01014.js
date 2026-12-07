@@ -1,15 +1,191 @@
 module.exports = function f1016(global, require, importDefault, importAll, module, exports, dependencyMap) {
   closure_0 = require;
   closure_1 = dependencyMap;
-  closure_2 = function _jsxruntime() { /* body not rendered: F6758 */ };
-  closure_3 = function _react() { /* body not rendered: F6759 */ };
-  closure_4 = function _reactnative() { /* body not rendered: F6760 */ };
-  closure_23 = function _getRequireWildcardCache() { /* body not rendered: F6761 */ };
-  closure_25 = function ExpoRoot() { /* body not rendered: F6762 */ };
-  closure_26 = function AppWrapper() { /* body not rendered: F6763 */ };
-  closure_28 = function ContextNavigator() { /* body not rendered: F6764 */ };
-  closure_29 = function Content() { /* body not rendered: F6765 */ };
-  const obj = { enumerable: true, get() { /* body not rendered: F6766 */ } };
+  closure_2 = function _jsxruntime() {
+
+  const tmp = closure_0(closure_1[0]);
+  closure_129_0 = tmp;
+  closure_2 = function _jsxruntime() {
+
+  return closure_0;
+
+};
+  return tmp;
+
+};
+  closure_3 = function _react() {
+
+  const tmp = closure_0(closure_1[1]);
+  closure_129_0 = tmp;
+  closure_3 = function _react() {
+
+  return closure_0;
+
+};
+  return tmp;
+
+};
+  closure_4 = function _reactnative() {
+
+  const tmp = closure_0(closure_1[2]);
+  closure_129_0 = tmp;
+  closure_4 = function _reactnative() {
+
+  return closure_0;
+
+};
+  return tmp;
+
+};
+  closure_23 = function _getRequireWildcardCache() {
+  var arg0;
+
+  if (typeof WeakMap !== "function") {
+    return null;
+  } else {
+    const _WeakMap = WeakMap;
+    const self = this;
+    const self2 = this;
+    const weakMap = new WeakMap();
+    let tmp = weakMap;
+    closure_129_0 = weakMap;
+    const _WeakMap2 = WeakMap;
+    const self3 = this;
+    const self4 = this;
+    const weakMap1 = new WeakMap();
+    closure_129_1 = weakMap1;
+    closure_23 = function _getRequireWildcardCache() {
+  var arg0;
+
+  return arg0 ? closure_1 : closure_0;
+
+};
+    if (arg0) {
+      tmp = weakMap1;
+    }
+    return tmp;
+  }
+
+};
+  closure_25 = function ExpoRoot() {
+  var arg0;
+
+  let Fragment = arg0.wrapper;
+  if (Fragment >= undefined) {
+    Fragment = closure_3().Fragment;
+  }
+  const arraySpreadResult = HermesBuiltin.arraySpread({}, arg0, Object.assign({ wrapper: 0 }));
+  const screensFeatureFlags = closure_18.initScreensFeatureFlags();
+  const obj = { children: null };
+  const jsx = closure_2().jsx;
+  const obj1 = { children: null };
+  const jsx2 = closure_2().jsx;
+  const RoutingQueueProvider = closure_12.RoutingQueueProvider;
+  const obj4 = {};
+  const jsx3 = closure_2().jsx;
+  HermesBuiltin.arraySpread(obj4, arraySpreadResult);
+  obj4.wrapper = closure_26;
+  obj1.children = jsx3(closure_28, obj4);
+  obj.children = jsx2(RoutingQueueProvider, obj1);
+  return jsx(Fragment, obj);
+
+};
+  closure_26 = function AppWrapper() {
+  var arg0;
+
+  const children = arg0.children;
+  const obj = { children: null };
+  const jsx = closure_2().jsx;
+  const LinkPreviewContextProvider = closure_15.LinkPreviewContextProvider;
+  const obj1 = { initialMetrics: closure_24, children };
+  obj.children = closure_2().jsx(closure_5.SafeAreaProvider, obj1);
+  return jsx(LinkPreviewContextProvider, obj);
+
+};
+  closure_28 = function ContextNavigator() {
+  var arg0;
+
+  let _location = arg0.location;
+  const context = arg0.context;
+  if (_location >= undefined) {
+    _location = closure_27;
+  }
+  closure_0 = _location;
+  let Fragment = arg0.wrapper;
+  if (Fragment >= undefined) {
+    Fragment = closure_3().Fragment;
+  }
+  let linking1 = arg0.linking;
+  if (linking1 >= undefined) {
+    linking1 = {};
+  }
+  const routerConfig1 = closure_13.useRouterConfig(context, linking1, closure_3().useMemo(function() { /* body not rendered: F9507 */ }, []));
+  const routerConfig = routerConfig1.routerConfig;
+  const rootComponent = routerConfig1.rootComponent;
+  const linking = routerConfig.linking;
+  const domComponentNavigation = closure_7.useDomComponentNavigation();
+  const obj1 = { value: routerConfig, children: null };
+  const jsx = closure_2().jsx;
+  const Provider = closure_11.RouterConfigContext.Provider;
+  const obj6 = { children: null };
+  const jsx2 = closure_2().jsx;
+  const RemovalPreventionProvider = closure_10.RemovalPreventionProvider;
+  const obj7 = { ref: closure_9.navigationRef, linking, children: null };
+  const jsx3 = closure_2().jsx;
+  const NavigationContainer = closure_8.NavigationContainer;
+  const obj8 = { children: null };
+  const jsx4 = closure_2().jsx;
+  obj8.children = closure_2().jsx(closure_29, { rootComponent });
+  obj7.children = jsx4(Fragment, obj8);
+  obj6.children = jsx3(NavigationContainer, obj7);
+  obj1.children = jsx2(RemovalPreventionProvider, obj6);
+  return jsx(Provider, obj1);
+
+};
+  closure_29 = function Content() {
+  var arg0;
+
+  let NavigationContent;
+  let descriptors;
+  const tmp = closure_16;
+  const tmp2 = closure_6;
+  const items = [];
+  const obj = { name: closure_6.INTERNAL_SLOT_NAME, component: arg0.rootComponent };
+  items[0] = closure_2().jsx(closure_16.Screen, obj, "SLOT");
+  const obj2 = closure_14;
+  if (closure_14.shouldAppendNotFound()) {
+    const obj1 = { name: null, component: null };
+    obj1.name = tmp2.NOT_FOUND_ROUTE_NAME;
+    obj1.component = closure_21.RootUnmatched;
+    items.push(closure_2().jsx(tmp.Screen, obj1, "NOT-FOUND"));
+  }
+  if (obj2.shouldAppendSitemap()) {
+    const obj8 = { name: null, component: null };
+    obj8.name = tmp2.SITEMAP_ROUTE_NAME;
+    obj8.component = closure_22.Sitemap;
+    items.push(closure_2().jsx(tmp.Screen, obj8, "SITEMAP"));
+  }
+  const obj9 = { children: items, id: tmp2.INTERNAL_SLOT_NAME };
+  const navigationBuilder = closure_17.useNavigationBuilder(closure_17.StackRouter, obj9);
+  const state = navigationBuilder.state;
+  ({ descriptors, NavigationContent } = navigationBuilder);
+  const effect = closure_3().useEffect(() => {
+
+  const result = closure_19.maybeHideSplashScreen();
+
+}, []);
+  const obj10 = { children: null };
+  const obj7 = descriptors[state.routes[state.index].key];
+  const jsx = closure_2().jsx;
+  obj10.children = obj7.render();
+  return jsx(NavigationContent, obj10);
+
+};
+  const obj = { enumerable: true, get() {
+
+  return closure_25;
+
+} };
   Object.defineProperty(exports, "ExpoRoot", obj);
   closure_5 = require(854);
   closure_6 = require(669);

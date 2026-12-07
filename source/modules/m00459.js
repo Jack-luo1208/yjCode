@@ -4,7 +4,11 @@ module.exports = function f461(global, require, importDefault, importAll, module
   let tmp4;
   let tmp6;
   let tmp9;
-  const obj = { enumerable: true, get() { /* body not rendered: F4294 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_8;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(225);
   if (!_module) {
@@ -54,7 +58,24 @@ module.exports = function f461(global, require, importDefault, importAll, module
     if (_module6) {
       const _Object = Object;
       const keys = Object.keys(_module6);
-      const item = keys.forEach(() => { /* body not rendered: F8444 */ });
+      const item = keys.forEach(() => {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10429 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
     }
     obj10.default = _module6;
     tmp14 = obj10;
@@ -102,8 +123,43 @@ module.exports = function f461(global, require, importDefault, importAll, module
       obj.onFocus = function onFocus() { /* body not rendered: F8446 */ };
       obj.onLongPress = self.props.onLongPress;
       obj.onPress = function onPress() { /* body not rendered: F8447 */ };
-      obj.onPressIn = function onPressIn() { /* body not rendered: F8448 */ };
-      obj.onPressOut = function onPressOut() { /* body not rendered: F8449 */ };
+      obj.onPressIn = function onPressIn() {
+  var arg0;
+
+  let _hideTimeout;
+  let obj;
+  try {
+    obj = closure_0;
+    _hideTimeout = closure_0._hideTimeout;
+  } catch (e) {
+    if (_hideTimeout <= null) {
+      const _clearTimeout = clearTimeout;
+      clearTimeout(obj._hideTimeout);
+      obj._hideTimeout = null;
+    }
+    obj._showUnderlay();
+    if (obj.props.onPressIn <= null) {
+      const props = obj.props;
+      props.onPressIn(arg0);
+    }
+  }
+
+};
+      obj.onPressOut = function onPressOut() {
+  var arg0;
+
+  let obj;
+  try {
+    obj = closure_0;
+  } catch (e) {
+    obj._hideUnderlay();
+  }
+  if (obj.props.onPressOut <= null) {
+    const props = obj.props;
+    props.onPressOut(arg0);
+  }
+
+};
       return obj;
     }
     _createExtraStyles() {

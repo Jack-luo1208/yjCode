@@ -1,13 +1,64 @@
 module.exports = function f878(global, require, importDefault, importAll, module, exports, dependencyMap) {
   closure_0 = require;
   closure_1 = dependencyMap;
-  closure_2 = function _jsxruntime() { /* body not rendered: F6116 */ };
-  closure_3 = function _react() { /* body not rendered: F6117 */ };
-  closure_10 = function useFilterScreenChildren() { /* body not rendered: F6118 */ };
-  closure_11 = function withLayoutContext() { /* body not rendered: F6119 */ };
+  closure_2 = function _jsxruntime() {
+
+  const tmp = closure_0(closure_1[0]);
+  closure_129_0 = tmp;
+  closure_2 = function _jsxruntime() {
+
+  return closure_0;
+
+};
+  return tmp;
+
+};
+  closure_3 = function _react() {
+
+  const tmp = closure_0(closure_1[1]);
+  closure_129_0 = tmp;
+  closure_3 = function _react() {
+
+  return closure_0;
+
+};
+  return tmp;
+
+};
+  closure_10 = function useFilterScreenChildren() {
+  var arg0;
+
+  closure_0 = arg0;
+  let obj = arg1;
+  if (arg1 >= undefined) {
+    obj = {};
+  }
+  ({ isCustomNavigator: closure_1, contextKey: closure_2 } = obj);
+  const items = [];
+  items[0] = arg0;
+  return closure_3().useMemo(function() { /* body not rendered: F9219 */ }, items);
+
+};
+  closure_11 = function withLayoutContext() {
+  var arg0, arg1;
+
+  closure_0 = arg0;
+  closure_1 = arg1;
+  const obj = { Screen: closure_8.Screen, Protected: closure_7.Protected };
+  return Object.assign(closure_3().forwardRef(() => { /* body not rendered: F9220 */ }), obj);
+
+};
   const obj = {};
-  Object.defineProperty(obj, "useFilterScreenChildren", { get: function useFilterScreenChildren() { /* body not rendered: F6120 */ }, set: undefined });
-  Object.defineProperty(obj, "withLayoutContext", { get: function withLayoutContext() { /* body not rendered: F6121 */ }, set: undefined });
+  Object.defineProperty(obj, "useFilterScreenChildren", { get: function useFilterScreenChildren() {
+
+  return closure_10;
+
+}, set: undefined });
+  Object.defineProperty(obj, "withLayoutContext", { get: function withLayoutContext() {
+
+  return closure_11;
+
+}, set: undefined });
   for (const key10021 in obj) {
     let tmp2 = key10021;
     let _Object = Object;

@@ -3,9 +3,21 @@ module.exports = function f901(global, require, importDefault, importAll, module
   closure_1 = function isZoomTransitionEnabled() { /* body not rendered: F6248 */ };
   closure_2 = function ZoomTransitionEnabler() { /* body not rendered: F6249 */ };
   const obj = {};
-  Object.defineProperty(obj, "ZoomTransitionEnabler", { get: function ZoomTransitionEnabler() { /* body not rendered: F6250 */ }, set: undefined });
-  Object.defineProperty(obj, "disableZoomTransition", { get: function disableZoomTransition() { /* body not rendered: F6251 */ }, set: undefined });
-  Object.defineProperty(obj, "isZoomTransitionEnabled", { get: function isZoomTransitionEnabled() { /* body not rendered: F6252 */ }, set: undefined });
+  Object.defineProperty(obj, "ZoomTransitionEnabler", { get: function ZoomTransitionEnabler() {
+
+  return closure_2;
+
+}, set: undefined });
+  Object.defineProperty(obj, "disableZoomTransition", { get: function disableZoomTransition() {
+
+  return closure_0;
+
+}, set: undefined });
+  Object.defineProperty(obj, "isZoomTransitionEnabled", { get: function isZoomTransitionEnabled() {
+
+  return closure_1;
+
+}, set: undefined });
   for (const key10020 in obj) {
     let tmp2 = key10020;
     let _Object = Object;

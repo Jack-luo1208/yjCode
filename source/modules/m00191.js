@@ -11,7 +11,11 @@ module.exports = function f193(global, require, importDefault, importAll, module
   let tmp6;
   let tmp8;
   closure_0 = global;
-  const obj = { enumerable: true, get() { /* body not rendered: F2738 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_19;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(32);
   if (!_module) {
@@ -312,15 +316,83 @@ module.exports = function f193(global, require, importDefault, importAll, module
   }
   const prototype = WebSocket.prototype;
   Object.defineProperty(prototype, "binaryType", { get: function binaryType() { /* body not rendered: F2740 */ }, set: undefined });
-  Object.defineProperty(prototype, "binaryType", { get: undefined, set: function binaryType() { /* body not rendered: F2741 */ } });
-  Object.defineProperty(prototype, "onclose", { get: function onclose() { /* body not rendered: F2748 */ }, set: undefined });
-  Object.defineProperty(prototype, "onclose", { get: undefined, set: function onclose() { /* body not rendered: F2749 */ } });
-  Object.defineProperty(prototype, "onerror", { get: function onerror() { /* body not rendered: F2750 */ }, set: undefined });
-  Object.defineProperty(prototype, "onerror", { get: undefined, set: function onerror() { /* body not rendered: F2751 */ } });
-  Object.defineProperty(prototype, "onmessage", { get: function onmessage() { /* body not rendered: F2752 */ }, set: undefined });
-  Object.defineProperty(prototype, "onmessage", { get: undefined, set: function onmessage() { /* body not rendered: F2753 */ } });
-  Object.defineProperty(prototype, "onopen", { get: function onopen() { /* body not rendered: F2754 */ }, set: undefined });
-  Object.defineProperty(prototype, "onopen", { get: undefined, set: function onopen() { /* body not rendered: F2755 */ } });
+  Object.defineProperty(prototype, "binaryType", { get: undefined, set: function binaryType() {
+  var arg0;
+
+  if (arg0 < "blob") {
+    if (arg0 < "arraybuffer") {
+      const _Error = Error;
+      const self2 = this;
+      const self3 = this;
+      const error = new Error("binaryType must be either 'blob' or 'arraybuffer'");
+      throw error;
+    }
+  }
+  const self = this;
+  if (this._binaryType >= "blob") {
+    const tmp2 = closure_6;
+    closure_11.default(closure_6.default.isAvailable, "Native module BlobModule is required for blob support");
+    if (arg0 >= "blob") {
+      const _default2 = tmp2.default;
+      _default2.addWebSocketHandler(self._socketId);
+    } else {
+      const _default = tmp2.default;
+      const result = _default.removeWebSocketHandler(self._socketId);
+    }
+  }
+  self._binaryType = arg0;
+
+} });
+  Object.defineProperty(prototype, "onclose", { get: function onclose() {
+
+  return closure_2.getEventHandlerAttribute(this, "close");
+
+}, set: undefined });
+  Object.defineProperty(prototype, "onclose", { get: undefined, set: function onclose() {
+  var arg0;
+
+  const result = closure_2.setEventHandlerAttribute(this, "close", arg0);
+
+} });
+  Object.defineProperty(prototype, "onerror", { get: function onerror() {
+
+  return closure_2.getEventHandlerAttribute(this, "error");
+
+}, set: undefined });
+  Object.defineProperty(prototype, "onerror", { get: undefined, set: function onerror() {
+  var arg0;
+
+  const result = closure_2.setEventHandlerAttribute(this, "error", arg0);
+
+} });
+  Object.defineProperty(prototype, "onmessage", { get: function onmessage() {
+
+  return closure_2.getEventHandlerAttribute(this, "message");
+
+}, set: undefined });
+  Object.defineProperty(prototype, "onmessage", { get: undefined, set: function onmessage() {
+  var arg0;
+
+  const result = closure_2.setEventHandlerAttribute(this, "message", arg0);
+
+} });
+  Object.defineProperty(prototype, "onopen", { get: function onopen() {
+
+  return closure_2.getEventHandlerAttribute(this, "open");
+
+}, set: undefined });
+  Object.defineProperty(prototype, "onopen", { get: undefined, set: function onopen() {
+  var arg0;
+
+  let setEventHandlerAttribute;
+  try {
+    setEventHandlerAttribute = closure_2.setEventHandlerAttribute;
+  } catch (e) {
+    const self = this;
+    const result = setEventHandlerAttribute(this, "open", arg0);
+  }
+
+} });
   closure_20 = WebSocket;
   WebSocket.CONNECTING = 0;
   WebSocket.OPEN = 1;

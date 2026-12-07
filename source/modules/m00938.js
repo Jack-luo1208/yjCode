@@ -1,8 +1,20 @@
 module.exports = function f940(global, require, importDefault, importAll, module, exports, dependencyMap) {
   const obj = {};
-  Object.defineProperty(obj, "MetroServerError", { get: function MetroServerError() { /* body not rendered: F6438 */ }, set: undefined });
-  Object.defineProperty(obj, "NetworkError", { get: function NetworkError() { /* body not rendered: F6439 */ }, set: undefined });
-  Object.defineProperty(obj, "ReactServerError", { get: function ReactServerError() { /* body not rendered: F6440 */ }, set: undefined });
+  Object.defineProperty(obj, "MetroServerError", { get: function MetroServerError() {
+
+  return closure_0;
+
+}, set: undefined });
+  Object.defineProperty(obj, "NetworkError", { get: function NetworkError() {
+
+  return closure_2;
+
+}, set: undefined });
+  Object.defineProperty(obj, "ReactServerError", { get: function ReactServerError() {
+
+  return closure_1;
+
+}, set: undefined });
   for (const key10017 in obj) {
     let tmp2 = key10017;
     let _Object = Object;

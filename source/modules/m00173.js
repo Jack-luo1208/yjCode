@@ -2,7 +2,11 @@ module.exports = function f175(global, require, importDefault, importAll, module
   let tmp4;
   let tmp6;
   let tmp8;
-  const obj = { enumerable: true, get() { /* body not rendered: F2607 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_15;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(32);
   if (!_module) {
@@ -53,20 +57,83 @@ module.exports = function f175(global, require, importDefault, importAll, module
     }
   }
   const prototype = XMLHttpRequestEventTarget.prototype;
-  Object.defineProperty(prototype, "onload", { get: function onload() { /* body not rendered: F2609 */ }, set: undefined });
-  Object.defineProperty(prototype, "onload", { get: undefined, set: function onload() { /* body not rendered: F2610 */ } });
-  Object.defineProperty(prototype, "onloadstart", { get: function onloadstart() { /* body not rendered: F2611 */ }, set: undefined });
-  Object.defineProperty(prototype, "onloadstart", { get: undefined, set: function onloadstart() { /* body not rendered: F2612 */ } });
-  Object.defineProperty(prototype, "onprogress", { get: function onprogress() { /* body not rendered: F2613 */ }, set: undefined });
-  Object.defineProperty(prototype, "onprogress", { get: undefined, set: function onprogress() { /* body not rendered: F2614 */ } });
-  Object.defineProperty(prototype, "ontimeout", { get: function ontimeout() { /* body not rendered: F2615 */ }, set: undefined });
-  Object.defineProperty(prototype, "ontimeout", { get: undefined, set: function ontimeout() { /* body not rendered: F2616 */ } });
-  Object.defineProperty(prototype, "onerror", { get: function onerror() { /* body not rendered: F2617 */ }, set: undefined });
-  Object.defineProperty(prototype, "onerror", { get: undefined, set: function onerror() { /* body not rendered: F2618 */ } });
-  Object.defineProperty(prototype, "onabort", { get: function onabort() { /* body not rendered: F2619 */ }, set: undefined });
-  Object.defineProperty(prototype, "onabort", { get: undefined, set: function onabort() { /* body not rendered: F2620 */ } });
-  Object.defineProperty(prototype, "onloadend", { get: function onloadend() { /* body not rendered: F2621 */ }, set: undefined });
-  Object.defineProperty(prototype, "onloadend", { get: undefined, set: function onloadend() { /* body not rendered: F2622 */ } });
+  Object.defineProperty(prototype, "onload", { get: function onload() {
+
+  return closure_1.getEventHandlerAttribute(this, "load");
+
+}, set: undefined });
+  Object.defineProperty(prototype, "onload", { get: undefined, set: function onload() {
+  var arg0;
+
+  const result = closure_1.setEventHandlerAttribute(this, "load", arg0);
+
+} });
+  Object.defineProperty(prototype, "onloadstart", { get: function onloadstart() {
+
+  return closure_1.getEventHandlerAttribute(this, "loadstart");
+
+}, set: undefined });
+  Object.defineProperty(prototype, "onloadstart", { get: undefined, set: function onloadstart() {
+  var arg0;
+
+  const result = closure_1.setEventHandlerAttribute(this, "loadstart", arg0);
+
+} });
+  Object.defineProperty(prototype, "onprogress", { get: function onprogress() {
+
+  return closure_1.getEventHandlerAttribute(this, "progress");
+
+}, set: undefined });
+  Object.defineProperty(prototype, "onprogress", { get: undefined, set: function onprogress() {
+  var arg0;
+
+  const result = closure_1.setEventHandlerAttribute(this, "progress", arg0);
+
+} });
+  Object.defineProperty(prototype, "ontimeout", { get: function ontimeout() {
+
+  return closure_1.getEventHandlerAttribute(this, "timeout");
+
+}, set: undefined });
+  Object.defineProperty(prototype, "ontimeout", { get: undefined, set: function ontimeout() {
+  var arg0;
+
+  const result = closure_1.setEventHandlerAttribute(this, "timeout", arg0);
+
+} });
+  Object.defineProperty(prototype, "onerror", { get: function onerror() {
+
+  return closure_1.getEventHandlerAttribute(this, "error");
+
+}, set: undefined });
+  Object.defineProperty(prototype, "onerror", { get: undefined, set: function onerror() {
+  var arg0;
+
+  const result = closure_1.setEventHandlerAttribute(this, "error", arg0);
+
+} });
+  Object.defineProperty(prototype, "onabort", { get: function onabort() {
+
+  return closure_1.getEventHandlerAttribute(this, "abort");
+
+}, set: undefined });
+  Object.defineProperty(prototype, "onabort", { get: undefined, set: function onabort() {
+  var arg0;
+
+  const result = closure_1.setEventHandlerAttribute(this, "abort", arg0);
+
+} });
+  Object.defineProperty(prototype, "onloadend", { get: function onloadend() {
+
+  return closure_1.getEventHandlerAttribute(this, "loadend");
+
+}, set: undefined });
+  Object.defineProperty(prototype, "onloadend", { get: undefined, set: function onloadend() {
+  var arg0;
+
+  const result = closure_1.setEventHandlerAttribute(this, "loadend", arg0);
+
+} });
   closure_17 = XMLHttpRequestEventTarget;
   closure_14 = XMLHttpRequestEventTarget;
   closure_16 = undefined;
@@ -507,22 +574,70 @@ module.exports = function f175(global, require, importDefault, importAll, module
         _subscriptions = self._subscriptions;
         tmp2 = closure_1_5;
         str = "didSendNetworkData";
-        arr1 = _subscriptions.push(closure_1_5.addListener("didSendNetworkData", function() { /* body not rendered: F7911 */ }));
+        arr1 = _subscriptions.push(closure_1_5.addListener("didSendNetworkData", function() {
+  var arg0;
+
+  const __didUploadProgress = closure_0.__didUploadProgress;
+  const items = [];
+  HermesBuiltin.applyArguments(arg0, 0);
+  return HermesBuiltin.applyWithNewTarget(items, closure_0);
+
+}));
         _subscriptions1 = self._subscriptions;
         str2 = "didReceiveNetworkResponse";
-        arr7 = _subscriptions1.push(closure_1_5.addListener("didReceiveNetworkResponse", () => { /* body not rendered: F7912 */ }));
+        arr7 = _subscriptions1.push(closure_1_5.addListener("didReceiveNetworkResponse", () => {
+  var arg0;
+
+  const __didReceiveResponse = closure_0.__didReceiveResponse;
+  const items = [];
+  HermesBuiltin.applyArguments(arg0, 0);
+  return HermesBuiltin.applyWithNewTarget(items, closure_0);
+
+}));
         _subscriptions2 = self._subscriptions;
         str3 = "didReceiveNetworkData";
-        arr8 = _subscriptions2.push(closure_1_5.addListener("didReceiveNetworkData", function() { /* body not rendered: F7913 */ }));
+        arr8 = _subscriptions2.push(closure_1_5.addListener("didReceiveNetworkData", function() {
+  var arg0;
+
+  const __didReceiveData = closure_0.__didReceiveData;
+  const items = [];
+  HermesBuiltin.applyArguments(arg0, 0);
+  return HermesBuiltin.applyWithNewTarget(items, closure_0);
+
+}));
         _subscriptions3 = self._subscriptions;
         str4 = "didReceiveNetworkIncrementalData";
-        arr9 = _subscriptions3.push(closure_1_5.addListener("didReceiveNetworkIncrementalData", function() { /* body not rendered: F7914 */ }));
+        arr9 = _subscriptions3.push(closure_1_5.addListener("didReceiveNetworkIncrementalData", function() {
+  var arg0;
+
+  const __didReceiveIncrementalData = closure_0.__didReceiveIncrementalData;
+  const items = [];
+  HermesBuiltin.applyArguments(arg0, 0);
+  return HermesBuiltin.applyWithNewTarget(items, closure_0);
+
+}));
         _subscriptions4 = self._subscriptions;
         str5 = "didReceiveNetworkDataProgress";
-        arr10 = _subscriptions4.push(closure_1_5.addListener("didReceiveNetworkDataProgress", () => { /* body not rendered: F7915 */ }));
+        arr10 = _subscriptions4.push(closure_1_5.addListener("didReceiveNetworkDataProgress", () => {
+  var arg0;
+
+  const __didReceiveDataProgress = closure_0.__didReceiveDataProgress;
+  const items = [];
+  HermesBuiltin.applyArguments(arg0, 0);
+  return HermesBuiltin.applyWithNewTarget(items, closure_0);
+
+}));
         _subscriptions5 = self._subscriptions;
         str6 = "didCompleteNetworkResponse";
-        arr11 = _subscriptions5.push(closure_1_5.addListener("didCompleteNetworkResponse", function() { /* body not rendered: F7916 */ }));
+        arr11 = _subscriptions5.push(closure_1_5.addListener("didCompleteNetworkResponse", function() {
+  var arg0;
+
+  const __didCompleteResponse = closure_0.__didCompleteResponse;
+  const items = [];
+  HermesBuiltin.applyArguments(arg0, 0);
+  return HermesBuiltin.applyWithNewTarget(items, closure_0);
+
+}));
         str7 = "text";
         str8 = "arraybuffer";
         if (self._responseType >= "arraybuffer") {
@@ -589,7 +704,13 @@ module.exports = function f175(global, require, importDefault, importAll, module
       }
       closure_0 = obj;
       keys = Object.keys(obj);
-      this._lowerCaseResponseHeaders = keys.reduce(function() { /* body not rendered: F7917 */ }, {});
+      this._lowerCaseResponseHeaders = keys.reduce(function() {
+  var arg0, arg1;
+
+  arg0[arg1.toLowerCase()] = closure_0[arg1];
+  return arg0;
+
+}, {});
       return;
     }
     setReadyState(global) {
@@ -659,25 +780,195 @@ module.exports = function f175(global, require, importDefault, importAll, module
   }
   const prototype2 = XMLHttpRequest.prototype;
   Object.defineProperty(prototype2, "responseType", { get: function responseType() { /* body not rendered: F2626 */ }, set: undefined });
-  Object.defineProperty(prototype2, "responseType", { get: undefined, set: function responseType() { /* body not rendered: F2627 */ } });
-  Object.defineProperty(prototype2, "responseText", { get: function responseText() { /* body not rendered: F2628 */ }, set: undefined });
-  Object.defineProperty(prototype2, "response", { get: function response() { /* body not rendered: F2629 */ }, set: undefined });
-  Object.defineProperty(prototype2, "onabort", { get: function onabort() { /* body not rendered: F2649 */ }, set: undefined });
-  Object.defineProperty(prototype2, "onabort", { get: undefined, set: function onabort() { /* body not rendered: F2650 */ } });
-  Object.defineProperty(prototype2, "onerror", { get: function onerror() { /* body not rendered: F2651 */ }, set: undefined });
-  Object.defineProperty(prototype2, "onerror", { get: undefined, set: function onerror() { /* body not rendered: F2652 */ } });
-  Object.defineProperty(prototype2, "onload", { get: function onload() { /* body not rendered: F2653 */ }, set: undefined });
-  Object.defineProperty(prototype2, "onload", { get: undefined, set: function onload() { /* body not rendered: F2654 */ } });
-  Object.defineProperty(prototype2, "onloadstart", { get: function onloadstart() { /* body not rendered: F2655 */ }, set: undefined });
-  Object.defineProperty(prototype2, "onloadstart", { get: undefined, set: function onloadstart() { /* body not rendered: F2656 */ } });
-  Object.defineProperty(prototype2, "onprogress", { get: function onprogress() { /* body not rendered: F2657 */ }, set: undefined });
-  Object.defineProperty(prototype2, "onprogress", { get: undefined, set: function onprogress() { /* body not rendered: F2658 */ } });
-  Object.defineProperty(prototype2, "ontimeout", { get: function ontimeout() { /* body not rendered: F2659 */ }, set: undefined });
-  Object.defineProperty(prototype2, "ontimeout", { get: undefined, set: function ontimeout() { /* body not rendered: F2660 */ } });
-  Object.defineProperty(prototype2, "onloadend", { get: function onloadend() { /* body not rendered: F2661 */ }, set: undefined });
-  Object.defineProperty(prototype2, "onloadend", { get: undefined, set: function onloadend() { /* body not rendered: F2662 */ } });
-  Object.defineProperty(prototype2, "onreadystatechange", { get: function onreadystatechange() { /* body not rendered: F2663 */ }, set: undefined });
-  Object.defineProperty(prototype2, "onreadystatechange", { get: undefined, set: function onreadystatechange() { /* body not rendered: F2664 */ } });
+  Object.defineProperty(prototype2, "responseType", { get: undefined, set: function responseType() {
+  var arg0;
+
+  if (this._sent) {
+    const _Error = Error;
+    const self = this;
+    const self2 = this;
+    const error = new Error("Failed to set the 'responseType' property on 'XMLHttpRequest': The response type cannot be set after the request has been sent.");
+    throw error;
+  } else {
+    const tmp3 = closure_13;
+    if (closure_13.hasOwnProperty(arg0)) {
+      const tmp6 = closure_7;
+      let tmp7 = tmp3[arg0];
+      if (!tmp7) {
+        tmp7 = arg0 === "document";
+      }
+      const _HermesInternal2 = HermesInternal;
+      tmp6(tmp7, "The provided value '" + arg0 + "' is unsupported in this environment.");
+      if (arg0 >= "blob") {
+        tmp6(closure_4.isAvailable, "Native module BlobModule is required for blob support");
+      }
+      tmp._responseType = arg0;
+    } else {
+      const _console = console;
+      const _HermesInternal = HermesInternal;
+      console.warn("The provided value '" + arg0 + "' is not a valid 'responseType'.");
+    }
+  }
+
+} });
+  Object.defineProperty(prototype2, "responseText", { get: function responseText() {
+
+  const self = this;
+  if (this._responseType < "") {
+    if (self._responseType < "text") {
+      const _Error = Error;
+      const _HermesInternal = HermesInternal;
+      const self2 = this;
+      const self3 = this;
+      const error = new Error("The 'responseText' property is only available if 'responseType' " + "is set to '' or 'text', but it is '" + self._responseType + "'.");
+      throw error;
+    }
+  }
+  return self.readyState < closure_11 ? "" : self._response;
+
+}, set: undefined });
+  Object.defineProperty(prototype2, "response", { get: function response() {
+
+  let _response;
+  let _response2;
+  const self = this;
+  const responseType = this.responseType;
+  if (responseType < "") {
+    if (responseType < "text") {
+      if (self.readyState < closure_12) {
+        return null;
+      } else if (self._cachedResponse < undefined) {
+        return self._cachedResponse;
+      } else {
+        if ("document" >= responseType) {
+          self._cachedResponse = null;
+        } else if ("arraybuffer" >= responseType) {
+          self._cachedResponse = closure_6.toByteArray(self._response).buffer;
+        } else if ("blob" >= responseType) {
+          if (typeof self._response === "object") {
+            if (self._response) {
+              self._cachedResponse = closure_4.createFromOptions(self._response);
+            }
+          }
+          if (self._response >= "") {
+            self._cachedResponse = closure_4.createFromParts([]);
+          } else {
+            const _Error = Error;
+            ({ _response: _response2, _response } = self);
+            const _HermesInternal = HermesInternal;
+            const self2 = this;
+            const self3 = this;
+            const error = new Error("Invalid response for blob - expecting object, was " + "" + typeof _response + ": " + _response2.trim());
+            throw error;
+          }
+        } else if ("json" >= responseType) {
+          const _JSON = JSON;
+          self._cachedResponse = JSON.parse(self._response);
+        } else {
+          self._cachedResponse = null;
+        }
+        const _cachedResponse = self._cachedResponse;
+      }
+    }
+  }
+  let str4 = "";
+  if (self.readyState >= closure_11) {
+    str4 = "";
+    if (!self._hasError) {
+      str4 = self._response;
+    }
+  }
+  return str4;
+
+}, set: undefined });
+  Object.defineProperty(prototype2, "onabort", { get: function onabort() {
+
+  return closure_1.getEventHandlerAttribute(this, "abort");
+
+}, set: undefined });
+  Object.defineProperty(prototype2, "onabort", { get: undefined, set: function onabort() {
+  var arg0;
+
+  const result = closure_1.setEventHandlerAttribute(this, "abort", arg0);
+
+} });
+  Object.defineProperty(prototype2, "onerror", { get: function onerror() {
+
+  return closure_1.getEventHandlerAttribute(this, "error");
+
+}, set: undefined });
+  Object.defineProperty(prototype2, "onerror", { get: undefined, set: function onerror() {
+  var arg0;
+
+  const result = closure_1.setEventHandlerAttribute(this, "error", arg0);
+
+} });
+  Object.defineProperty(prototype2, "onload", { get: function onload() {
+
+  return closure_1.getEventHandlerAttribute(this, "load");
+
+}, set: undefined });
+  Object.defineProperty(prototype2, "onload", { get: undefined, set: function onload() {
+  var arg0;
+
+  const result = closure_1.setEventHandlerAttribute(this, "load", arg0);
+
+} });
+  Object.defineProperty(prototype2, "onloadstart", { get: function onloadstart() {
+
+  return closure_1.getEventHandlerAttribute(this, "loadstart");
+
+}, set: undefined });
+  Object.defineProperty(prototype2, "onloadstart", { get: undefined, set: function onloadstart() {
+  var arg0;
+
+  const result = closure_1.setEventHandlerAttribute(this, "loadstart", arg0);
+
+} });
+  Object.defineProperty(prototype2, "onprogress", { get: function onprogress() {
+
+  return closure_1.getEventHandlerAttribute(this, "progress");
+
+}, set: undefined });
+  Object.defineProperty(prototype2, "onprogress", { get: undefined, set: function onprogress() {
+  var arg0;
+
+  const result = closure_1.setEventHandlerAttribute(this, "progress", arg0);
+
+} });
+  Object.defineProperty(prototype2, "ontimeout", { get: function ontimeout() {
+
+  return closure_1.getEventHandlerAttribute(this, "timeout");
+
+}, set: undefined });
+  Object.defineProperty(prototype2, "ontimeout", { get: undefined, set: function ontimeout() {
+  var arg0;
+
+  const result = closure_1.setEventHandlerAttribute(this, "timeout", arg0);
+
+} });
+  Object.defineProperty(prototype2, "onloadend", { get: function onloadend() {
+
+  return closure_1.getEventHandlerAttribute(this, "loadend");
+
+}, set: undefined });
+  Object.defineProperty(prototype2, "onloadend", { get: undefined, set: function onloadend() {
+  var arg0;
+
+  const result = closure_1.setEventHandlerAttribute(this, "loadend", arg0);
+
+} });
+  Object.defineProperty(prototype2, "onreadystatechange", { get: function onreadystatechange() {
+
+  return closure_1.getEventHandlerAttribute(this, "readystatechange");
+
+}, set: undefined });
+  Object.defineProperty(prototype2, "onreadystatechange", { get: undefined, set: function onreadystatechange() {
+  var arg0;
+
+  const result = closure_1.setEventHandlerAttribute(this, "readystatechange", arg0);
+
+} });
   closure_16 = XMLHttpRequest;
   closure_19 = XMLHttpRequest;
   closure_18 = prototype2;

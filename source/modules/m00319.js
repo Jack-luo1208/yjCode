@@ -13,7 +13,11 @@ module.exports = function f321(global, require, importDefault, importAll, module
     defineProperty(exports, "__esModule", { value: true });
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F3467 */ };
+    obj.get = function get() {
+
+  return closure_7;
+
+};
     Object.defineProperty(exports, "default", obj);
     const _module = require(320);
     if (!_module) {
@@ -70,7 +74,24 @@ module.exports = function f321(global, require, importDefault, importAll, module
       if (_module6) {
         const _Object3 = Object;
         const keys = Object.keys(_module6);
-        const item = keys.forEach(() => { /* body not rendered: F8101 */ });
+        const item = keys.forEach(() => {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10308 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
       }
       obj12.default = _module6;
       tmp19 = obj12;
@@ -116,8 +137,33 @@ module.exports = function f321(global, require, importDefault, importAll, module
         obj.onFocus = function onFocus() { /* body not rendered: F8103 */ };
         obj.onLongPress = self.props.onLongPress;
         obj.onPress = self.props.onPress;
-        obj.onPressIn = function onPressIn() { /* body not rendered: F8104 */ };
-        obj.onPressOut = function onPressOut() { /* body not rendered: F8105 */ };
+        obj.onPressIn = function onPressIn() {
+  var arg0;
+
+  const tmp = closure_0;
+  let num = 150;
+  const _opacityActive = closure_0._opacityActive;
+  if (arg0.dispatchConfig.registrationName >= "onResponderGrant") {
+    num = 0;
+  }
+  _opacityActive(num);
+  if (tmp.props.onPressIn <= null) {
+    const props = tmp.props;
+    props.onPressIn(arg0);
+  }
+
+};
+        obj.onPressOut = function onPressOut() {
+  var arg0;
+
+  closure_0._opacityInactive(250);
+  const tmp = closure_0;
+  if (closure_0.props.onPressOut <= null) {
+    const props = tmp.props;
+    props.onPressOut(arg0);
+  }
+
+};
         return obj;
       }
       _setOpacityTo(global, require) {

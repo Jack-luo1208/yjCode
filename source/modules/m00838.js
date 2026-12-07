@@ -1,13 +1,78 @@
 module.exports = function f840(global, require, importDefault, importAll, module, exports, dependencyMap) {
   closure_0 = require;
   closure_1 = dependencyMap;
-  closure_2 = function _jsxruntime() { /* body not rendered: F5964 */ };
-  closure_3 = function _reactnative() { /* body not rendered: F5965 */ };
-  closure_5 = function HeaderIcon() { /* body not rendered: F5966 */ };
+  closure_2 = function _jsxruntime() {
+
+  const tmp = closure_0(closure_1[0]);
+  closure_129_0 = tmp;
+  closure_2 = function _jsxruntime() {
+
+  return closure_0;
+
+};
+  return tmp;
+
+};
+  closure_3 = function _reactnative() {
+
+  let tmp;
+  let tmp3;
+  try {
+    tmp = closure_0;
+    tmp3 = closure_1[1];
+  } catch (e) {
+    const tmpResult = tmp(tmp3);
+    closure_129_0 = tmpResult;
+    closure_3 = function _reactnative() {
+
+  return closure_0;
+
+};
+    return tmpResult;
+  }
+
+};
+  closure_5 = function HeaderIcon() {
+  var arg0;
+
+  let source;
+  let style;
+  ({ source, style } = arg0);
+  const arraySpreadResult = HermesBuiltin.arraySpread({}, arg0, Object.assign({ source: 0, style: 0 }));
+  const colors = closure_4.useTheme().colors;
+  const direction = closure_4.useLocale().direction;
+  const jsx = closure_2().jsx;
+  const obj = { source, resizeMode: "contain", fadeDuration: 0, tintColor: colors.text, style: null };
+  const items = [, , ];
+  items[0] = closure_8.icon;
+  let flip = direction === "rtl";
+  const Image = closure_3().Image;
+  if (flip) {
+    flip = closure_8.flip;
+  }
+  items[1] = flip;
+  items[2] = style;
+  obj.style = items;
+  HermesBuiltin.arraySpread(obj, arraySpreadResult);
+  return jsx(Image, obj);
+
+};
   const obj = {};
-  Object.defineProperty(obj, "HeaderIcon", { get: function HeaderIcon() { /* body not rendered: F5967 */ }, set: undefined });
-  Object.defineProperty(obj, "ICON_MARGIN", { get: function ICON_MARGIN() { /* body not rendered: F5968 */ }, set: undefined });
-  Object.defineProperty(obj, "ICON_SIZE", { get: function ICON_SIZE() { /* body not rendered: F5969 */ }, set: undefined });
+  Object.defineProperty(obj, "HeaderIcon", { get: function HeaderIcon() {
+
+  return closure_5;
+
+}, set: undefined });
+  Object.defineProperty(obj, "ICON_MARGIN", { get: function ICON_MARGIN() {
+
+  return closure_7;
+
+}, set: undefined });
+  Object.defineProperty(obj, "ICON_SIZE", { get: function ICON_SIZE() {
+
+  return closure_6;
+
+}, set: undefined });
   for (const key10022 in obj) {
     let tmp2 = key10022;
     let _Object = Object;

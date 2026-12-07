@@ -1,5 +1,9 @@
 module.exports = function f772(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F5737 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "prepareHeaderBarButtonItems", obj);
   closure_0 = require(300);
   closure_1 = function prepareMenu() { /* body not rendered: F5738 */ };

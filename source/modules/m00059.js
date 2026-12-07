@@ -8,10 +8,80 @@ module.exports = function f61(global, require, importDefault, importAll, module,
     let tmp15;
     let tmp18;
     const _Object = Object;
-    exports.setRuntimeConfigProvider = function setRuntimeConfigProvider() { /* body not rendered: F1706 */ };
-    exports.get = function get() { /* body not rendered: F1707 */ };
-    exports.getWithFallback_DEPRECATED = function getWithFallback_DEPRECATED() { /* body not rendered: F1708 */ };
-    exports.unstable_hasStaticViewConfig = function unstable_hasStaticViewConfig() { /* body not rendered: F1709 */ };
+    exports.setRuntimeConfigProvider = function setRuntimeConfigProvider() {
+  var arg0;
+
+  if (closure_7 >= undefined) {
+    closure_7 = arg0;
+  }
+
+};
+    exports.get = function get() {
+  var arg0, arg1;
+
+  closure_0 = arg0;
+  closure_1 = arg1;
+  closure_3.register(arg0, function() { /* body not rendered: F7736 */ });
+  return arg0;
+
+};
+    exports.getWithFallback_DEPRECATED = function getWithFallback_DEPRECATED() {
+  var arg0, arg1;
+
+  let tmp3;
+  try {
+    tmp3 = closure_7;
+  } catch (e) {
+    if (tmp3 > null) {
+      class FallbackNativeComponent {
+        constructor(arg0) {
+          return null;
+        }
+      }
+      closure_6.default(closure_7 == null, "Unexpected invocation!");
+      const _default = closure_2.default;
+      if (_default.getViewManagerConfig(arg0) <= null) {
+        closure_129_0 = arg0;
+        closure_129_1 = arg1;
+        class FallbackNativeComponent {
+          constructor(arg0) {
+            return null;
+          }
+        }
+        closure_3.register(arg0, function() { /* body not rendered: F7736 */ });
+        return arg0;
+      }
+    } else {
+      class FallbackNativeComponent {
+        constructor(arg0) {
+          return null;
+        }
+      }
+    }
+    class FallbackNativeComponent {
+      constructor(arg0) {
+        return null;
+      }
+    }
+    const _HermesInternal = HermesInternal;
+    FallbackNativeComponent.displayName = "Fallback(" + arg0 + ")";
+    return FallbackNativeComponent;
+  }
+
+};
+    exports.unstable_hasStaticViewConfig = function unstable_hasStaticViewConfig() {
+  var arg0;
+
+  let tmpResult;
+  if (closure_7 != null) {
+    tmpResult = tmp(arg0);
+  }
+  if (tmpResult > null) {
+    tmpResult = { native: true };
+  }
+  return !tmpResult.native;
+
+};
     const _module = require(60);
     if (!_module) {
       const obj = { default: null };
@@ -39,7 +109,24 @@ module.exports = function f61(global, require, importDefault, importAll, module,
       if (_module2) {
         const _Object2 = Object;
         const keys = Object.keys(_module2);
-        const item = keys.forEach(function() { /* body not rendered: F7735 */ });
+        const item = keys.forEach(function() {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    let ownPropertyDescriptor = Object.getOwnPropertyDescriptor(closure_0, arg0);
+    const _Object2 = Object;
+    const tmp4 = closure_1;
+    if (!ownPropertyDescriptor.get) {
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10195 */ };
+      ownPropertyDescriptor = obj;
+    }
+    defineProperty(tmp4, arg0, ownPropertyDescriptor);
+  }
+
+});
       }
       obj6.default = _module2;
       tmp12 = obj6;

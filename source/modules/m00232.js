@@ -7,7 +7,11 @@ module.exports = function f234(global, require, importDefault, importAll, module
     defineProperty(exports, "__esModule", { value: true });
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F2951 */ };
+    obj.get = function get() {
+
+  return closure_0;
+
+};
     Object.defineProperty(exports, "RootTagContext", obj);
     exports.createRootTag = function createRootTag() { /* body not rendered: F2950 */ };
     closure_0 = require(50).createContext(0);

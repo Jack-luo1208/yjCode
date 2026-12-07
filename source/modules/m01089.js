@@ -1,5 +1,9 @@
 module.exports = function f1091(global, require, importDefault, importAll, module, exports, dependencyMap) {
-  const obj = { enumerable: true, get() { /* body not rendered: F7193 */ } };
+  const obj = { enumerable: true, get() {
+
+  return closure_0;
+
+} };
   Object.defineProperty(exports, "Stack", obj);
   const _module = require(1090);
   const _module1 = require(1093);

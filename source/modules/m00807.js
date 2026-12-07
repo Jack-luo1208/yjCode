@@ -8,32 +8,136 @@ module.exports = function f809(global, require, importDefault, importAll, module
     let tmp14;
     let tmp16;
     const obj = {};
-    Object.defineProperty(obj, "Assets", { get: function Assets() { /* body not rendered: F5831 */ }, set: undefined });
-    Object.defineProperty(obj, "Background", { get: function Background() { /* body not rendered: F5832 */ }, set: undefined });
-    Object.defineProperty(obj, "Badge", { get: function Badge() { /* body not rendered: F5833 */ }, set: undefined });
-    Object.defineProperty(obj, "Button", { get: function Button() { /* body not rendered: F5834 */ }, set: undefined });
-    Object.defineProperty(obj, "Header", { get: function Header() { /* body not rendered: F5835 */ }, set: undefined });
-    Object.defineProperty(obj, "HeaderBackButton", { get: function HeaderBackButton() { /* body not rendered: F5836 */ }, set: undefined });
-    Object.defineProperty(obj, "HeaderBackContext", { get: function HeaderBackContext() { /* body not rendered: F5837 */ }, set: undefined });
-    Object.defineProperty(obj, "HeaderBackground", { get: function HeaderBackground() { /* body not rendered: F5838 */ }, set: undefined });
-    Object.defineProperty(obj, "HeaderButton", { get: function HeaderButton() { /* body not rendered: F5839 */ }, set: undefined });
-    Object.defineProperty(obj, "HeaderHeightContext", { get: function HeaderHeightContext() { /* body not rendered: F5840 */ }, set: undefined });
-    Object.defineProperty(obj, "HeaderShownContext", { get: function HeaderShownContext() { /* body not rendered: F5841 */ }, set: undefined });
-    Object.defineProperty(obj, "HeaderTitle", { get: function HeaderTitle() { /* body not rendered: F5842 */ }, set: undefined });
-    Object.defineProperty(obj, "Label", { get: function Label() { /* body not rendered: F5843 */ }, set: undefined });
-    Object.defineProperty(obj, "Lazy", { get: function Lazy() { /* body not rendered: F5844 */ }, set: undefined });
-    Object.defineProperty(obj, "MissingIcon", { get: function MissingIcon() { /* body not rendered: F5845 */ }, set: undefined });
-    Object.defineProperty(obj, "PlatformPressable", { get: function PlatformPressable() { /* body not rendered: F5846 */ }, set: undefined });
-    Object.defineProperty(obj, "ResourceSavingView", { get: function ResourceSavingView() { /* body not rendered: F5847 */ }, set: undefined });
-    Object.defineProperty(obj, "SafeAreaProviderCompat", { get: function SafeAreaProviderCompat() { /* body not rendered: F5848 */ }, set: undefined });
-    Object.defineProperty(obj, "Screen", { get: function Screen() { /* body not rendered: F5849 */ }, set: undefined });
-    Object.defineProperty(obj, "Text", { get: function Text() { /* body not rendered: F5850 */ }, set: undefined });
-    Object.defineProperty(obj, "getDefaultHeaderHeight", { get: function getDefaultHeaderHeight() { /* body not rendered: F5851 */ }, set: undefined });
-    Object.defineProperty(obj, "getDefaultSidebarWidth", { get: function getDefaultSidebarWidth() { /* body not rendered: F5852 */ }, set: undefined });
-    Object.defineProperty(obj, "getHeaderTitle", { get: function getHeaderTitle() { /* body not rendered: F5853 */ }, set: undefined });
-    Object.defineProperty(obj, "getLabel", { get: function getLabel() { /* body not rendered: F5854 */ }, set: undefined });
-    Object.defineProperty(obj, "useFrameSize", { get: function useFrameSize() { /* body not rendered: F5855 */ }, set: undefined });
-    Object.defineProperty(obj, "useHeaderHeight", { get: function useHeaderHeight() { /* body not rendered: F5856 */ }, set: undefined });
+    Object.defineProperty(obj, "Assets", { get: function Assets() {
+
+  return closure_25;
+
+}, set: undefined });
+    Object.defineProperty(obj, "Background", { get: function Background() {
+
+  return closure_0.Background;
+
+}, set: undefined });
+    Object.defineProperty(obj, "Badge", { get: function Badge() {
+
+  return closure_1.Badge;
+
+}, set: undefined });
+    Object.defineProperty(obj, "Button", { get: function Button() {
+
+  return closure_2.Button;
+
+}, set: undefined });
+    Object.defineProperty(obj, "Header", { get: function Header() {
+
+  return closure_6.Header;
+
+}, set: undefined });
+    Object.defineProperty(obj, "HeaderBackButton", { get: function HeaderBackButton() {
+
+  return closure_7.HeaderBackButton;
+
+}, set: undefined });
+    Object.defineProperty(obj, "HeaderBackContext", { get: function HeaderBackContext() {
+
+  return closure_8.HeaderBackContext;
+
+}, set: undefined });
+    Object.defineProperty(obj, "HeaderBackground", { get: function HeaderBackground() {
+
+  return closure_9.HeaderBackground;
+
+}, set: undefined });
+    Object.defineProperty(obj, "HeaderButton", { get: function HeaderButton() {
+
+  return closure_10.HeaderButton;
+
+}, set: undefined });
+    Object.defineProperty(obj, "HeaderHeightContext", { get: function HeaderHeightContext() {
+
+  return closure_11.HeaderHeightContext;
+
+}, set: undefined });
+    Object.defineProperty(obj, "HeaderShownContext", { get: function HeaderShownContext() {
+
+  return closure_12.HeaderShownContext;
+
+}, set: undefined });
+    Object.defineProperty(obj, "HeaderTitle", { get: function HeaderTitle() {
+
+  return closure_13.HeaderTitle;
+
+}, set: undefined });
+    Object.defineProperty(obj, "Label", { get: function Label() {
+
+  return closure_16.Label;
+
+}, set: undefined });
+    Object.defineProperty(obj, "Lazy", { get: function Lazy() {
+
+  return closure_17.Lazy;
+
+}, set: undefined });
+    Object.defineProperty(obj, "MissingIcon", { get: function MissingIcon() {
+
+  return closure_18.MissingIcon;
+
+}, set: undefined });
+    Object.defineProperty(obj, "PlatformPressable", { get: function PlatformPressable() {
+
+  return closure_19.PlatformPressable;
+
+}, set: undefined });
+    Object.defineProperty(obj, "ResourceSavingView", { get: function ResourceSavingView() {
+
+  return closure_20.ResourceSavingView;
+
+}, set: undefined });
+    Object.defineProperty(obj, "SafeAreaProviderCompat", { get: function SafeAreaProviderCompat() {
+
+  return closure_21.SafeAreaProviderCompat;
+
+}, set: undefined });
+    Object.defineProperty(obj, "Screen", { get: function Screen() {
+
+  return closure_22.Screen;
+
+}, set: undefined });
+    Object.defineProperty(obj, "Text", { get: function Text() {
+
+  return closure_23.Text;
+
+}, set: undefined });
+    Object.defineProperty(obj, "getDefaultHeaderHeight", { get: function getDefaultHeaderHeight() {
+
+  return closure_4.getDefaultHeaderHeight;
+
+}, set: undefined });
+    Object.defineProperty(obj, "getDefaultSidebarWidth", { get: function getDefaultSidebarWidth() {
+
+  return closure_3.getDefaultSidebarWidth;
+
+}, set: undefined });
+    Object.defineProperty(obj, "getHeaderTitle", { get: function getHeaderTitle() {
+
+  return closure_5.getHeaderTitle;
+
+}, set: undefined });
+    Object.defineProperty(obj, "getLabel", { get: function getLabel() {
+
+  return closure_15.getLabel;
+
+}, set: undefined });
+    Object.defineProperty(obj, "useFrameSize", { get: function useFrameSize() {
+
+  return closure_24.useFrameSize;
+
+}, set: undefined });
+    Object.defineProperty(obj, "useHeaderHeight", { get: function useHeaderHeight() {
+
+  return closure_14.useHeaderHeight;
+
+}, set: undefined });
     for (const key10063 in obj) {
       let tmp19 = key10063;
       let _Object3 = Object;
@@ -113,7 +217,23 @@ module.exports = function f809(global, require, importDefault, importAll, module
     closure_129_1 = exports;
     const _Object2 = Object;
     const keys = Object.keys(_module5);
-    const item = keys.forEach(() => { /* body not rendered: F9045 */ });
+    const item = keys.forEach(() => {
+  var arg0;
+
+  closure_0 = arg0;
+  if (arg0 < "default") {
+    const _Object = Object;
+    const call = hasOwnProperty.call;
+    const tmp3 = closure_1;
+    if (!(tmp == call ? hasOwnProperty(arg0) : call(tmp3, arg0))) {
+      const _Object2 = Object;
+      const obj = { enumerable: true, get: null };
+      obj.get = function get() { /* body not rendered: F10692 */ };
+      Object.defineProperty(tmp3, arg0, obj);
+    }
+  }
+
+});
     const items = [, , , , ];
     items[0] = tmp10.default;
     items[1] = tmp8.default;

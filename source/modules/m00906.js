@@ -2,8 +2,16 @@ module.exports = function f908(global, require, importDefault, importAll, module
   closure_0 = function abandonLoaderPath() { /* body not rendered: F6293 */ };
   closure_1 = function scheduleAbandonLoaderPath() { /* body not rendered: F6294 */ };
   const obj = {};
-  Object.defineProperty(obj, "abandonLoaderPath", { get: function abandonLoaderPath() { /* body not rendered: F6295 */ }, set: undefined });
-  Object.defineProperty(obj, "scheduleAbandonLoaderPath", { get: function scheduleAbandonLoaderPath() { /* body not rendered: F6296 */ }, set: undefined });
+  Object.defineProperty(obj, "abandonLoaderPath", { get: function abandonLoaderPath() {
+
+  return closure_0;
+
+}, set: undefined });
+  Object.defineProperty(obj, "scheduleAbandonLoaderPath", { get: function scheduleAbandonLoaderPath() {
+
+  return closure_1;
+
+}, set: undefined });
   for (const key10017 in obj) {
     let tmp2 = key10017;
     let _Object = Object;

@@ -1,0 +1,32 @@
+module.exports = function f923(global, require, importDefault, importAll, module, exports, dependencyMap) {
+  closure_0 = require;
+  closure_1 = dependencyMap;
+  closure_2 = function _jsxruntime() { /* body not rendered: F6363 */ };
+  closure_3 = function _react() { /* body not rendered: F6364 */ };
+  closure_4 = function _reactnative() { /* body not rendered: F6365 */ };
+  closure_5 = function _reactnativesafeareacontext() { /* body not rendered: F6366 */ };
+  closure_12 = function _getRequireWildcardCache() { /* body not rendered: F6367 */ };
+  closure_20 = function BottomTabView() { /* body not rendered: F6368 */ };
+  const obj = { enumerable: true, get() { /* body not rendered: F6369 */ } };
+  Object.defineProperty(exports, "BottomTabView", obj);
+  closure_6 = require(807);
+  const _module = require(914);
+  closure_7 = require(917);
+  closure_8 = require(922);
+  closure_9 = require(923);
+  closure_10 = require(916);
+  closure_11 = require(924);
+  closure_13 = 0;
+  closure_14 = 1;
+  closure_15 = 2;
+  const obj1 = { fade: _module.FadeTransition, shift: _module.ShiftTransition, none: null };
+  const obj4 = { sceneStyleInterpolator: "type", transitionSpec: "mark" };
+  obj4.transitionSpec = { animation: "timing", config: { duration: 0 } };
+  obj1.none = obj4;
+  closure_16 = obj1;
+  closure_17 = closure_4().Platform.OS !== "web";
+  closure_18 = function hasAnimation() { /* body not rendered: F6370 */ };
+  closure_19 = function renderTabBarDefault() { /* body not rendered: F6371 */ };
+  const StyleSheet = closure_4().StyleSheet;
+  closure_21 = StyleSheet.create({ screens: { flex: 1, overflow: "hidden" } });
+}

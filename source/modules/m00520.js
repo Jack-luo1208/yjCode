@@ -1,7 +1,23 @@
 module.exports = function f522(global, require, importDefault, importAll, module, exports, dependencyMap) {
   let tmp4;
-  closure_2 = function useAnimatedColor() { /* body not rendered: F4495 */ };
-  const obj = { enumerable: true, get() { /* body not rendered: F4496 */ } };
+  closure_2 = function useAnimatedColor() {
+  var arg0, arg1;
+
+  const ref = closure_1.useRef(null);
+  if (ref.current > null) {
+    const self = this;
+    const self2 = this;
+    const color = new closure_0.default.Color(arg0, arg1);
+    ref.current = color;
+  }
+  return ref.current;
+
+};
+  const obj = { enumerable: true, get() {
+
+  return closure_2;
+
+} };
   Object.defineProperty(exports, "default", obj);
   const _module = require(320);
   if (!_module) {

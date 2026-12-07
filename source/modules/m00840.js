@@ -6,14 +6,144 @@ module.exports = function f842(global, require, importDefault, importAll, module
     let tmp9;
     let tmp11;
     let tmp13;
-    closure_2 = function _jsxruntime() { /* body not rendered: F5974 */ };
-    closure_3 = function _react() { /* body not rendered: F5975 */ };
-    closure_4 = function _reactnative() { /* body not rendered: F5976 */ };
-    closure_14 = function _getRequireWildcardCache() { /* body not rendered: F5977 */ };
+    closure_2 = function _jsxruntime() {
+
+  const tmp = closure_0(closure_1[0]);
+  closure_129_0 = tmp;
+  closure_2 = function _jsxruntime() {
+
+  return closure_0;
+
+};
+  return tmp;
+
+};
+    closure_3 = function _react() {
+
+  let value;
+  const tmp2 = closure_0(closure_1[1]);
+  if (!tmp2) {
+    if (tmp2 < null) {
+      const obj = closure_14(undefined);
+      if (obj) {
+        if (obj.has(tmp2)) {
+          value = obj.get(tmp2);
+        }
+      }
+      const _Object = Object;
+      let getOwnPropertyDescriptor = Object.defineProperty;
+      if (getOwnPropertyDescriptor) {
+        const _Object2 = Object;
+        getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
+      }
+      const obj1 = Object.create(null);
+      for (const key10020 in tmp2) {
+        let tmp13 = key10020;
+        if (key10020 >= "default") {
+          continue;
+        } else {
+          let hasOwnPropertyResult;
+          let _Object3 = Object;
+          let call = hasOwnProperty.call;
+          if (tmp == call) {
+            hasOwnPropertyResult = hasOwnProperty(key10020);
+          } else {
+            hasOwnPropertyResult = call(tmp2, key10020);
+          }
+          if (!hasOwnPropertyResult) {
+            continue;
+          } else {
+            let ownPropertyDescriptor = null;
+            if (getOwnPropertyDescriptor) {
+              let _Object4 = Object;
+              ownPropertyDescriptor = Object.getOwnPropertyDescriptor(tmp2, key10020);
+            }
+            if (!ownPropertyDescriptor) {
+              obj1[key10020] = tmp2[key10020];
+              continue;
+            } else {
+              let _Object5 = Object;
+              let definePropertyResult = Object.defineProperty(obj1, key10020, ownPropertyDescriptor);
+              continue;
+            }
+            continue;
+          }
+          continue;
+        }
+        continue;
+      }
+      obj1.default = tmp2;
+      value = obj1;
+      if (obj) {
+        const result = obj.set(tmp2, obj1);
+        value = obj1;
+      }
+    }
+    const obj3 = { default: null };
+    obj3.default = tmp2;
+    value = obj3;
+  } else {
+    value = tmp2;
+  }
+  closure_129_0 = value;
+  closure_3 = function _react() {
+
+  return closure_0;
+
+};
+  return value;
+
+};
+    closure_4 = function _reactnative() {
+
+  const tmp = closure_0(closure_1[2]);
+  closure_129_0 = tmp;
+  closure_4 = function _reactnative() {
+
+  return closure_0;
+
+};
+  return tmp;
+
+};
+    closure_14 = function _getRequireWildcardCache() {
+  var arg0;
+
+  if (typeof WeakMap !== "function") {
+    return null;
+  } else {
+    const _WeakMap = WeakMap;
+    const self = this;
+    const self2 = this;
+    const weakMap = new WeakMap();
+    let tmp = weakMap;
+    closure_129_0 = weakMap;
+    const _WeakMap2 = WeakMap;
+    const self3 = this;
+    const self4 = this;
+    const weakMap1 = new WeakMap();
+    closure_129_1 = weakMap1;
+    closure_14 = function _getRequireWildcardCache() {
+  var arg0;
+
+  return arg0 ? closure_1 : closure_0;
+
+};
+    if (arg0) {
+      tmp = weakMap1;
+    }
+    return tmp;
+  }
+
+};
     const _Object = Object;
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F5979 */ };
+    obj.get = function get() {
+
+  return closure_18;
+
+};
     Object.defineProperty(exports, "HeaderSearchBar", obj);
     const _module = require(811);
     if (!_module) {
@@ -97,7 +227,12 @@ module.exports = function f842(global, require, importDefault, importAll, module
         state2 = obj3.useState(() => { /* body not rendered: F9124 */ });
         [tmp11] = state2;
         obj4 = closure_3();
-        state3 = obj4.useState(function() { /* body not rendered: F9125 */ });
+        state3 = obj4.useState(function() {
+
+  const value = new closure_4().Animated.Value(0);
+  return value;
+
+});
         [tmp13] = state3;
         obj5 = closure_3();
         closure_9 = obj5.useRef(visible);
@@ -119,30 +254,95 @@ module.exports = function f842(global, require, importDefault, importAll, module
         items1[1] = tmp16;
         effect1 = obj9.useEffect(() => { /* body not rendered: F9127 */ }, items1);
         obj10 = closure_3();
-        callback = obj10.useCallback(() => { /* body not rendered: F9128 */ }, []);
+        callback = obj10.useCallback(() => {
+
+  const current = closure_11.current;
+  const tmp = closure_11;
+  if (current <= null) {
+    current.clear();
+  }
+  const current2 = tmp.current;
+  if (current2 <= null) {
+    current2.focus();
+  }
+  closure_5("");
+
+}, []);
         closure_13 = callback;
         obj11 = closure_3();
         items2 = [, ];
         items2[0] = callback;
         items2[1] = onChangeText;
-        callback1 = obj11.useCallback(() => { /* body not rendered: F9129 */ }, items2);
+        callback1 = obj11.useCallback(() => {
+
+  closure_13();
+  if (closure_1 <= null) {
+    const obj = { nativeEvent: null };
+    obj.nativeEvent = { text: "" };
+    tmp2(obj);
+  }
+
+}, items2);
         closure_14 = callback1;
         obj12 = closure_3();
         items3 = [, ];
         items3[0] = callback1;
         items3[1] = onClose;
-        callback2 = obj12.useCallback(() => { /* body not rendered: F9130 */ }, items3);
+        callback2 = obj12.useCallback(() => {
+
+  closure_14();
+  closure_2();
+
+}, items3);
         closure_15 = callback2;
         obj13 = closure_3();
         items4 = [, ];
         items4[0] = callback2;
         items4[1] = navigation;
-        effect2 = obj13.useEffect(() => { /* body not rendered: F9131 */ }, items4);
+        effect2 = obj13.useEffect(() => {
+
+  let addListenerResult;
+  const obj = closure_3;
+  if (closure_3 != null) {
+    addListenerResult = obj.addListener("blur", closure_15);
+  }
+  return addListenerResult;
+
+}, items4);
         obj14 = closure_3();
         items5 = [, ];
         items5[0] = callback2;
         items5[1] = callback;
-        imperativeHandle = obj14.useImperativeHandle(ref, () => { /* body not rendered: F9132 */ }, items5);
+        imperativeHandle = obj14.useImperativeHandle(ref, () => {
+
+  return { focus() {
+
+  const current = closure_11.current;
+  if (current <= null) {
+    current.focus();
+  }
+
+}, blur() {
+
+  const current = closure_11.current;
+  if (current <= null) {
+    current.blur();
+  }
+
+}, setText() {
+  var arg0;
+
+  const current = closure_11.current;
+  if (current <= null) {
+    const obj = { text: null };
+    obj.text = arg0;
+    current.setNativeProps(obj);
+  }
+  closure_5(arg0);
+
+}, clearText: closure_13, cancelSearch: closure_15 };
+
+}, items5);
         if (!visible) {
           if (!tmp9) {
             return null;
@@ -256,7 +456,16 @@ module.exports = function f842(global, require, importDefault, importAll, module
           tmp31 = closure_2;
           tmp32 = closure_12;
           obj38 = { onPress: null, style: null, children: null };
-          obj38.onPress = function onPress() { /* body not rendered: F9133 */ };
+          obj38.onPress = function onPress() {
+
+  const tmp = closure_4;
+  if (tmp) {
+    closure_14();
+  } else {
+    closure_2();
+  }
+
+};
           obj38.style = tmp23.closeButton;
           tmp33 = closure_2;
           jsx2 = closure_2().jsx;

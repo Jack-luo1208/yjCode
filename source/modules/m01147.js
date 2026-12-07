@@ -7,11 +7,19 @@ module.exports = function f1149(global, require, importDefault, importAll, modul
     defineProperty(exports, "__esModule", { value: true });
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F7495 */ };
+    obj.get = function get() {
+
+  return closure_1;
+
+};
     Object.defineProperty(exports, "default", obj);
     const _Object3 = Object;
     const obj1 = { enumerable: true, get: null };
-    obj1.get = function get() { /* body not rendered: F7496 */ };
+    obj1.get = function get() {
+
+  return closure_0;
+
+};
     Object.defineProperty(exports, "clipboardEventName", obj1);
     closure_0 = "onClipboardChanged";
     closure_1 = require(256).requireNativeModule("ExpoClipboard");

@@ -12,6 +12,10 @@ module.exports = function f156(global, require, importDefault, importAll, module
     }
   }
   if (!hasPromiseResult) {
-    polyfillGlobal("Promise", () => { /* body not rendered: F2527 */ });
+    polyfillGlobal("Promise", () => {
+
+  return closure_0(closure_1[1]).default;
+
+});
   }
 }

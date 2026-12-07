@@ -7,11 +7,19 @@ module.exports = function f151(global, require, importDefault, importAll, module
     defineProperty(exports, "__esModule", { value: true });
     const _Object2 = Object;
     const obj = { enumerable: true, get: null };
-    obj.get = function get() { /* body not rendered: F2477 */ };
+    obj.get = function get() {
+
+  return closure_0;
+
+};
     Object.defineProperty(exports, "PerformanceResourceTiming", obj);
     const _Object3 = Object;
     const obj1 = { enumerable: true, get: null };
-    obj1.get = function get() { /* body not rendered: F2478 */ };
+    obj1.get = function get() {
+
+  return closure_1;
+
+};
     Object.defineProperty(exports, "PerformanceResourceTiming_public", obj1);
     const PerformanceEntry = require(145).PerformanceEntry;
     closure_2 = _fetchStart;
@@ -71,16 +79,56 @@ module.exports = function f151(global, require, importDefault, importAll, module
       }
     }
     const prototype = PerformanceResourceTiming.prototype;
-    Object.defineProperty(prototype, "fetchStart", { get: function fetchStart() { /* body not rendered: F2480 */ }, set: undefined });
-    Object.defineProperty(prototype, "requestStart", { get: function requestStart() { /* body not rendered: F2481 */ }, set: undefined });
-    Object.defineProperty(prototype, "connectStart", { get: function connectStart() { /* body not rendered: F2482 */ }, set: undefined });
-    Object.defineProperty(prototype, "connectEnd", { get: function connectEnd() { /* body not rendered: F2483 */ }, set: undefined });
-    Object.defineProperty(prototype, "responseStart", { get: function responseStart() { /* body not rendered: F2484 */ }, set: undefined });
-    Object.defineProperty(prototype, "responseEnd", { get: function responseEnd() { /* body not rendered: F2485 */ }, set: undefined });
-    Object.defineProperty(prototype, "responseStatus", { get: function responseStatus() { /* body not rendered: F2486 */ }, set: undefined });
-    Object.defineProperty(prototype, "contentType", { get: function contentType() { /* body not rendered: F2487 */ }, set: undefined });
-    Object.defineProperty(prototype, "encodedBodySize", { get: function encodedBodySize() { /* body not rendered: F2488 */ }, set: undefined });
-    Object.defineProperty(prototype, "decodedBodySize", { get: function decodedBodySize() { /* body not rendered: F2489 */ }, set: undefined });
+    Object.defineProperty(prototype, "fetchStart", { get: function fetchStart() {
+
+  return this[closure_2];
+
+}, set: undefined });
+    Object.defineProperty(prototype, "requestStart", { get: function requestStart() {
+
+  return this[closure_3];
+
+}, set: undefined });
+    Object.defineProperty(prototype, "connectStart", { get: function connectStart() {
+
+  return this[closure_4];
+
+}, set: undefined });
+    Object.defineProperty(prototype, "connectEnd", { get: function connectEnd() {
+
+  return this[closure_5];
+
+}, set: undefined });
+    Object.defineProperty(prototype, "responseStart", { get: function responseStart() {
+
+  return this[closure_6];
+
+}, set: undefined });
+    Object.defineProperty(prototype, "responseEnd", { get: function responseEnd() {
+
+  return this[closure_7];
+
+}, set: undefined });
+    Object.defineProperty(prototype, "responseStatus", { get: function responseStatus() {
+
+  return this[closure_8];
+
+}, set: undefined });
+    Object.defineProperty(prototype, "contentType", { get: function contentType() {
+
+  return this[closure_9];
+
+}, set: undefined });
+    Object.defineProperty(prototype, "encodedBodySize", { get: function encodedBodySize() {
+
+  return this[closure_10];
+
+}, set: undefined });
+    Object.defineProperty(prototype, "decodedBodySize", { get: function decodedBodySize() {
+
+  return this[closure_11];
+
+}, set: undefined });
     closure_13 = PerformanceResourceTiming;
     closure_12 = prototype;
     closure_0 = PerformanceResourceTiming;

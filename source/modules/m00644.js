@@ -2,8 +2,16 @@ module.exports = function f646(global, require, importDefault, importAll, module
   closure_4 = function extendRouter() { /* body not rendered: F5076 */ };
   closure_5 = function extendRouterActions() { /* body not rendered: F5077 */ };
   const obj = {};
-  Object.defineProperty(obj, "extendRouter", { get: function extendRouter() { /* body not rendered: F5078 */ }, set: undefined });
-  Object.defineProperty(obj, "extendRouterActions", { get: function extendRouterActions() { /* body not rendered: F5079 */ }, set: undefined });
+  Object.defineProperty(obj, "extendRouter", { get: function extendRouter() {
+
+  return closure_4;
+
+}, set: undefined });
+  Object.defineProperty(obj, "extendRouterActions", { get: function extendRouterActions() {
+
+  return closure_5;
+
+}, set: undefined });
   for (const key10017 in obj) {
     let tmp2 = key10017;
     let _Object = Object;

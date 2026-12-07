@@ -1,7 +1,18 @@
 module.exports = function f953(global, require, importDefault, importAll, module, exports, dependencyMap) {
   const obj = {};
-  Object.defineProperty(obj, "StackRouter", { get: function StackRouter() { /* body not rendered: F6488 */ }, set: undefined });
-  Object.defineProperty(obj, "stackRouterOverride", { get: function stackRouterOverride() { /* body not rendered: F6489 */ }, set: undefined });
+  Object.defineProperty(obj, "StackRouter", { get: function StackRouter() {
+
+  return closure_11;
+
+}, set: undefined });
+  Object.defineProperty(obj, "stackRouterOverride", { get: function stackRouterOverride() {
+
+  try {
+  } catch (e) {
+    return closure_10;
+  }
+
+}, set: undefined });
   for (const key10015 in obj) {
     let tmp2 = key10015;
     let _Object = Object;
@@ -23,5 +34,15 @@ module.exports = function f953(global, require, importDefault, importAll, module
   closure_8 = function getPreviewKey() { /* body not rendered: F6490 */ };
   closure_9 = function getZoomTransitionIdFromAction() { /* body not rendered: F6491 */ };
   closure_10 = function stackRouterOverride() { /* body not rendered: F6492 */ };
-  closure_11 = _module.extendRouter(_module.StackRouter, () => { /* body not rendered: F6493 */ });
+  closure_11 = _module.extendRouter(_module.StackRouter, () => {
+  var arg0;
+
+  const baseRouter = arg0.baseRouter;
+  if (typeof closure_10 !== "function") {
+    const merged = Object.assign();
+  }
+  closure_0 = baseRouter;
+  return { getStateForAction() { /* body not rendered: F9401 */ } };
+
+});
 }
