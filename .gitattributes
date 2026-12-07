@@ -2,3 +2,4 @@
 # file shows as fully rewritten on checkout.
 decompiled/** text eol=lf
 *.py text eol=lf
+tools/hermes-decomp/bin/*.exe binary
