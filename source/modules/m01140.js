@@ -1,0 +1,19 @@
+module.exports = function f1142(global, require, importDefault, importAll, module, exports, dependencyMap) {
+  closure_0 = function errorOnLegacyMethodUse() { /* body not rendered: F7420 */ };
+  exports.getInfoAsync = function getInfoAsync() { /* body not rendered: F7421 */ };
+  exports.readAsStringAsync = function readAsStringAsync() { /* body not rendered: F7422 */ };
+  exports.getContentUriAsync = function getContentUriAsync() { /* body not rendered: F7423 */ };
+  exports.writeAsStringAsync = function writeAsStringAsync() { /* body not rendered: F7424 */ };
+  exports.deleteAsync = function deleteAsync() { /* body not rendered: F7425 */ };
+  exports.deleteLegacyDocumentDirectoryAndroid = function deleteLegacyDocumentDirectoryAndroid() { /* body not rendered: F7426 */ };
+  exports.moveAsync = function moveAsync() { /* body not rendered: F7427 */ };
+  exports.copyAsync = function copyAsync() { /* body not rendered: F7428 */ };
+  exports.makeDirectoryAsync = function makeDirectoryAsync() { /* body not rendered: F7429 */ };
+  exports.readDirectoryAsync = function readDirectoryAsync() { /* body not rendered: F7430 */ };
+  exports.getFreeDiskStorageAsync = function getFreeDiskStorageAsync() { /* body not rendered: F7431 */ };
+  exports.getTotalDiskCapacityAsync = function getTotalDiskCapacityAsync() { /* body not rendered: F7432 */ };
+  exports.downloadAsync = function downloadAsync() { /* body not rendered: F7433 */ };
+  exports.uploadAsync = function uploadAsync() { /* body not rendered: F7434 */ };
+  exports.createDownloadResumable = function createDownloadResumable() { /* body not rendered: F7435 */ };
+  exports.createUploadTask = function createUploadTask() { /* body not rendered: F7436 */ };
+}

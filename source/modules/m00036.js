@@ -1,0 +1,16 @@
+module.exports = function f38(global, require, importDefault, importAll, module, exports, dependencyMap) {
+  let defineProperty;
+  try {
+    const _Object = Object;
+    defineProperty = Object.defineProperty;
+  } catch (e) {
+    defineProperty(exports, "__esModule", { value: true });
+    exports.createReactNativeDocumentElementInstanceHandle = function createReactNativeDocumentElementInstanceHandle() { /* body not rendered: F1547 */ };
+    exports.getNativeElementReferenceFromReactNativeDocumentElementInstanceHandle = function getNativeElementReferenceFromReactNativeDocumentElementInstanceHandle() { /* body not rendered: F1548 */ };
+    exports.setNativeElementReferenceForReactNativeDocumentElementInstanceHandle = function setNativeElementReferenceForReactNativeDocumentElementInstanceHandle() { /* body not rendered: F1549 */ };
+    exports.getPublicInstanceFromReactNativeDocumentElementInstanceHandle = function getPublicInstanceFromReactNativeDocumentElementInstanceHandle() { /* body not rendered: F1550 */ };
+    exports.setPublicInstanceForReactNativeDocumentElementInstanceHandle = function setPublicInstanceForReactNativeDocumentElementInstanceHandle() { /* body not rendered: F1551 */ };
+    exports.isReactNativeDocumentElementInstanceHandle = function isReactNativeDocumentElementInstanceHandle() { /* body not rendered: F1552 */ };
+    closure_0 = function ReactNativeDocumentElementInstanceHandleImpl() { /* body not rendered: F1553 */ };
+  }
+}

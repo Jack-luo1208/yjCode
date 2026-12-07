@@ -1,0 +1,12 @@
+module.exports = function f288(global, require, importDefault, importAll, module, exports, dependencyMap) {
+  exports.VOID = -1;
+  exports.PRIMITIVE = 0;
+  exports.ARRAY = 1;
+  exports.OBJECT = 2;
+  exports.DATE = 3;
+  exports.REGEXP = 4;
+  exports.MAP = 5;
+  exports.SET = 6;
+  exports.ERROR = 7;
+  exports.BIGINT = 8;
+}

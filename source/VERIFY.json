@@ -1,0 +1,430 @@
+{
+ "total": 1178,
+ "loaded": 916,
+ "failed": {
+  "TypeError: Cannot read properties of undefined (reading": {
+   "count": 95,
+   "examples": [
+    "m00023",
+    "m00150",
+    "m00223",
+    "m00306",
+    "m00330",
+    "m00364",
+    "m00365",
+    "m00414",
+    "m00458",
+    "m00461",
+    "m00462",
+    "m00470"
+   ]
+  },
+  "TypeError: Class extends value undefined is not a const": {
+   "count": 26,
+   "examples": [
+    "m00085",
+    "m00119",
+    "m00130",
+    "m00132",
+    "m00134",
+    "m00173",
+    "m00191",
+    "m00196",
+    "m00203",
+    "m00318",
+    "m00338",
+    "m00339"
+   ]
+  },
+  "TypeError: objN.get is not a function": {
+   "count": 18,
+   "examples": [
+    "m00020",
+    "m00121",
+    "m00127",
+    "m00163",
+    "m00207",
+    "m00234",
+    "m00238",
+    "m00244",
+    "m00249",
+    "m00255",
+    "m00275",
+    "m00394"
+   ]
+  },
+  "TypeError: objN.getEnforcing is not a function": {
+   "count": 15,
+   "examples": [
+    "m00045",
+    "m00060",
+    "m00089",
+    "m00160",
+    "m00162",
+    "m00181",
+    "m00197",
+    "m00216",
+    "m00390",
+    "m00418",
+    "m00480",
+    "m00489"
+   ]
+  },
+  "TypeError: _moduleN.get is not a function": {
+   "count": 13,
+   "examples": [
+    "m00301",
+    "m00398",
+    "m00427",
+    "m00607",
+    "m00769",
+    "m00774",
+    "m00776",
+    "m00782",
+    "m00786",
+    "m00790",
+    "m01088",
+    "m01099"
+   ]
+  },
+  "TypeError: _module.registerAsset is not a function": {
+   "count": 13,
+   "examples": [
+    "m00810",
+    "m00811",
+    "m00812",
+    "m00813",
+    "m00933",
+    "m00978",
+    "m00981",
+    "m01069",
+    "m01070",
+    "m01071",
+    "m01072",
+    "m01073"
+   ]
+  },
+  "TypeError: ConditionallyIgnoredEventHandlers is not a f": {
+   "count": 12,
+   "examples": [
+    "m00424",
+    "m00448",
+    "m00450",
+    "m00453",
+    "m00456",
+    "m00761",
+    "m00767",
+    "m00772",
+    "m00780",
+    "m00793",
+    "m01098",
+    "m01108"
+   ]
+  },
+  "TypeError: objN.default is not a function": {
+   "count": 8,
+   "examples": [
+    "m00218",
+    "m00308",
+    "m00320",
+    "m00327",
+    "m00389",
+    "m00392",
+    "m00416",
+    "m00417"
+   ]
+  },
+  "missing:iterator": {
+   "count": 3,
+   "examples": [
+    "m00015",
+    "m00016",
+    "m00200"
+   ]
+  },
+  "TypeError: require(...).ConditionallyIgnoredEventHandle": {
+   "count": 3,
+   "examples": [
+    "m00440",
+    "m00603",
+    "m01094"
+   ]
+  },
+  "TypeError: _moduleN.extendRouter is not a function": {
+   "count": 3,
+   "examples": [
+    "m00636",
+    "m00651",
+    "m00655"
+   ]
+  },
+  "missing:assign": {
+   "count": 2,
+   "examples": [
+    "m00000",
+    "m00035"
+   ]
+  },
+  "TypeError: tmpN.default is not a constructor": {
+   "count": 2,
+   "examples": [
+    "m00118",
+    "m00506"
+   ]
+  },
+  "TypeError: _moduleN.setPlatformObject is not a function": {
+   "count": 2,
+   "examples": [
+    "m00243",
+    "m00246"
+   ]
+  },
+  "TypeError: _module.setPlatformObject is not a function": {
+   "count": 2,
+   "examples": [
+    "m00248",
+    "m00251"
+   ]
+  },
+  "TypeError: require(...).ensureNativeModulesAreInstalled": {
+   "count": 2,
+   "examples": [
+    "m00288",
+    "m00537"
+   ]
+  },
+  "Error: module N not reconstructed": {
+   "count": 2,
+   "examples": [
+    "m00369",
+    "m00381"
+   ]
+  },
+  "TypeError: require(...).createContext is not a function": {
+   "count": 2,
+   "examples": [
+    "m00383",
+    "m00411"
+   ]
+  },
+  "TypeError: require(...).requireNativeModule is not a fu": {
+   "count": 2,
+   "examples": [
+    "m00582",
+    "m01141"
+   ]
+  },
+  "TypeError: objN.createContext is not a function": {
+   "count": 2,
+   "examples": [
+    "m00757",
+    "m00771"
+   ]
+  },
+  "Error: module undefined not reconstructed": {
+   "count": 2,
+   "examples": [
+    "m00889",
+    "m00962"
+   ]
+  },
+  "TypeError: _module.default is not a function": {
+   "count": 1,
+   "examples": [
+    "m00003"
+   ]
+  },
+  "missing:_x": {
+   "count": 1,
+   "examples": [
+    "m00010"
+   ]
+  },
+  "missing:_length": {
+   "count": 1,
+   "examples": [
+    "m00013"
+   ]
+  },
+  "TypeError: Cannot redefine property: cancelBubble": {
+   "count": 1,
+   "examples": [
+    "m00017"
+   ]
+  },
+  "TypeError: objN.enableNativeCSSParsing is not a functio": {
+   "count": 1,
+   "examples": [
+    "m00057"
+   ]
+  },
+  "TypeError: (intermediate value)(intermediate value)(int": {
+   "count": 1,
+   "examples": [
+    "m00100"
+   ]
+  },
+  "TypeError: _moduleN.DynamicallyInjectedByGestureHandler": {
+   "count": 1,
+   "examples": [
+    "m00107"
+   ]
+  },
+  "missing:obj5": {
+   "count": 1,
+   "examples": [
+    "m00113"
+   ]
+  },
+  "missing:tmp4": {
+   "count": 1,
+   "examples": [
+    "m00141"
+   ]
+  },
+  "missing:_startTime": {
+   "count": 1,
+   "examples": [
+    "m00152"
+   ]
+  },
+  "missing:_entries": {
+   "count": 1,
+   "examples": [
+    "m00153"
+   ]
+  },
+  "missing:tmp15": {
+   "count": 1,
+   "examples": [
+    "m00156"
+   ]
+  },
+  "TypeError: Cannot redefine property: data": {
+   "count": 1,
+   "examples": [
+    "m00176"
+   ]
+  },
+  "TypeError: Cannot redefine property: signal": {
+   "count": 1,
+   "examples": [
+    "m00202"
+   ]
+  },
+  "TypeError: obj.default is not a function": {
+   "count": 1,
+   "examples": [
+    "m00210"
+   ]
+  },
+  "TypeError: _moduleN.installFormDataPatch is not a funct": {
+   "count": 1,
+   "examples": [
+    "m00258"
+   ]
+  },
+  "missing:tmp10": {
+   "count": 1,
+   "examples": [
+    "m00267"
+   ]
+  },
+  "TypeError: _module.createContext is not a function": {
+   "count": 1,
+   "examples": [
+    "m00378"
+   ]
+  },
+  "missing:obj6": {
+   "count": 1,
+   "examples": [
+    "m00397"
+   ]
+  },
+  "TypeError: _moduleN.memo is not a function": {
+   "count": 1,
+   "examples": [
+    "m00446"
+   ]
+  },
+  "TypeError: require(...) is not a function": {
+   "count": 1,
+   "examples": [
+    "m00463"
+   ]
+  },
+  "TypeError: require(...).default is not a function": {
+   "count": 1,
+   "examples": [
+    "m00522"
+   ]
+  },
+  "TypeError: require(...).createNavigationContainerRef is": {
+   "count": 1,
+   "examples": [
+    "m00710"
+   ]
+  },
+  "TypeError: require(...).requireOptionalNativeModule is ": {
+   "count": 1,
+   "examples": [
+    "m00828"
+   ]
+  },
+  "TypeError: _moduleN.requireNativeComponent is not a fun": {
+   "count": 1,
+   "examples": [
+    "m00832"
+   ]
+  },
+  "missing:__react_navigation__elements_contexts": {
+   "count": 1,
+   "examples": [
+    "m00842"
+   ]
+  },
+  "TypeError: require(...).getNamedContext is not a functi": {
+   "count": 1,
+   "examples": [
+    "m00846"
+   ]
+  },
+  "TypeError: require(...).createNavigatorFactory is not a": {
+   "count": 1,
+   "examples": [
+    "m00884"
+   ]
+  },
+  "TypeError: _module.LoaderClient is not a constructor": {
+   "count": 1,
+   "examples": [
+    "m00894"
+   ]
+  },
+  "TypeError: _module.extendRouter is not a function": {
+   "count": 1,
+   "examples": [
+    "m00951"
+   ]
+  },
+  "missing:defineProperty": {
+   "count": 1,
+   "examples": [
+    "m01036"
+   ]
+  },
+  "TypeError: _moduleN.integrateWithRouter is not a functi": {
+   "count": 1,
+   "examples": [
+    "m01081"
+   ]
+  },
+  "TypeError: Cannot set properties of undefined (setting ": {
+   "count": 1,
+   "examples": [
+    "m01115"
+   ]
+  }
+ }
+}
